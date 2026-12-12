@@ -1,6 +1,71 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 mod engine;
 use engine::Event;
+use isideload::auth::apple_account::TwoFactorCallbackParams;
+fn prompt(p: &TwoFactorCallbackParams) -> serde_json::Value {
+    let numbers = p
+        .numbers
+        .iter()
+        .map(|n| {
+            let end = n
+                .last_two_digits
+                .chars()
+                .filter(char::is_ascii_digit)
+                .take(2)
+                .collect::<String>();
+            json!({"id":n.id,"tail":end})
+        })
+        .collect::<Vec<_>>();
+    json!({"verify":true,"sms":p.sms,"choose":p.unknown,"retry":p.last_error.is_some(),"numbers":numbers})
+}
+fn respond(p: &TwoFactorCallbackParams, s: String) -> Reply {
+    match s.as_str() {
+        "devices" => Reply::SendToDevices,
+        "resend" if !p.unknown => Reply::ResendCode,
+        v if v.starts_with("sms:") => match v[4..].parse::<u32>() {
+            Ok(id) if p.numbers.iter().any(|n| n.id == id) => Reply::SendSms(id),
+            _ => Reply::Abort,
+        },
+        v if !p.unknown && v.len() == 6 && v.bytes().all(|b| b.is_ascii_digit()) => {
+            Reply::SubmitCode(s)
+        }
+        _ => Reply::Abort,
+    }
+}
+#[cfg(test)]
+mod verification {
+    use super::*;
+    use isideload::auth::apple_account::TrustedNumber;
+    #[test]
+    fn masked_challenge_and_routes() {
+        let mut p = TwoFactorCallbackParams {
+            unknown: false,
+            sms: true,
+            last_error: Some("private error".into()),
+            selected_number_id: Some(8),
+            numbers: vec![TrustedNumber {
+                id: 8,
+                last_two_digits: "42".into(),
+                number_with_dial_code: "private number".into(),
+                push_mode: String::new(),
+            }],
+        };
+        assert!(!prompt(&p).to_string().contains("private"));
+        assert_eq!(prompt(&p)["numbers"][0]["tail"], "42");
+        assert!(matches!(respond(&p, "resend".into()), Reply::ResendCode));
+        assert!(matches!(respond(&p, "000012".into()), Reply::SubmitCode(_)));
+        for invalid in ["", "1234", "123abc", "sms:5"] {
+            assert!(matches!(respond(&p, invalid.into()), Reply::Abort));
+        }
+        p.unknown = true;
+        assert!(matches!(respond(&p, "000012".into()), Reply::Abort));
+        assert!(matches!(respond(&p, "sms:8".into()), Reply::SendSms(8)));
+        assert!(matches!(
+            respond(&p, "devices".into()),
+            Reply::SendToDevices
+        ));
+    }
+}
 use isideload::auth::apple_account::TwoFactorCallbackResponse as Reply;
 use serde_json::json;
 use std::{
@@ -85,16 +150,12 @@ fn run() -> Result<(), &'static str> {
     for event in rx {
         match event {
             Event::Status(s) => send(json!({"status":s})),
-            Event::Verify(ch) => {
-                send(json!({"verify":true}));
+            Event::Verify(params, ch) => {
+                send(prompt(&params));
                 let code = replies
                     .recv_timeout(Duration::from_secs(175))
                     .unwrap_or_default();
-                let _ = ch.send(match code.as_str() {
-                    "resend" => Reply::SendToDevices,
-                    "" => Reply::Abort,
-                    _ => Reply::SubmitCode(code),
-                });
+                let _ = ch.send(respond(&params, code));
             }
             Event::Teams(names, ch) => {
                 send(json!({"teams":names}));

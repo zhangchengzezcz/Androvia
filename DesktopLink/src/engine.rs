@@ -29,7 +29,7 @@ const SERVICE: &str = "app.orbito.link.signing";
 type Result<T> = std::result::Result<T, &'static str>;
 pub enum Event {
     Status(String),
-    Verify(Sender<TwoFactorCallbackResponse>),
+    Verify(TwoFactorCallbackParams, Sender<TwoFactorCallbackResponse>),
     Teams(Vec<String>, Sender<usize>),
     Finish(Result<String>),
 }
@@ -155,11 +155,11 @@ pub async fn sign(
         .map_err(|_| "无法初始化 Anisette。")?
         .set_storage(Box::new(KeyringStorage::new(SERVICE.into())));
     let auth_tx = tx.clone();
-    let callback = move |_: TwoFactorCallbackParams| {
+    let callback = move |params: TwoFactorCallbackParams| {
         let ch = auth_tx.clone();
         async move {
             let (reply, rx) = mpsc::channel();
-            if ch.send(Event::Verify(reply)).is_err() {
+            if ch.send(Event::Verify(params, reply)).is_err() {
                 return Ok(TwoFactorCallbackResponse::Abort);
             }
             Ok(rx

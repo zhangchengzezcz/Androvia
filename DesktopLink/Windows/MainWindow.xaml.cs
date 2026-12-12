@@ -62,7 +62,9 @@ public partial class MainWindow : Window
     void Cancel(object s,RoutedEventArgs e) => Respond("");
     void Again(object s,RoutedEventArgs e) => Respond("resend");
     void Answer(object s,RoutedEventArgs e) {
-        if (verifying && Code.Password.Length!=6) return;
+        if (verifying && (Code.Password.Length!=6 || !System.Text.RegularExpressions.Regex.IsMatch(Code.Password,"^[0-9]{6}$"))) {
+            Status.Text="请输入六位数字。"; return;
+        }
         Respond(verifying ? Code.Password : Teams.SelectedIndex.ToString());
     }
     async Task Run(bool sign) {
@@ -98,6 +100,23 @@ public partial class MainWindow : Window
                     Question.Text=verifying?"输入 Apple 六位验证码":"选择开发团队";
                     Code.Visibility=Resend.Visibility=verifying?Visibility.Visible:Visibility.Collapsed;
                     Teams.Visibility=verifying?Visibility.Collapsed:Visibility.Visible;
+                    Methods.Children.Clear();
+                    Continue.Visibility=Visibility.Visible;
+                    if(verifying) {
+                        bool choose=m.GetProperty("choose").GetBoolean();
+                        bool sms=m.GetProperty("sms").GetBoolean();
+                        Question.Text=choose?"选择 Apple 验证方式":sms?"输入短信六位验证码":"输入受信任设备上的六位验证码";
+                        Status.Text=m.GetProperty("retry").GetBoolean()?"上次验证未通过，请重试或切换方式。":"请在三分钟内完成验证。";
+                        if(choose) Code.Visibility=Resend.Visibility=Continue.Visibility=Visibility.Collapsed;
+                        void Method(string label,string command) {
+                            var b=new Button { Content=label, Margin=new Thickness(0,4,8,4) };
+                            b.Click+=(_,_)=>Respond(command);
+                            Methods.Children.Add(b);
+                        }
+                        if(choose||sms) Method("发送到受信任设备","devices");
+                        foreach(var n in m.GetProperty("numbers").EnumerateArray())
+                            Method("短信 · 尾号 "+n.GetProperty("tail").GetString(),"sms:"+n.GetProperty("id").GetUInt32());
+                    }
                     if(!verifying) {Teams.ItemsSource=names.Deserialize<string[]>(); Teams.SelectedIndex=0;}
                 } else {
                     finished=!m.TryGetProperty("status",out var result);

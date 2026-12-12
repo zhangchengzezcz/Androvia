@@ -25,10 +25,11 @@
 </StackPanel>
 <StackPanel Name="Prompt" Visibility="Collapsed">
 <TextBlock Name="Question" FontSize="18" Margin="0,10"/>
+<WrapPanel Name="Methods" Margin="0,8"/>
 <PasswordBox Name="Code" MaxLength="6"/>
 <ComboBox Name="Teams"/>
 <WrapPanel Margin="0,12">
-<Button Click="Answer">继续</Button>
+<Button Name="Continue" Click="Answer">继续</Button>
 <Button Name="Resend" Margin="8,0" Click="Again">重新发送</Button>
 <Button Click="Cancel">取消</Button>
 </WrapPanel>
