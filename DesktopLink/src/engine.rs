@@ -23,7 +23,7 @@ use std::{
 };
 use zeroize::Zeroizing;
 
-pub const DIGEST: &str = "b1a48c9953fa260300d4212971c16ae40738d8032a67ea28c8bd969a56cab2b9";
+pub const DIGEST: &str = "de839a37fb172d2063e0bdc76f293013a14f96c14d320204edd857b280c61694";
 pub const ID: &str = "app.orbito.androidvm";
 const SERVICE: &str = "app.orbito.link.signing";
 type Result<T> = std::result::Result<T, &'static str>;
