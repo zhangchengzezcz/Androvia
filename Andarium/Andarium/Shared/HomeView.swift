@@ -51,8 +51,11 @@ struct HomeView: View {
             // The control under the JIT status comes and goes with the wait:
             // the rows below it slide instead of jumping.
             .animation(reduceMotion ? nil : .default, value: model.jitTurnOnOffered)
-            .navigationTitle("Andarium")
+            .navigationTitle("Orbito")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    OrbitoRecoveryButton()
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     #if FEEDBACK_MAIL
                     HomeToolbarMenu()
@@ -64,6 +67,16 @@ struct HomeView: View {
             // Looks for a newer version of Andarium a few seconds after Home
             // shows; a start cancels it, and it never stands before Start.
             .task { await model.readAppUpdateWhenHomeShows() }
+        }
+        .sheet(item: $model.orbitoPage, onDismiss: {
+            if model.orbitoNeedsRestart {
+                AndariumProcess.shared.reloadSelection(model)
+            } else if model.orbitoShowSnapshots {
+                model.orbitoShowSnapshots = false
+                model.sheet = .snapshots
+            }
+        }) { page in
+            OrbitoRecovery(page: page).environment(model)
         }
         .sheet(item: $model.sheet) { kind in
             // On a Mac, SwiftUI reads a sheet's presentation preferences
@@ -238,12 +251,13 @@ struct HomeView: View {
     @ViewBuilder
     private var guestSections: some View {
         CapabilitiesSection()
-        RootSection()
+
         BackupSection()
     }
 
     @ViewBuilder
     private var notices: some View {
+        OrbitoPanel()
         @Bindable var model = model
         // A newer version of Andarium comes first among the notices.
         AppUpdateCard()
@@ -376,6 +390,7 @@ struct HomeView: View {
                 )
             }
             StartButton()
+                .disabled(model.orbitoNeedsRestart)
         }
         .frame(maxWidth: wide ? 520 : .infinity)
         .padding(.horizontal, 16)
@@ -407,7 +422,7 @@ struct StartButton: View {
 
     var body: some View {
         Button {
-            model.start(.normal)
+            model.start(.normal, withoutRoot: true)
         } label: {
             Label(title, systemImage: "play.fill")
                 .frame(maxWidth: .infinity)
@@ -423,7 +438,7 @@ struct StartButton: View {
         .disabled(blocked)
     }
 
-    private var blocked: Bool { !model.plan.allowsStart || !model.host.runsGuestGraphics }
+    private var blocked: Bool { model.orbitoIsInstalling || model.orbitoNeedsRestart || !model.plan.allowsStart || !model.host.runsGuestGraphics }
 
     private var title: String {
         guard model.guest != nil, model.plan.allowsStart else { return String(localized: "Start") }
@@ -514,11 +529,8 @@ struct WelcomeView: View {
     private var column: some View {
         VStack(spacing: 0) {
             Spacer(minLength: 20)
-            StackMark(lit: false, width: 150)
-                .padding(.bottom, 34)
-            Text("No virtual machine yet")
-                .font(.title2.weight(.bold))
-                .accessibilityAddTraits(.isHeader)
+            OrbitoSetup()
+                .frame(maxWidth: 440)
             if !model.host.runsGuestGraphics {
                 NoticeCard(
                     symbol: "cpu", color: .orange,
@@ -533,16 +545,6 @@ struct WelcomeView: View {
                     .frame(maxWidth: 400)
                     .padding(.top, 20)
             }
-            Button {
-                model.sheet = .create
-            } label: {
-                Text("Set up virtual machine")
-                    .font(.body.weight(.semibold))
-                    .frame(width: 220, height: 50)
-            }
-            .buttonStyle(.glassProminent)
-            .disabled(!model.host.runsGuestGraphics)
-            .padding(.top, 28)
             Spacer(minLength: 20)
             Label("\(Formats.size(bytes: model.host.freeStorageBytes)) free on this \(model.host.name)", systemImage: "internaldrive")
                 .font(.footnote)

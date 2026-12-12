@@ -140,7 +140,7 @@ struct InfoSheet: View {
                         StackMark(lit: true, width: 62)
                             .frame(width: 80)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Andarium").font(.title3.weight(.semibold))
+                            Text("Orbito").font(.title3.weight(.semibold))
                             Text("Version \(model.system.appVersion)")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
@@ -179,7 +179,7 @@ struct InfoSheet: View {
                         HStack(spacing: 12) {
                             IconTile(asset: "GitHubMark")
                                 .accessibilityHidden(true)
-                            Text("Project on GitHub")
+                            Text("上游项目 · Kernarium")
                             Spacer()
                             Image(systemName: "arrow.up.right")
                                 .font(.footnote.weight(.semibold))
@@ -196,7 +196,7 @@ struct InfoSheet: View {
                         HStack(spacing: 12) {
                             IconTile(symbol: "doc.text.fill")
                                 .accessibilityHidden(true)
-                            Text("Acknowledgements")
+                            Text("项目致谢与开源许可")
                         }
                     }
                 }

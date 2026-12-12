@@ -122,6 +122,19 @@ final class SessionState {
 /// a screen holds: the open sheet, display options and the session's state.
 @Observable
 final class AppModel {
+    var orbitoStore: OrbitoStore?
+    var orbitoID = OrbitoStore.factory
+    var orbitoNeedsRestart = false
+    var orbitoIsInstalling = false
+    var orbitoTrial = false
+    var orbitoReturned = false
+    var orbitoPage: OrbitoPage?
+    var orbitoShowSnapshots = false
+    var orbitoIdle: Bool {
+        phase == .home && busy == nil && !snapshotActivity.runtimeActive && snapshotActivity.operation == nil
+            && !orbitoIsInstalling
+    }
+
     var lifecycle: Lifecycle {
         // The readings run while the guest does.
         didSet {
@@ -2564,7 +2577,7 @@ final class AppModel {
     /// ignored, as the screens offer none while one runs (`snapshotGate`); a
     /// rename is not one, and the start waits for it.
     func start(_ mode: StartMode, withoutRoot: Bool = false, safeMode: Bool = false) {
-        guard !snapshotActivity.holdsGuestFiles else { return }
+        guard !orbitoNeedsRestart, !orbitoIsInstalling, !snapshotActivity.holdsGuestFiles else { return }
         // A pause of root decided from the previous session's record and not
         // saved yet is settled first: the run's own record replaces that one.
         // Without it saved, no run begins (the alert says why).

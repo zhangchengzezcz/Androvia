@@ -1,0 +1,86 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+import XCTest
+
+final class OrbitoUITests: XCTestCase {
+    @MainActor
+    private func launch(_ screen: String) -> XCUIApplication {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN",
+                               "-screen", screen, "-orbitoDisks", "YES", "-orbitoFixture", "NO"]
+        app.launch()
+        return app
+    }
+
+    @MainActor
+    func testSetup() {
+        let app = launch("welcome")
+        for name in ["cpu", "bag", "folder", "create"] {
+            XCTAssertTrue(app.buttons["orbito-" + name].firstMatch.waitForExistence(timeout: 12))
+        }
+        app.buttons["orbito-recovery"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["orbito-tile-folder.fill"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["orbito-tile-play.fill"].firstMatch.isEnabled)
+        XCTAssertTrue(app.buttons["orbito-system-factory"].firstMatch.waitForExistence(timeout: 10))
+        app.buttons["完成"].firstMatch.tap()
+        app.buttons["orbito-create"].firstMatch.tap()
+        XCTAssertTrue(app.navigationBars.count > 0)
+    }
+
+    @MainActor
+    func testSwitchInstalledImageAndReturn() throws {
+        let app = launch("welcome")
+        app.buttons["orbito-recovery"].firstMatch.tap()
+        let play = app.buttons["orbito-system-b3154c32"].firstMatch
+        try XCTSkipUnless(play.waitForExistence(timeout: 6), "Stage the approved ZIP with -orbitoFixture YES first")
+        if !play.isSelected {
+            play.tap()
+            app.alerts.buttons["切换系统"].firstMatch.tap()
+        } else {
+            app.buttons["完成"].firstMatch.tap()
+        }
+        XCTAssertTrue(app.staticTexts["LineageOS 24 · Google Play"].firstMatch.waitForExistence(timeout: 10))
+        app.buttons["orbito-recovery"].firstMatch.tap()
+        app.buttons["orbito-system-factory"].firstMatch.tap()
+        app.alerts.buttons["切换系统"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["LineageOS 24 · 原版"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.alerts.firstMatch.exists)
+    }
+
+    @MainActor
+    func testCredits() {
+        let app = launch("info-acknowledgements")
+        let credits = app.buttons["orbito-credits"].firstMatch
+        XCTAssertTrue(credits.waitForExistence(timeout: 10))
+        credits.tap()
+        XCTAssertTrue(app.staticTexts["虚拟机与系统"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Yi Xie")).firstMatch.exists)
+    }
+
+    @MainActor
+    func testPowerMenu() {
+        let app = launch("settings")
+        let menu = app.buttons["orbito-power"].firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 12))
+        menu.tap()
+        for id in ["system", "recovery", "shutdown"] {
+            let option = app.buttons["orbito-power-" + id].firstMatch
+            XCTAssertTrue(option.waitForExistence(timeout: 6))
+            option.tap()
+            XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 4))
+            app.alerts.buttons["取消"].firstMatch.tap()
+        }
+    }
+
+    @MainActor
+    func testRecoveryPad() {
+        let app = launch("recovery")
+        let down = app.buttons["下移"].firstMatch
+        XCTAssertTrue(down.waitForExistence(timeout: 12))
+        down.tap()
+        app.buttons["上移"].firstMatch.tap()
+        app.buttons["收起按键"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["展开按键"].firstMatch.waitForExistence(timeout: 4))
+    }
+}

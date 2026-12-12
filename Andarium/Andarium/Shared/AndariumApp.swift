@@ -32,7 +32,7 @@ final class AndariumProcess {
     static let shared = AndariumProcess()
 
     let entry: AppEntry
-    let model: AppModel
+    private(set) var model: AppModel
 
     /// What a process that ended left in the temporary directory is of no use: a
     /// report staged for sharing, a file staged for an export, the copies of a
@@ -42,6 +42,20 @@ final class AndariumProcess {
         GuestFileStaging.sweep(in: temporary)
         PickedFolder.sweep(in: PickedFolder.directory(in: temporary))
         LegacyFeedbackFolder.sweep(in: temporary)
+    }
+
+    /// Rebind only between runs, after the recovery sheet has left the window.
+    func reloadSelection(_ old: AppModel) {
+        guard model === old, old.orbitoNeedsRestart, old.orbitoIdle else { return }
+        let next = entry.makeModel()
+        next.launchApplied = true
+        model = next
+        AndroidAppsHub.shared.attach(next)
+        for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+            guard let delegate = scene.delegate as? AndariumSceneDelegate, delegate.model === old else { continue }
+            delegate.display(next, entry: entry, in: scene)
+        }
+        Task { await AndroidAppsHub.shared.writer.reconcile() }
     }
 
     private init() {
@@ -89,17 +103,18 @@ final class AndariumSceneDelegate: UIResponder, UIWindowSceneDelegate {
     func connect(_ scene: UIWindowScene) {
         guard window == nil else { return }
         let process = AndariumProcess.shared
-        let entry = process.entry
-        let model = process.model
+        window = UIWindow(windowScene: scene)
+        display(process.model, entry: process.entry, in: scene)
+        window?.makeKeyAndVisible()
+    }
+
+    func display(_ model: AppModel, entry: AppEntry, in scene: UIWindowScene) {
         self.model = model
         model.screenDidChange(
             nativeScale: Double(scene.screen.nativeScale),
             maximumFramesPerSecond: scene.screen.maximumFramesPerSecond)
-        let window = UIWindow(windowScene: scene)
-        window.rootViewController = AndariumHostingController(
+        window?.rootViewController = AndariumHostingController(
             rootView: RootView(entry: entry).environment(model), model: model)
-        self.window = window
-        window.makeKeyAndVisible()
     }
 }
 

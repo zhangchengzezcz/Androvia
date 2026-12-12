@@ -27,6 +27,7 @@ struct SessionSettingsSheet: View {
     @State private var detent: PresentationDetent
     /// The Old app compatibility page is pushed.
     @State private var oldAppsOpen = false
+    @State private var registrationOpen = false
     /// The Add to Home Screen page is pushed.
     @State private var addToHomeOpen = false
 
@@ -39,6 +40,18 @@ struct SessionSettingsSheet: View {
         NavigationStack(path: fileRoute) {
             ScrollViewReader { proxy in
                 List {
+                    if normalSession {
+                        Section {
+                            NavigationLink {
+                                OrbitoPowerMenu(close: close)
+                            } label: {
+                                HStack(spacing: 12) {
+                                    IconTile(symbol: "power", color: .teal)
+                                    Text("重启与关机")
+                                }
+                            }.accessibilityIdentifier("orbito-power")
+                        }
+                    }
                     if offersInstall { apps }
                     if normalSession, model.capabilities.guestFiles, model.fileBrowser != nil { files }
                     if model.capabilities.statistics { stats(session) }
@@ -49,6 +62,23 @@ struct SessionSettingsSheet: View {
                     if let probe = model.inputProbe { inputProbe(probe) }
                     if normalSession, model.capabilities.adbOverNetwork || model.capabilities.textMessages {
                         developer(session)
+                    }
+                    if normalSession {
+                        Section("高级选项") {
+                            Button {
+                                detent = .large
+                                registrationOpen = true
+                            } label: {
+                                HStack(spacing: 12) {
+                                    IconTile(symbol: "person.text.rectangle")
+                                    Text("Google 设备注册").foregroundStyle(.primary)
+                                    Spacer()
+                                    Text("GSF ID").font(.subheadline).foregroundStyle(.secondary)
+                                    Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.tertiary)
+                                }
+                            }
+                            .accessibilityIdentifier("orbito-gsf-registration")
+                        }
                     }
                     if normalSession, model.capabilities.bugReport { diagnostics }
                     if normalSession, model.capabilities.screenReader { accessibility(session) }
@@ -85,6 +115,7 @@ struct SessionSettingsSheet: View {
                     FolderPage(browser: browser, route: route, close: close)
                 }
             }
+            .navigationDestination(isPresented: $registrationOpen) { GSFRegistrationPage() }
             .navigationDestination(isPresented: $oldAppsOpen) { OldAppsPage() }
             .navigationDestination(isPresented: $addToHomeOpen) {
                 AddToHomeScreenPage(query: model.sessionPreset.addToHomeQuery ?? "")

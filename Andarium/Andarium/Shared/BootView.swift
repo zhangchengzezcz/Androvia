@@ -212,7 +212,7 @@ struct BootView: View {
         guest: Guest, system: SystemInfo, steps: [Step], current: Int
     ) -> some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text(kind == .recovery ? "Recovery" : "Andarium")
+            Text(kind == .recovery ? "Recovery" : "Orbito")
                 .font(.largeTitle.weight(.bold))
                 .padding(.horizontal, 4)
                 .accessibilityAddTraits(.isHeader)
@@ -251,7 +251,7 @@ struct BootView: View {
             }
 
             // Last, below every sentence the boot says of itself.
-            if NoGoogleNotice.showsOnBoot(kind, firstBootPending: model.bootStartedUnfinished) {
+            if model.orbitoID == OrbitoStore.factory, NoGoogleNotice.showsOnBoot(kind, firstBootPending: model.bootStartedUnfinished) {
                 NoGoogleBootNote()
                     .padding(16)
                     .frame(maxWidth: .infinity, alignment: .leading)

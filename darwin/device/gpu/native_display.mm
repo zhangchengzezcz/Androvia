@@ -10,6 +10,7 @@
 #import <Metal/Metal.h>
 #import <MetalKit/MetalKit.h>
 
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <cstdio>
@@ -570,6 +571,28 @@ struct NativeDisplayState final :
 
 namespace uml::gpu {
 
+// Fixed-resolution guests use pixels. AppKit sizes the content in points.
+// Leave room for the title bar and the edges of the visible desktop.
+static NSSize nativeContentSize(
+    DisplaySize size,
+    bool autoResize,
+    NSScreen* screen,
+    NSWindowStyleMask style) noexcept
+{
+    const CGFloat width = size.width;
+    const CGFloat height = size.height;
+    if (autoResize || screen == nil)
+        return NSMakeSize(width, height);
+    const NSRect available = [NSWindow
+        contentRectForFrameRect:NSInsetRect(screen.visibleFrame, 16, 16)
+        styleMask:style];
+    const CGFloat scale = std::min({
+        1.0 / screen.backingScaleFactor,
+        NSWidth(available) / width,
+        NSHeight(available) / height});
+    return NSMakeSize(width * scale, height * scale);
+}
+
 void NativeDisplayState::scheduleWindow()
 {
     presentation.setRedrawCallback([weak = weak_from_this()] {
@@ -582,11 +605,15 @@ void NativeDisplayState::scheduleWindow()
             return;
         NSApplication* application = NSApplication.sharedApplication;
         const auto hostSize = state->geometryPolicy.settledHostSize();
-        const NSRect frame = NSMakeRect(
-            0.0,
-            0.0,
-            static_cast<CGFloat>(hostSize.width),
-            static_cast<CGFloat>(hostSize.height));
+        const NSWindowStyleMask style =
+            NSWindowStyleMaskTitled |
+            NSWindowStyleMaskClosable |
+            NSWindowStyleMaskMiniaturizable |
+            NSWindowStyleMaskResizable;
+        const bool autoResize = state->geometryPolicy.autoResizeGuestEnabled();
+        const NSSize content = nativeContentSize(
+            hostSize, autoResize, NSScreen.mainScreen, style);
+        const NSRect frame = NSMakeRect(0, 0, content.width, content.height);
         UmlNativeMetalView* nativeView = [[UmlNativeMetalView alloc]
             initWithFrame:frame
             device:(__bridge id<MTLDevice>)state->presentation.device()
@@ -596,11 +623,6 @@ void NativeDisplayState::scheduleWindow()
             stopApplication();
             return;
         }
-        const NSWindowStyleMask style =
-            NSWindowStyleMaskTitled |
-            NSWindowStyleMaskClosable |
-            NSWindowStyleMaskMiniaturizable |
-            NSWindowStyleMaskResizable;
         NSWindow* nativeWindow = [[NSWindow alloc]
             initWithContentRect:frame
             styleMask:style
@@ -655,6 +677,8 @@ void NativeDisplayState::scheduleWindow()
         nativeWindow.contentMaxSize = NSMakeSize(
             state->resizeNotifier.maximumDimension(),
             state->resizeNotifier.maximumDimension());
+        if (!autoResize)
+            nativeWindow.contentAspectRatio = content;
         nativeWindow.delegate = delegate;
         nativeWindow.acceptsMouseMovedEvents = YES;
         nativeWindow.releasedWhenClosed = NO;
@@ -667,6 +691,13 @@ void NativeDisplayState::scheduleWindow()
         [nativeWindow makeFirstResponder:nativeView];
         [application activateIgnoringOtherApps:YES];
         [nativeView draw];
+        if (!autoResize) {
+            std::fprintf(stderr,
+                "Native display: %ux%u guest, %.0fx%.0f points, %.0fx%.0f drawable\n",
+                hostSize.width, hostSize.height,
+                nativeView.bounds.size.width, nativeView.bounds.size.height,
+                nativeView.drawableSize.width, nativeView.drawableSize.height);
+        }
         state->applyPendingGuestWindowResize();
     });
 }
@@ -836,21 +867,23 @@ void NativeDisplayState::applyPendingGuestWindowResize() noexcept
     NSView* contentView = nativeWindow.contentView;
     const NSSize current = contentView == nil ? NSZeroSize :
         contentView.bounds.size;
-    const auto currentWidth = displayDimension(
-        current.width, resizeNotifier.maximumDimension());
-    const auto currentHeight = displayDimension(
-        current.height, resizeNotifier.maximumDimension());
-    if (currentWidth && currentHeight && *currentWidth == size.width &&
-        *currentHeight == size.height) {
+    const bool autoResize = geometryPolicy.autoResizeGuestEnabled();
+    const NSSize target = nativeContentSize(
+        size, autoResize, nativeWindow.screen, nativeWindow.styleMask);
+    if (!autoResize)
+        nativeWindow.contentAspectRatio = target;
+    if (NSEqualSizes(current, target))
         return;
-    }
     /* Keep the lifecycle lock across this synchronous AppKit adjustment so a
      * reset cannot restore a different presentation size between selecting
      * the newest pending guest mode and changing the window. The drawable
      * callback only schedules its delayed work here. */
-    [nativeWindow setContentSize:NSMakeSize(
-        static_cast<CGFloat>(size.width),
-        static_cast<CGFloat>(size.height))];
+    [nativeWindow setContentSize:target];
+    if (!autoResize && nativeWindow.screen != nil) {
+        const NSRect frame = [nativeWindow constrainFrameRect:nativeWindow.frame
+                                                    toScreen:nativeWindow.screen];
+        [nativeWindow setFrameOrigin:frame.origin];
+    }
 }
 
 void NativeDisplayState::rotatePresentation(int quarterTurns) noexcept
@@ -889,6 +922,9 @@ void NativeDisplayState::requestRedraw() noexcept
 std::optional<DisplaySize> NativeDisplayState::guestOrientedHostSize(
     NSSize size) const noexcept
 {
+    // A window zoom must not become the next boot's display mode.
+    if (!geometryPolicy.autoResizeGuestEnabled())
+        return std::nullopt;
     const auto width = displayDimension(
         size.width, resizeNotifier.maximumDimension());
     const auto height = displayDimension(

@@ -672,6 +672,9 @@ final class LiveRuntime: RuntimeDriver {
     private func prepareAndLaunch(_ run: PendingRun, generation: Int) async {
         preparing = true
         do {
+            if run.mode == .normal, let model {
+                try model.orbitoStore?.begin(model.orbitoID)
+            }
             try await prepareFiles(for: run.guest) { fraction in
                 Task { @MainActor in self.preparingDisk(fraction) }
             }
@@ -1496,7 +1499,13 @@ final class LiveRuntime: RuntimeDriver {
             updateSpaceWatch()
             // An update counts as applied once its start has booted, whatever
             // happens to the application after that.
-            do { try storage.bootCompleted() } catch { print("Andarium: the guest's record was not updated: \(error.localizedDescription)") }
+            do {
+                try storage.bootCompleted()
+                try model.orbitoStore?.completed(model.orbitoID)
+                model.orbitoTrial = false
+            } catch {
+                model.alert = AppAlert(title: "未能确认启动", message: error.localizedDescription)
+            }
         }
         for milestone in milestones where model.bootTracker.reach(milestone, atSeconds: seconds) {
             print("Andarium: boot reached \(milestone) at \(seconds) s")

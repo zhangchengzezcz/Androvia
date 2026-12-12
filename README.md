@@ -1,3 +1,62 @@
+# Orbito · iPhone 上的 Android 17
+
+这是基于 [Kernarium / Andarium 1.2](https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.2) 的个人实验版本。应用标识为 `app.orbito.androidvm`。原 Andarium 和 Orbito 使用不同的沙盒、虚拟机和调试密钥，不会自动迁移账号。
+
+## 第一次安装 · 1.3.1（22）
+
+1. 用 AltStore 或 SideStore 等工具给 **Orbito.ipa** 重新签名并侧载。要求 iOS 26 或以上、支持 Metal 4 的设备。若工具提示覆盖原 Andarium，请取消并核对应用标识。
+2. 打开 Orbito，在「选择系统版本」中选一种安装方式。首次启动默认选中原版。已有虚拟机可从首页「系统恢复与安装」进入同样的选项。
+3. 如果安装了新镜像，校验通过后点 **切换系统**。查看页面上的版本名称，再点 **创建虚拟机**，配置内存和存储空间并启动。正常关机后可以直接切换系统。
+4. 首次使用 Google Play 版建议在向导中跳过登录，进入桌面后从 Play 商店登录。已可正常下载应用时无需单独注册 GSF ID。启动使用原版 ramdisk，无需开启 Root 或安装 Magisk 模块。
+
+| 选项 | 安装方式 |
+| --- | --- |
+| 原版 | 内置 Android 17 / LineageOS 24 r33，不含 Google Play，无需联网下载。 |
+| Google Play 版 | 确认后从 GitHub 下载 [MindTheGapps 17.0.0 arm64 20261127_104311](https://github.com/MindTheGapps/17.0.0-arm64/releases/tag/MindTheGapps-17.0.0-arm64-20261127_104311)，约 544 MB。中断后可续传或清除下载。 |
+| 从文件安装 | 先把桌面的 **Android17-Play.orbito** 或上面指定的原始 ZIP 保存到 iPhone 的「文件」。不用解压。网络慢时推荐使用预制包。 |
+
+建议预留至少 3 GB 安装空间，另需虚拟机数据盘空间。组装时请保持 Orbito 在前台。预制包和 ZIP 组装版的组件来源相同，磁盘布局和摘要不同，系统列表会分别保留。已使用预制包的用户可直接沿用。
+
+## Mac 上直接试用
+
+Mac 启动脚本仅适用于已准备本地运行文件的开发机。GitHub 仓库不含个人数据盘、设备身份或私钥。在开发机的 Orbito 文件夹里双击 **启动 Android 02.command**。02 已经完成首次设置，点击主屏的 **Play Store** 即可进入登录流程。原来的 **启动 Android.command** 仍打开 01。两个实例有各自的设备身份和数据盘。运行中保留终端，退出时请在 Android 内正常关机。运行文件与数据在隐藏的 `.build/OrbitoLab`，清理构建文件时请保留这个目录。
+
+如果在首次设置确认 Google 服务和云备份后一直转圈，新实例可先在登录页点 **Skip**，在 Seedvault 恢复页选 **Skip**，完成桌面设置后再打开商店。此路径已在 Mac 通过测试，用户反馈可登录和下载。登录后首次设置中的云备份问题仍待复现。
+
+## Google 设备注册
+
+**当前限制**　实测 Play 服务 26.11.36 在设备签到成功后仍拒绝向 Orbito 读取组件提供 GSF ID，界面可能持续提示等待。尚未验证这一版本上的自动复制。读取受限本身无法说明设备是否注册，也不能用来判断云备份失败的原因。
+
+已安装 Orbito 的用户可用原侧载工具和同一签名账号更新 `Orbito.ipa`，保留应用标识，无需重新导入镜像。请勿先卸载应用。
+
+1. 正常启动 Google Play 版 Android，联网打开一次 Play 商店。
+2. 打开 Orbito 侧边按键里的 **设置 → 高级选项 → Google 设备注册 → 读取 GSF ID**。此操作会在虚拟机内安装或更新一个无联网权限的读取组件。若暂时没有 ID，等 Google 服务完成初始化后再重试。
+3. 点 **复制并打开注册页**。在 [Google 未认证设备注册页](https://www.google.com/android/uncertified/) 登录，手动粘贴十进制 ID 并确认提交。也可只复制 ID。剪贴板内容限本机，5 分钟后失效。
+
+读取的是当前 Android 主用户的 Google 服务框架 ID。应用不会使用 SSAID 代替，也不会把 ID 写进链接。Google 决定能否注册，注册不保证通过 Play Integrity。
+
+## 恢复和回退
+
+运行 Android 时，在侧边按键的 **设置 → 重启与关机** 里选择重启系统、重启到 Recovery 或关机。确认前请保存工作。关机后在首页打开 **系统恢复与安装**，顶部可直接安装系统、备份与恢复、启动系统或进入 Lineage Recovery。触控操作由 Orbito 提供，未刷入 TWRP。
+
+- **安装与更新**。恢复页支持从文件或 HTTPS 直链安装兼容包。ZIP 只接受指定版本，应用不执行 ZIP 脚本。预置的 EROFS 布局与 ZIP 里的组件在 iPhone 上组合成新的只读系统盘。签名和整盘校验通过后才会发布到启动列表。
+- **数据迁移**。各镜像默认使用独立数据盘。当前系统正常关机、目标尚无实例且二者属于同一兼容构建时，可选「复制当前数据并切换」。该选项复制应用、账号和 Android 设备身份，原盘和原快照会保留。普通数据快照只恢复所属实例的数据。清除虚拟机会删除当前实例的数据和快照。
+- **试启动与回退**。若试启动未完成，彻底关闭并重开 Orbito 会自动回到上次确认的系统。启动成功的依据是 Android 报告启动完成。若已到桌面但 Play 登录失败，可在恢复页手动选回原版。两边的数据不会合并。
+- **触控恢复**。创建虚拟机后可在恢复页备份和恢复数据，或单独进入 Lineage Recovery，点底部箭头移动、点确认执行。恢复出厂设置会清除当前数据，切换镜像无需执行此操作。
+- **兼容范围**。目前提供两种 Android 17 系统配置。安装器要求 r33 相同的启动、system、vendor、odm 和数据盘布局，仅允许替换 product 和 system_ext。暂不支持任意 ROM、其他 Android 大版本、通用刷机 ZIP 或自动检查更新。
+
+## 项目致谢
+
+特别感谢 **Yi Xie（imxieyi）** 与 Kernarium、Andarium 社区。完整的[项目致谢](致谢.md)列出了系统来源、工具、适配参考和设计灵感。应用内打开 **信息 → 项目致谢与开源许可** 可阅读致谢、上游版权声明和许可证全文。
+
+## 镜像与开发
+
+本地 Google 镜像基于 Andarium r33 和 MindTheGapps 17 arm64，包含 GSF、Play 服务 APEX、Play 商店和配套权限配置，去掉了依赖 USB 的 Android Switch 和迁移声明。兼容性参考 [Kernarium PR #16](https://github.com/imxieyi/Kernarium/pull/16)。首次启动、Google 账号、设备认证及商店下载仍需在真机上验证。请仅供个人测试，勿分发包含 Google 组件的镜像。
+
+Xcode 工程仍在 `Andarium/Andarium.xcodeproj`。构建、镜像和签名说明见 [Orbito 开发说明](Andarium/Orbito.md)。隐藏目录 `.build` 内含私钥，勿公开或随意清理。
+
+---
+
 Kernarium
 ===
 

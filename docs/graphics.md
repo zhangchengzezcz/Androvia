@@ -243,7 +243,10 @@ point and Retina geometry is in
   classic resource or a blob shown through its Metal texture. macOS resizes its
   window to the applied size; iOS aspect-fits every mode in its view and VNC in
   its fixed framebuffer. With automatic resizing off, host changes leave the
-  guest mode alone and aspect-fit it.
+  guest mode alone and aspect-fit it. On macOS this fixed mode opens at
+  one backing pixel per guest pixel, scaled down to fit the visible desktop
+  when necessary. The window follows the displayed aspect ratio on rotation,
+  and zooming it leaves the configured resolution unchanged on guest reboot.
 - Only the CPU path keeps host copies of a mode's pixels; they are allocated on
   first use, released on a mode change or clear, and an allocation failure
   reaches the flush that needed it as an out-of-memory response.

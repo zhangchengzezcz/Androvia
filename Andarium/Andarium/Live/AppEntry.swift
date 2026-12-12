@@ -37,7 +37,7 @@ struct AppEntry {
         }
         return AppEntry(
             overrides: overrides,
-            announcesWhatsNew: Self.isPersonsLaunch(overrides: overrides, environment: info.environment)
+            announcesWhatsNew: false
         )
     }
 
@@ -73,7 +73,7 @@ struct AppEntry {
         let launch = overrides
         let bundle = Bundle.main
         let version = Self.appVersion(bundle)
-        let systemFolder = bundle.resourceURL?.appendingPathComponent(SystemFolder.name)
+        var systemFolder = bundle.resourceURL?.appendingPathComponent(SystemFolder.name)
         let host = Self.hostDevice()
         // A UI test of the hardware keyboard and mouse opens the session with
         // no guest behind it.
@@ -83,6 +83,40 @@ struct AppEntry {
         }
 
         var problem: String?
+        var store: OrbitoStore?
+        var selection = OrbitoStore.Selection()
+        var reverted = false
+        var directory = Self.guestDirectory(instance: launch.instance)
+        if let base = systemFolder {
+            do {
+                guard let key = bundle.url(forResource: "OrbitoKey", withExtension: "bin") else {
+                    throw OrbitoStore.Problem.signature
+                }
+                let disks = OrbitoStore(root: directory.appendingPathComponent("Orbito"), base: base,
+                                        key: try Data(contentsOf: key))
+                let old = try disks.read()
+                selection = try disks.open()
+                do {
+                    try disks.validate(selection.selected)
+                    _ = try SystemFolder.release(in: disks.system(selection.selected))
+                } catch {
+                    if selection.trial != nil {
+                        try disks.select(selection.current)
+                    } else {
+                        try disks.select(OrbitoStore.factory)
+                    }
+                    selection = try disks.read()
+                    try disks.validate(selection.selected)
+                }
+                reverted = old.selected != selection.selected
+                store = disks
+                systemFolder = disks.system(selection.selected)
+                directory = disks.guest(selection.selected)
+            } catch {
+                problem = error.localizedDescription
+                systemFolder = nil
+            }
+        }
         var system = SystemInfo(
             version: "", release: "unknown", securityPatch: nil,
             kernel: "", architecture: "", appVersion: version
@@ -97,12 +131,12 @@ struct AppEntry {
                 problem = String(localized: "This copy of Andarium does not carry a usable system: \(error.localizedDescription)")
             }
         } else {
-            problem = String(localized: "This copy of Andarium does not carry a system.")
+            problem = problem ?? "未找到 Orbito 系统镜像。"
         }
 
-        let locations = GuestLocations(directory: Self.guestDirectory(instance: launch.instance))
+        let locations = GuestLocations(directory: directory)
         // An isolated test guest keeps its own list of Android's apps, beside its disks.
-        if launch.instance != nil {
+        if store != nil || launch.instance != nil {
             AndroidAppsHub.shared.configure(directory: locations.directory.appendingPathComponent("AndroidApps", isDirectory: true))
         }
         let storage = TwoDiskStorage(
@@ -139,6 +173,10 @@ struct AppEntry {
             guest: guest, host: host, system: system, capabilities: Capabilities.device,
             createRequirementBytes: storage.createRequirementBytes
         )
+        model.orbitoStore = store
+        model.orbitoID = selection.selected
+        model.orbitoTrial = selection.trial != nil
+        model.orbitoReturned = reverted
         // An iPhone's guest follows the device's orientation; a harness launch
         // may state it for another device.
         model.followsDeviceOrientation = launch.followsDeviceOrientation
@@ -202,7 +240,7 @@ struct AppEntry {
         // translated-code framework (what Acknowledgements reads); only a
         // harness launch keeps them out of its run (`ANDARIUM_AOT=0`).
         model.translatedLibrariesAvailable = Acknowledgements.carries(Acknowledgements.aotFramework)
-        model.translatedLibrariesKeptOut = TranslatedLibrariesLaunch.keptOut(in: environment)
+        model.translatedLibrariesKeptOut = selection.selected != OrbitoStore.factory || TranslatedLibrariesLaunch.keptOut(in: environment)
         model.printsStatistics = launch.statistics == true
         // The JIT turns on by itself when a debugger the person attached
         // prepares it; a harness launch states its engine
@@ -216,7 +254,7 @@ struct AppEntry {
         model.backgroundModes = BackgroundModesLaunch.availability(in: environment)
         model.bluetoothLE = BluetoothLELaunch.availability(in: environment)
 
-        let markerDirectory = launch.instance == nil ? Self.supportDirectory() : locations.directory
+        let markerDirectory = locations.directory
         let marker = PauseMarker(url: markerDirectory.appendingPathComponent("pause.json"))
         let closedInBackground = marker.consume()
         if closedInBackground, guest != nil {
@@ -239,16 +277,14 @@ struct AppEntry {
             // about it, and the planner's figure is the boot's only while they are one value.
             let calibration = markerDirectory.appendingPathComponent("Camera", isDirectory: true)
             let runtime = LiveRuntime(
-                model: model, storage: storage, marker: marker, keyStore: adbKeyStore,
+                model: model, storage: storage, marker: marker, keyStore: AdbKeyStore(instance: (launch.instance ?? "main") + "." + selection.selected),
                 sessionRecord: sessionRecord,
                 cameraDirectory: calibration,
                 freeSpace: watched, environment: environment)
-            // Root is offered only by a release that holds it; with none the
-            // row is not shown and a start boots the release's own ramdisk.
-            runtime.rootRelease = carried?.root
-            model.rootAvailable = carried?.root != nil
-            // "Start in safe mode" is offered only where the image turns the argument on.
-            model.rootSafeModeAvailable = carried?.root != nil && carried?.bootOptions.safeMode == true
+            // Every Orbito system uses its own stock init_boot ramdisk.
+            runtime.rootRelease = nil
+            model.rootAvailable = false
+            model.rootSafeModeAvailable = false
             runtime.bluetoothOffered = carried?.bootOptions.bluetooth == true
             // A release that names `edges` takes the screen's shape at boot: the start tells it (`AppModel.edgesToldAtBoot`).
             model.releaseTakesEdgesAtBoot = carried?.bootOptions.edges == true

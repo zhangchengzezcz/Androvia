@@ -28,6 +28,9 @@ struct SessionView: View {
         content(guestModel: guestModel)
         // The text message bar, over the guest and above the keyboard.
         .overlay(alignment: .bottom) { TextMessageBarOverlay() }
+        .overlay(alignment: .bottom) {
+            if mode == .recovery { OrbitoRecoveryPad(actions: keyActions) }
+        }
         .statusBarHidden(true)
         // The system honours the bottom edge's deferral only while the home
         // indicator is visible: with it hidden, one swipe goes Home.

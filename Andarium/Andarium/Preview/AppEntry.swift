@@ -644,6 +644,18 @@ struct AppEntry {
         // A run in the preview reads the mock guest's screen reader as a run
         // does; under VoiceOver the card follows.
         if case .running = model.phase { model.screenReaderBootFinished() }
+        if UserDefaults.standard.bool(forKey: "orbitoDisks"),
+           let base = Bundle.main.resourceURL?.appendingPathComponent("andarium-system"),
+           let url = Bundle.main.url(forResource: "OrbitoKey", withExtension: "bin"),
+           let key = try? Data(contentsOf: url) {
+            let disks = OrbitoStore(root: URL.applicationSupportDirectory.appendingPathComponent("OrbitoTests"),
+                                    base: base, key: key)
+            if let state = try? disks.open() {
+                model.orbitoStore = disks
+                model.orbitoID = state.selected
+                model.orbitoTrial = state.trial != nil
+            }
+        }
         return model
     }
 
@@ -865,6 +877,17 @@ struct AppEntry {
     @MainActor
     func applyDeferred(to model: AppModel) async {
         try? await Task.sleep(for: .milliseconds(450))
+        if UserDefaults.standard.bool(forKey: "orbitoFixture"), let store = model.orbitoStore {
+            let zip = URL.documentsDirectory.appendingPathComponent("MindTheGapps.zip")
+            model.orbitoIsInstalling = true
+            do {
+                _ = try await Task.detached { try store.install(zip) }.value
+                model.orbitoPage = .recovery
+            } catch {
+                print("Orbito preview ZIP: " + error.localizedDescription)
+            }
+            model.orbitoIsInstalling = false
+        }
         if let talkBackAct {
             for _ in 0..<40 where model.session.reader.state == nil {
                 try? await Task.sleep(for: .milliseconds(100))

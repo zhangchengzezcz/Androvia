@@ -190,13 +190,28 @@ extension Acknowledgements.Project {
 
 /// The list of projects, grouped, ending with the line about names and marks.
 struct AcknowledgementsView: View {
-    @Environment(AppModel.self) private var model
     private let acknowledgements = Acknowledgements.bundled
 
     var body: some View {
         List {
+            Section {
+                NavigationLink {
+                    OrbitoCredits()
+                } label: {
+                    Label("Orbito 项目致谢", systemImage: "heart")
+                }.accessibilityIdentifier("orbito-credits")
+                if let gpl = acknowledgements.licenses["gpl-2.0"] {
+                    NavigationLink("Kernarium / Orbito · GPL-2.0-or-later") {
+                        ScrollView {
+                            Text(verbatim: gpl.text).font(.footnote).textSelection(.enabled).padding()
+                        }.navigationTitle("GNU GPL v2")
+                    }
+                }
+            } footer: {
+                Text("感谢 Yi Xie（imxieyi）与 Andarium、Kernarium 社区。下方保留上游组件的版权声明和许可全文。")
+            }
             ForEach(acknowledgements.groups) { group in
-                let projects = acknowledgements.projects(in: group, rootCarried: model.rootAvailable)
+                let projects = acknowledgements.projects(in: group, rootCarried: OrbitoCredits.includesRootFiles)
                 Section {
                     ForEach(projects) { project in
                         NavigationLink(value: InfoPage.license(project.id)) {
@@ -219,25 +234,24 @@ struct AcknowledgementsView: View {
                 }
             }
         }
-        .navigationTitle("Acknowledgements")
+        .navigationTitle("致谢与许可")
         .navigationBarTitleDisplayMode(.inline)
     }
 }
 
 /// One project: who holds the copyright, the license, and its full text.
 struct LicenseView: View {
-    @Environment(AppModel.self) private var model
     let projectID: String
     private let acknowledgements = Acknowledgements.bundled
 
     var body: some View {
         ScrollView {
             if let project = acknowledgements.project(projectID),
-               acknowledgements.isShown(project, rootCarried: model.rootAvailable)
+               acknowledgements.isShown(project, rootCarried: OrbitoCredits.includesRootFiles)
             {
                 VStack(alignment: .leading, spacing: 22) {
                     summary(project)
-                    ForEach(acknowledgements.children(of: project, rootCarried: model.rootAvailable)) { child in
+                    ForEach(acknowledgements.children(of: project, rootCarried: OrbitoCredits.includesRootFiles)) { child in
                         translated(child)
                     }
                     ForEach(acknowledgements.blocks(of: project)) { block in
@@ -316,5 +330,33 @@ struct LicenseView: View {
 
     private func paragraphs(_ text: String) -> [String] {
         text.components(separatedBy: "\n\n")
+    }
+}
+
+/// The same credits ship in the app and in the source folder.
+private struct OrbitoCredits: View {
+    static let includesRootFiles = Bundle.main.resourceURL.map {
+        FileManager.default.fileExists(atPath: $0.appendingPathComponent("andarium-system/root").path)
+    } ?? false
+
+    private static let paragraphs: [String] = {
+        guard let url = Bundle.main.url(forResource: "致谢", withExtension: "md"),
+              let text = try? String(contentsOf: url, encoding: .utf8) else { return [] }
+        return Array(text.components(separatedBy: "\n\n").dropFirst())
+    }()
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                ForEach(Self.paragraphs, id: \.self) { paragraph in
+                    if paragraph.hasPrefix("## ") {
+                        Text(String(paragraph.dropFirst(3))).font(.title3.bold()).padding(.top, 6)
+                            .accessibilityAddTraits(.isHeader)
+                    } else {
+                        Text(LocalizedStringKey(paragraph)).font(.body).lineSpacing(3)
+                    }
+                }
+            }.frame(maxWidth: 680, alignment: .leading).padding(20).textSelection(.enabled)
+        }.navigationTitle("Orbito 项目致谢").navigationBarTitleDisplayMode(.inline)
     }
 }

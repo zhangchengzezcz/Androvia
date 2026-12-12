@@ -12,8 +12,8 @@ import Security
 /// first start that has none, and Erase guest deletes it. A harness
 /// launch's isolated instance has a key of its own.
 nonisolated struct AdbKeyStore {
-    static let defaultTag = "com.imxieyi.andarium.adb-key"
-    static let label = "Andarium debugging key"
+    static let defaultTag = "app.orbito.androidvm.adb-key"
+    static let label = "Orbito debugging key"
 
     /// The key and the line adbd is given for it.
     nonisolated struct Identity: @unchecked Sendable {

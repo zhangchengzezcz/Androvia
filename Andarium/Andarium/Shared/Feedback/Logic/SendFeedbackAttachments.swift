@@ -75,6 +75,8 @@ nonisolated struct SendFeedbackAttachment: Identifiable, Hashable, Sendable {
     /// The type the composer is told the file has.
     var mimeType: String {
         let ext = (fileName as NSString).pathExtension.lowercased()
+        // A host with no handler for APK files has no registered type for them.
+        if ext == "apk" { return SendFeedbackAndroidPackage.mimeType }
         return UTType(filenameExtension: ext)?.preferredMIMEType ?? "application/octet-stream"
     }
 
