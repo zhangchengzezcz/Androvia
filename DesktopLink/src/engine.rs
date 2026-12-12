@@ -28,7 +28,6 @@ pub const ID: &str = "app.orbito.androidvm";
 const SERVICE: &str = "app.orbito.link.signing";
 type Result<T> = std::result::Result<T, &'static str>;
 pub enum Event {
-    Devices(Result<Vec<UsbmuxdDevice>>),
     Status(String),
     Verify(Sender<TwoFactorCallbackResponse>),
     Teams(Vec<String>, Sender<usize>),

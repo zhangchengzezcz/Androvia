@@ -1,0 +1,39 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<Window x:Class="Link.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Orbito Link" Width="540" Height="650" MinWidth="445" MinHeight="500" WindowStartupLocation="CenterScreen" FontSize="14">
+<ScrollViewer VerticalScrollBarVisibility="Auto">
+<StackPanel Margin="28,20">
+<TextBlock Text="Orbito Link" FontSize="28" FontWeight="SemiBold"/>
+<TextBlock Margin="0,4,0,18" Text="iPhone 与 iPad   ·   Orbito 1.3.1 (22)" Opacity=".75"/>
+<StackPanel Name="Form">
+<TextBlock Text="USB 设备"/>
+<DockPanel Margin="0,5,0,14">
+<Button DockPanel.Dock="Right" Margin="8,0,0,0" Click="Refresh">刷新</Button>
+<ComboBox Name="Devices" SelectionChanged="Changed"/>
+</DockPanel>
+<TextBlock Text="应用安装包"/>
+<DockPanel Margin="0,5,0,14">
+<Button DockPanel.Dock="Right" Click="Choose">选择 IPA</Button>
+<TextBlock Name="FileName" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+</DockPanel>
+<TextBlock Text="Apple 账户"/>
+<TextBox Name="Email" Margin="0,5,0,10" TextChanged="Changed"/>
+<TextBlock Text="密码"/>
+<PasswordBox Name="Password" Margin="0,5,0,10" PasswordChanged="Changed"/>
+<TextBlock TextWrapping="Wrap" FontSize="13" Opacity=".8" Text="通过 Apple 验证，使用 ani.iloader.app 的 Anisette 服务。密钥与验证状态存入 Windows 凭据管理器。续签请使用原账号和团队。"/>
+<CheckBox Name="Consent" Margin="0,10" Click="Changed">允许注册设备、申请签名并安装 Orbito</CheckBox>
+<Button Name="Install" Click="Sign" HorizontalAlignment="Stretch" IsEnabled="False" Height="40" Style="{DynamicResource AccentButtonStyle}">签名并安装 / 续签</Button>
+</StackPanel>
+<StackPanel Name="Prompt" Visibility="Collapsed">
+<TextBlock Name="Question" FontSize="18" Margin="0,10"/>
+<PasswordBox Name="Code" MaxLength="6"/>
+<ComboBox Name="Teams"/>
+<WrapPanel Margin="0,12">
+<Button Click="Answer">继续</Button>
+<Button Name="Resend" Margin="8,0" Click="Again">重新发送</Button>
+<Button Click="Cancel">取消</Button>
+</WrapPanel>
+</StackPanel>
+<TextBlock Name="Status" Margin="0,15" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+<WrapPanel><Button Click="Download">下载原始 IPA</Button><Button Margin="8,0" Click="License">GPL 2.0+ 与致谢</Button></WrapPanel>
+</StackPanel>
+</ScrollViewer></Window>

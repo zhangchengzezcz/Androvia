@@ -1,0 +1,116 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+using System;
+using System.Diagnostics;
+using System.Text.Json;
+using System.Text;
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using System.Threading.Tasks;
+using Microsoft.Win32;
+
+namespace Link;
+public partial class App : Application {}
+public partial class MainWindow : Window
+{
+    static readonly string Root = AppContext.BaseDirectory;
+    string ipa = Path.Combine(Root, "Orbito.ipa");
+    string[] ids = [];
+    Process? worker;
+    bool verifying;
+    public MainWindow()
+    {
+        InitializeComponent();
+        Loaded += async (_,_) => {
+            ShowFile();
+            await Run(false);
+            if (Array.IndexOf(Environment.GetCommandLineArgs(),"--smoke") >= 0)
+                Application.Current.Shutdown(protocolReceived ? 0 : 1);
+        };
+        Closing += (_, e) => { if (worker != null) e.Cancel = true; };
+    }
+    bool protocolReceived;
+    void ShowFile() {
+        FileName.Text = File.Exists(ipa) ? Path.GetFileName(ipa) : "请选择 Orbito.ipa";
+        FileName.ToolTip = ipa;
+        UpdateButton();
+    }
+    void Changed(object s, RoutedEventArgs e) => UpdateButton();
+    void UpdateButton() {
+        if (!IsLoaded) return;
+        Install.IsEnabled = Devices.SelectedIndex >= 0 && File.Exists(ipa) &&
+            Consent.IsChecked == true && Email.Text.Trim().Length > 0 && Password.SecurePassword.Length > 0;
+    }
+    void Choose(object s,RoutedEventArgs e) {
+        var dlg=new OpenFileDialog{Filter="Orbito|*.ipa"};
+        if (dlg.ShowDialog()==true) { ipa=dlg.FileName; ShowFile(); }
+    }
+    void Download(object s,RoutedEventArgs e) => Open("https://github.com/zhangchengzezcz/Orbito/releases/tag/v1.3.1");
+    void License(object s,RoutedEventArgs e) => Open(Path.Combine(Root,"README.txt"));
+    void Open(string path) {
+        try { Process.Start(new ProcessStartInfo(path){UseShellExecute=true}); }
+        catch { Status.Text="无法打开链接或文件。"; }
+    }
+    async void Refresh(object s,RoutedEventArgs e) => await Run(false);
+    async void Sign(object s,RoutedEventArgs e) => await Run(true);
+    void Send(string value) => worker!.StandardInput.WriteLine(JsonSerializer.Serialize(value));
+    void Respond(string value) {
+        try { Send(value); } catch { Status.Text="验证会话已结束。"; }
+        Code.Clear();
+        Prompt.Visibility=Visibility.Collapsed;
+    }
+    void Cancel(object s,RoutedEventArgs e) => Respond("");
+    void Again(object s,RoutedEventArgs e) => Respond("resend");
+    void Answer(object s,RoutedEventArgs e) {
+        if (verifying && Code.Password.Length!=6) return;
+        Respond(verifying ? Code.Password : Teams.SelectedIndex.ToString());
+    }
+    async Task Run(bool sign) {
+        Form.IsEnabled=false;
+        Status.Text=sign ? "正在检查安装包…" : "正在检测设备…";
+        var utf8=new UTF8Encoding(false);
+        using var p=new Process {StartInfo=new ProcessStartInfo(Path.Combine(Root,"orbito-engine.exe"),sign?"--sign":"--devices"){
+            RedirectStandardInput=true,RedirectStandardOutput=true,StandardInputEncoding=utf8,StandardOutputEncoding=utf8,
+            UseShellExecute=false,CreateNoWindow=true
+        }};
+        worker=p;
+        if(!sign) Devices.Items.Clear();
+        try {
+            p.Start();
+            if(sign) {
+                Send(ids[Devices.SelectedIndex]); Send(ipa); Send(Email.Text); Send(Password.Password);
+            }
+            bool finished=false;
+            while(await p.StandardOutput.ReadLineAsync() is string line) {
+                using var doc=JsonDocument.Parse(line);
+                var m=doc.RootElement;
+                protocolReceived=true;
+                if(m.TryGetProperty("devices",out var d)) {
+                    ids=d.Deserialize<string[]>()!;
+                    foreach(string id in ids) Devices.Items.Add("USB  ·  "+id[^6..]);
+                    if(ids.Length==1) Devices.SelectedIndex=0;
+                    Status.Text=ids.Length==0?"请用 USB 连接并解锁设备，信任电脑后刷新。":"请选择目标设备。";
+                    finished=true;
+                } else if(m.TryGetProperty("teams",out var names)||m.TryGetProperty("verify",out _)) {
+                    verifying=names.ValueKind!=JsonValueKind.Array;
+                    Form.Visibility=Visibility.Collapsed;
+                    Prompt.Visibility=Visibility.Visible;
+                    Question.Text=verifying?"输入 Apple 六位验证码":"选择开发团队";
+                    Code.Visibility=Resend.Visibility=verifying?Visibility.Visible:Visibility.Collapsed;
+                    Teams.Visibility=verifying?Visibility.Collapsed:Visibility.Visible;
+                    if(!verifying) {Teams.ItemsSource=names.Deserialize<string[]>(); Teams.SelectedIndex=0;}
+                } else {
+                    finished=!m.TryGetProperty("status",out var result);
+                    if(finished&&!m.TryGetProperty("done",out result)) result=m.GetProperty("error");
+                    Status.Text=result.GetString();
+                }
+            }
+            if(!finished) Status.Text="签名服务意外结束。";
+        } catch { Status.Text="无法连接签名服务，请完整解压工具后重试。"; }
+        finally {
+            if(sign) { Password.Clear(); Consent.IsChecked=false; }
+            Code.Clear(); Prompt.Visibility=Visibility.Collapsed;
+            worker=null; Form.Visibility=Visibility.Visible; Form.IsEnabled=true; UpdateButton();
+        }
+    }
+}

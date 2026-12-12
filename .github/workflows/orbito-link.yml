@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['DesktopLink/**', '.github/workflows/orbito-link.yml']
+    paths: ['DesktopLink/Windows/**', 'DesktopLink/src/**', 'DesktopLink/Cargo.*', '.github/workflows/orbito-link.yml']
 permissions:
   contents: read
 jobs:
@@ -19,12 +19,20 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: DesktopLink
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet publish Windows/Link.csproj -c Release -o dist
       - run: rustup update stable --no-self-update
       - run: cargo +stable test --release --locked
       - run: cargo +stable build --release --locked
       - run: |
-          Copy-Item target/release/orbito-link.exe 'Orbito Link.exe'
-          Compress-Archive -Path 'Orbito Link.exe',README.md,LICENSE,NOTICES.txt -DestinationPath Orbito-Link-Windows-x64.zip
+          Copy-Item target/release/orbito-link.exe dist/orbito-engine.exe
+          Copy-Item LICENSE,NOTICES.txt dist
+          Copy-Item README.md dist/README.txt
+          $p = Start-Process -FilePath './dist/Orbito Link.exe' -ArgumentList '--smoke' -PassThru
+          if (!$p.WaitForExit(60000) -or $p.ExitCode -ne 0) { throw "WPF launch or USB probe failed" }
+          Compress-Archive -Path 'dist/Orbito Link.exe',dist/orbito-engine.exe,dist/README.txt,dist/LICENSE,dist/NOTICES.txt -DestinationPath Orbito-Link-Windows-x64.zip
       - uses: actions/upload-artifact@v4
         with:
           name: windows-x64
