@@ -2,7 +2,7 @@
 
 这是基于 [Kernarium / Andarium 1.2](https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.2) 的个人实验版本。应用标识为 `app.orbito.androidvm`。原 Andarium 和 Androvia 使用不同的沙盒、虚拟机和调试密钥，不会自动迁移账号。
 
-## 第一次安装 · 1.4.0（23）
+## 第一次安装 · 1.4.1（24）
 
 1. 用 [Androvia Link](DesktopLink/README.md)、AltStore 或 SideStore 等工具给 **Androvia.ipa** 重新签名并侧载。要求 iOS 26 或以上、支持 Metal 4 的设备。若工具提示覆盖原 Andarium，请取消并核对应用标识。
 2. 打开 Androvia，在「选择系统版本」中选一种安装方式。首次启动默认选中原版。已有虚拟机可从首页「系统恢复与安装」进入同样的选项。
@@ -23,6 +23,14 @@ Mac 启动脚本仅适用于已准备本地运行文件的开发机。GitHub 仓
 
 如果在首次设置确认 Google 服务和云备份后一直转圈，新实例可先在登录页点 **Skip**，在 Seedvault 恢复页选 **Skip**，完成桌面设置后再打开商店。此路径已在 Mac 通过测试，用户反馈可登录和下载。登录后首次设置中的云备份问题仍待复现。
 
+## Google 钱包与查找中心
+
+在 Android 运行期间，打开侧边设置的「高级选项 → Google Play 与设备注册」，点「检查当前虚拟机」。可查看 Play 商店、Play 服务、NFC、主机卡模拟、GPS 和低功耗蓝牙的可用情况。检查不会读取账号或设备标识。
+
+- 商店显示设备不兼容时，先核对 Play 商店「设置 → 关于」中的 Play 保护机制认证。GSF 注册不改变 Play Integrity。应用能否下载还取决于 Google Play 的设备目录、地区及账号。
+- 当前镜像不提供 NFC 或 HCE，无法使用 Google 钱包的碰一碰支付。缺少这些能力不能单独证明商店筛选原因。
+- [查找中心网页版](https://www.google.com/android/find/)可用于查找同一账户的受支持设备。虚拟机的位置和蓝牙取决于宿主授权与配置，不能保证虚拟机加入离线查找网络。
+
 ## Google 设备注册
 
 **当前限制**　实测 Play 服务 26.11.36 在设备签到成功后仍拒绝向 Androvia 读取组件提供 GSF ID，界面可能持续提示等待。尚未验证这一版本上的自动复制。读取受限本身无法说明设备是否注册，也不能用来判断云备份失败的原因。
@@ -30,7 +38,7 @@ Mac 启动脚本仅适用于已准备本地运行文件的开发机。GitHub 仓
 已安装 Androvia 的用户可用原侧载工具和同一签名账号更新 `Androvia.ipa`，保留应用标识，无需重新导入镜像。请勿先卸载应用。
 
 1. 正常启动 Google Play 版 Android，联网打开一次 Play 商店。
-2. 打开 Androvia 侧边按键里的 **设置 → 高级选项 → Google 设备注册 → 读取 GSF ID**。此操作会在虚拟机内安装或更新一个无联网权限的读取组件。若暂时没有 ID，等 Google 服务完成初始化后再重试。
+2. 打开 Androvia 侧边按键里的 **设置 → 高级选项 → Google Play 与设备注册 → 未认证设备注册 → 读取 GSF ID**。此操作会在虚拟机内安装或更新一个无联网权限的读取组件。若暂时没有 ID，等 Google 服务完成初始化后再重试。
 3. 点 **复制并打开注册页**。在 [Google 未认证设备注册页](https://www.google.com/android/uncertified/) 登录，手动粘贴十进制 ID 并确认提交。也可只复制 ID。剪贴板内容限本机，5 分钟后失效。
 
 读取的是当前 Android 主用户的 Google 服务框架 ID。应用不会使用 SSAID 代替，也不会把 ID 写进链接。Google 决定能否注册，注册不保证通过 Play Integrity。

@@ -3,10 +3,19 @@
     {
       "value": {
         "linear-gradient": [
+          "srgb:1.0,1.0,1.0,1.0",
+          "srgb:0.81,0.89,0.95,1.0"
+        ]
+      }
+    },
+    {
+      "value": {
+        "linear-gradient": [
           "srgb:0.20,0.22,0.26,1.0",
           "srgb:0.055,0.065,0.085,1.0"
         ]
-      }
+      },
+      "appearance": "dark"
     }
   ],
   "groups": [
@@ -14,9 +23,13 @@
       "name": "Androvia",
       "layers": [
         {
-          "name": "Orbit",
+          "name": "Phone",
           "image-name-specializations": [
             {
+              "value": "light-phone.svg"
+            },
+            {
+              "appearance": "dark",
               "value": "orbit.svg"
             }
           ],

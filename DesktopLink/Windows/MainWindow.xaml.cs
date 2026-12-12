@@ -21,6 +21,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        RefreshIcon();
+        Activated += (_,_) => RefreshIcon();
         Loaded += async (_,_) => {
             ShowFile();
             await Run(false);
@@ -28,6 +30,13 @@ public partial class MainWindow : Window
                 Application.Current.Shutdown(protocolReceived ? 0 : 1);
         };
         Closing += (_, e) => { if (worker != null) e.Cancel = true; };
+    }
+    void RefreshIcon() {
+        var mode=Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize","AppsUseLightTheme",1);
+        string asset=mode is int value && value==0 ? "Dark.png" : "Light.png";
+        var image=new System.Windows.Media.Imaging.BitmapImage(new Uri("pack://application:,,,/"+asset));
+        Brand.Source=image;
+        Icon=image;
     }
     bool protocolReceived;
     void ShowFile() {
@@ -38,6 +47,7 @@ public partial class MainWindow : Window
     void Changed(object s, RoutedEventArgs e) => UpdateButton();
     void UpdateButton() {
         if (!IsLoaded) return;
+        Check.IsEnabled = File.Exists(ipa);
         Jit.IsEnabled = Devices.SelectedIndex >= 0;
         Install.IsEnabled = Devices.SelectedIndex >= 0 && File.Exists(ipa) &&
             Consent.IsChecked == true && Email.Text.Trim().Length > 0 && Password.SecurePassword.Length > 0;
@@ -46,7 +56,7 @@ public partial class MainWindow : Window
         var dlg=new OpenFileDialog{Filter="Androvia|*.ipa"};
         if (dlg.ShowDialog()==true) { ipa=dlg.FileName; ShowFile(); }
     }
-    void Download(object s,RoutedEventArgs e) => Open("https://github.com/zhangchengzezcz/Orbito/releases/tag/v1.4.0");
+    void Download(object s,RoutedEventArgs e) => Open("https://github.com/zhangchengzezcz/Orbito/releases/tag/v1.4.1");
     void License(object s,RoutedEventArgs e) => Open(Path.Combine(Root,"README.txt"));
     void Open(string path) {
         try { Process.Start(new ProcessStartInfo(path){UseShellExecute=true}); }
@@ -69,16 +79,22 @@ public partial class MainWindow : Window
         Respond(verifying ? Code.Password : Teams.SelectedIndex.ToString());
     }
     async void EnableJit(object s,RoutedEventArgs e) => await Run(false,true);
-    async Task Run(bool sign, bool jit=false) {
+    async void CheckFile(object s,RoutedEventArgs e) => await Run(false,check:true);
+    async Task Run(bool sign, bool jit=false, bool check=false) {
         Form.IsEnabled=false;
-        Status.Text=jit ? "请在 Androvia 首页确认使用 StikDebug。" : sign ? "正在检查安装包…" : "正在检测设备…";
+        Status.Text=jit ? "请在 Androvia 首页确认使用 StikDebug。" : sign || check ? "正在检查安装包…" : "正在检测设备…";
         var utf8=new UTF8Encoding(false);
-        using var p=new Process {StartInfo=new ProcessStartInfo(Path.Combine(Root,"orbito-engine.exe"),jit?"--jit":sign?"--sign":"--devices"){
+        using var p=new Process {StartInfo=new ProcessStartInfo(Path.Combine(Root,"orbito-engine.exe"),check?"--check":jit?"--jit":sign?"--sign":"--devices"){
             RedirectStandardInput=true,RedirectStandardOutput=true,StandardInputEncoding=utf8,StandardOutputEncoding=utf8,
             UseShellExecute=false,CreateNoWindow=true
         }};
+        if (check) {
+            p.StartInfo.Arguments="";
+            p.StartInfo.ArgumentList.Add("--check");
+            p.StartInfo.ArgumentList.Add(ipa);
+        }
         worker=p;
-        if(!sign && !jit) Devices.Items.Clear();
+        if(!sign && !jit && !check) Devices.Items.Clear();
         try {
             p.Start();
             if(jit) Send(ids[Devices.SelectedIndex]);

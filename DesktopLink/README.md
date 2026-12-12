@@ -1,8 +1,8 @@
 # Androvia Link
 
-Windows 11 x64（C# 与 WPF Fluent）和 Apple 芯片 Mac（macOS 26 以上，SwiftUI 与 Liquid Glass） 上的 USB 安装与手动续签工具。仅接受 [Androvia 1.4.0（23）的原始 Androvia.ipa](https://github.com/zhangchengzezcz/Orbito/releases/tag/v1.4.0)。解压工具后将 IPA 放在应用旁边或手动选择。电脑临时目录建议留出 5 GB，手机另需系统镜像与虚拟机数据空间。
+Windows 11 x64（C# 与 WPF Fluent）和 Apple 芯片 Mac（macOS 26 以上，SwiftUI 与 Liquid Glass） 上的 USB 安装与手动续签工具。仅接受 [Androvia 1.4.1（24）的原始 Androvia.ipa](https://github.com/zhangchengzezcz/Orbito/releases/tag/v1.4.1)。解压工具后将 IPA 放在应用旁边或手动选择。电脑临时目录建议留出 5 GB，手机另需系统镜像与虚拟机数据空间。
 
-Windows 需要 Apple Devices 或带 Apple Mobile Device 驱动的 iTunes，以及系统中文字体。Mac 包为本地临时签名，未经 Apple 公证，Windows 程序未做发布者签名。请先从私有仓库核对下载摘要。系统可能阻止启动。
+Windows 需要 Apple Devices 或带 Apple Mobile Device 驱动的 iTunes，以及系统中文字体。Mac 包为本地临时签名，未经 Apple 公证，Windows 程序未做发布者签名。请先从公开仓库核对下载摘要。系统可能阻止启动。
 
 用 USB 连接已解锁的设备并信任电脑。在工具内选择设备和 IPA，填写 Apple 账户并确认授权，点击签名安装。如有提示，请本人完成双重认证和团队选择。首次使用可能需要在设备上开启开发者模式、信任开发者。Apple 需要允许该团队使用增大内存权限。证书满额时工具会停止，不自动撤销证书。
 

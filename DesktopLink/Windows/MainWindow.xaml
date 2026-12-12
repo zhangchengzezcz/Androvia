@@ -1,33 +1,49 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<Window x:Class="Link.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Androvia Link" Width="540" Height="650" MinWidth="445" MinHeight="500" WindowStartupLocation="CenterScreen" FontSize="14">
+<Window x:Class="Link.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Androvia Link" Width="554" Height="755" MinWidth="445" MinHeight="500" WindowStartupLocation="CenterScreen" FontSize="14">
 <ScrollViewer VerticalScrollBarVisibility="Auto">
-<StackPanel Margin="28,20">
+<StackPanel Margin="26,18">
+<DockPanel><Image Name="Brand" Width="52" Height="52" DockPanel.Dock="Left" Margin="0,0,14,10"/><StackPanel>
 <TextBlock Text="Androvia Link" FontSize="28" FontWeight="SemiBold"/>
-<TextBlock Margin="0,4,0,18" Text="iPhone 与 iPad   ·   Androvia 1.4.0 (23)" Opacity=".75"/>
+<TextBlock Margin="0,4,0,18" Text="iPhone 与 iPad   ·   Androvia 1.4.1 (24)" Opacity=".75"/>
+</StackPanel></DockPanel>
 <StackPanel Name="Form">
-<TextBlock Text="USB 设备"/>
+<TextBlock Text="USB 设备" FontWeight="SemiBold"/>
 <DockPanel Margin="0,5,0,14">
-<Button Name="Jit" DockPanel.Dock="Right" Margin="8,0,0,0" Click="EnableJit" IsEnabled="False" ToolTip="保持 Androvia 首页打开，在手机确认 StikDebug 请求">开启 JIT</Button>
 <Button DockPanel.Dock="Right" Margin="8,0,0,0" Click="Refresh">刷新</Button>
-<ComboBox Name="Devices" SelectionChanged="Changed"/>
+<ComboBox AutomationProperties.Name="USB 设备" Name="Devices" SelectionChanged="Changed"/>
 </DockPanel>
-<TextBlock Text="应用安装包"/>
+<TabControl Name="Modes" Margin="0,0,0,8">
+<TabItem Header="安装与续签">
+<StackPanel Margin="12">
+<TextBlock Text="应用安装包" FontWeight="SemiBold"/>
 <DockPanel Margin="0,5,0,14">
-<Button DockPanel.Dock="Right" Click="Choose">选择 IPA</Button>
+<Button DockPanel.Dock="Right" Margin="8,0,0,0" Click="Choose">选择 IPA</Button>
+<Button Name="Check" DockPanel.Dock="Right" Click="CheckFile">校验</Button>
 <TextBlock Name="FileName" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
 </DockPanel>
-<TextBlock Text="Apple 账户"/>
-<TextBox Name="Email" Margin="0,5,0,10" TextChanged="Changed"/>
-<TextBlock Text="密码"/>
-<PasswordBox Name="Password" Margin="0,5,0,10" PasswordChanged="Changed"/>
+<TextBlock Text="Apple 账户" FontWeight="SemiBold"/>
+<TextBox AutomationProperties.Name="Apple 账户邮箱" Name="Email" Margin="0,5,0,10" TextChanged="Changed"/>
+<TextBlock Text="密码（仅本次使用）"/>
+<PasswordBox AutomationProperties.Name="Apple 账户密码" Name="Password" Margin="0,5,0,10" PasswordChanged="Changed"/>
 <TextBlock TextWrapping="Wrap" FontSize="13" Opacity=".8" Text="通过 Apple 验证，使用 ani.iloader.app 的 Anisette 服务。密钥与验证状态存入 Windows 凭据管理器。续签请使用原账号和团队。"/>
 <CheckBox Name="Consent" Margin="0,10" Click="Changed">允许注册设备、申请签名并安装 Androvia</CheckBox>
 <Button Name="Install" Click="Sign" HorizontalAlignment="Stretch" IsEnabled="False" Height="40" Style="{DynamicResource AccentButtonStyle}">签名并安装 / 续签</Button>
 </StackPanel>
+</TabItem>
+<TabItem Header="开启 JIT">
+<StackPanel Margin="16">
+<TextBlock FontSize="20" FontWeight="SemiBold" Text="通过 USB 开启 JIT"/>
+<TextBlock TextWrapping="Wrap" Margin="0,14" Text="无需输入 Apple 账户。请先在手机上配置开发者模式、StikDebug 和本地隧道。"/>
+<TextBlock TextWrapping="Wrap" Text="打开 Androvia 并停留在首页。点击下方按钮，在手机上确认本次请求。退出应用后需要重新开启。"/>
+<Button Name="Jit" Margin="0,18" Height="42" HorizontalAlignment="Stretch" Click="EnableJit" IsEnabled="False" Style="{DynamicResource AccentButtonStyle}">开启 JIT</Button>
+</StackPanel>
+</TabItem>
+</TabControl>
+</StackPanel>
 <StackPanel Name="Prompt" Visibility="Collapsed">
 <TextBlock Name="Question" FontSize="18" Margin="0,10"/>
 <WrapPanel Name="Methods" Margin="0,8"/>
-<PasswordBox Name="Code" MaxLength="6"/>
+<PasswordBox AutomationProperties.Name="六位验证码" Name="Code" MaxLength="6"/>
 <ComboBox Name="Teams"/>
 <WrapPanel Margin="0,12">
 <Button Name="Continue" Click="Answer">继续</Button>

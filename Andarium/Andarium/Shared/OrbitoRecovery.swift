@@ -32,43 +32,26 @@ struct OrbitoRecoveryButton: View {
 struct OrbitoPanel: View {
     @Environment(AppModel.self) private var model
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                Label("ANDROID  17", systemImage: "cpu").font(.caption.monospaced().bold())
-                Spacer()
-                Text(model.orbitoTrial ? "试启动" : "只读系统").font(.caption.bold())
-                    .padding(.horizontal, 10).padding(.vertical, 5).background(.white.opacity(0.16), in: Capsule())
-            }
-            Text(systemName(model.orbitoID)).font(.title2.bold())
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Android 17", systemImage: "cpu").font(.subheadline.weight(.medium))
+                .foregroundStyle(.secondary)
+            Text(systemName(model.orbitoID)).font(.title2.bold()).fixedSize(horizontal: false, vertical: true)
             if model.orbitoNeedsRestart {
-                Text("已切换下次启动的镜像。请从多任务界面划掉 Androvia，再重新打开。").font(.subheadline)
+                Label("请重新打开 Androvia 以完成系统切换。", systemImage: "arrow.clockwise")
             } else if model.orbitoReturned {
-                Text("上次试启动未完成，已回到原系统和对应数据盘。").font(.subheadline)
+                Label("试启动未完成，已恢复原系统和数据盘。", systemImage: "arrow.uturn.backward")
             } else {
-                Text("ARM64   /   无 Root   /   独立数据盘").font(.footnote)
+                Label(model.orbitoTrial ? "试启动 · 独立数据盘" : "只读系统 · 独立数据盘",
+                      systemImage: model.orbitoTrial ? "clock" : "internaldrive")
+                    .font(.subheadline).foregroundStyle(.secondary)
             }
             Button { model.orbitoPage = .recovery } label: {
-                HStack {
-                    Label("系统恢复与安装", systemImage: "externaldrive.badge.plus")
-                    Spacer()
-                    Image(systemName: "chevron.right").font(.caption.bold())
-                }.font(.subheadline.bold()).padding(14)
-                    .background(.white.opacity(0.16), in: RoundedRectangle(cornerRadius: 16))
-            }.buttonStyle(.plain)
+                Label("系统恢复与安装", systemImage: "externaldrive.badge.plus")
+                    .font(.headline).frame(maxWidth: .infinity, minHeight: 44)
+            }.buttonStyle(.glass)
         }
-        .foregroundStyle(.white).padding(20)
-        .background {
-            ZStack {
-                LinearGradient(colors: [Color(red: 0.08, green: 0.13, blue: 0.35), Color(red: 0.15, green: 0.31, blue: 0.75)],
-                               startPoint: .topLeading, endPoint: .bottomTrailing)
-                GeometryReader { geo in
-                    let w = geo.size.width
-                    Circle().stroke(.cyan.opacity(0.17), lineWidth: 22).frame(width: 130).position(x: w - 32, y: 81)
-                    Ellipse().stroke(.white.opacity(0.16), lineWidth: 3).frame(width: 216, height: 63)
-                        .rotationEffect(.degrees(-34)).position(x: w - 32, y: 81)
-                }.accessibilityHidden(true)
-            }.clipShape(RoundedRectangle(cornerRadius: 26))
-        }
+        .padding(18)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24))
         .disabled(!model.orbitoIdle)
     }
 }
@@ -110,7 +93,7 @@ struct OrbitoSetup: View {
             Button {
                 model.sheet = .create
             } label: {
-                Text("创建虚拟机").font(.headline).frame(maxWidth: .infinity, minHeight: 43)
+                Text("创建虚拟机").font(.headline).frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.glassProminent)
             .accessibilityIdentifier("orbito-create")
@@ -288,6 +271,7 @@ struct OrbitoRecoveryPad: View {
 }
 
 struct OrbitoRecovery: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let page: OrbitoPage
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -427,7 +411,7 @@ struct OrbitoRecovery: View {
 
     private var dashboard: some View {
         Section {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), spacing: 12)], spacing: 12) {
+            LazyVGrid(columns: typeSize.isAccessibilitySize ? [GridItem(.flexible())] : [GridItem(.adaptive(minimum: 130), spacing: 12)], spacing: 12) {
                 tile("安装系统", "folder.fill", .blue) { picking = true }
                 tile("备份与恢复", "clock.arrow.circlepath", .teal) {
                     model.orbitoShowSnapshots = true
@@ -459,7 +443,7 @@ struct OrbitoRecovery: View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: 14) {
                 Image(systemName: symbol).font(.title2).foregroundStyle(color)
-                Text(title).font(.headline).foregroundStyle(.primary)
+                Text(title).font(.headline).foregroundStyle(.primary).fixedSize(horizontal: false, vertical: true)
             }.padding(16).frame(maxWidth: .infinity, minHeight: 100, alignment: .leading)
                 .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20))
         }.buttonStyle(.plain).accessibilityIdentifier("orbito-tile-" + symbol)

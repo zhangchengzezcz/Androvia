@@ -70,10 +70,12 @@ struct SessionSettingsSheet: View {
                                 registrationOpen = true
                             } label: {
                                 HStack(spacing: 12) {
-                                    IconTile(symbol: "person.text.rectangle")
-                                    Text("Google 设备注册").foregroundStyle(.primary)
+                                    IconTile(symbol: "bag")
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text("Google Play 与设备注册").foregroundStyle(.primary)
+                                        Text("钱包、查找中心与 GSF ID").font(.footnote).foregroundStyle(.secondary)
+                                    }.fixedSize(horizontal: false, vertical: true)
                                     Spacer()
-                                    Text("GSF ID").font(.subheadline).foregroundStyle(.secondary)
                                     Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.tertiary)
                                 }
                             }

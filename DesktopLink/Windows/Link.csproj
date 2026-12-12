@@ -12,4 +12,5 @@
     <SelfContained>true</SelfContained>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
   </PropertyGroup>
+  <ItemGroup><Resource Include="Light.png"/><Resource Include="Dark.png"/></ItemGroup>
 </Project>
