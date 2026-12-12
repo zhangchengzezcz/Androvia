@@ -134,18 +134,92 @@ final class Model {
     }
 }
 
+private struct LinkModePicker: View {
+    @Binding var jit: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Namespace private var indicator
+
+    var body: some View {
+        if #available(macOS 27, *) {
+            LinkTabs(jit: $jit).controlSize(.large).frame(width: 256, height: 38)
+        } else {
+            GlassEffectContainer(spacing: 0) {
+                HStack(spacing: 0) {
+                    ForEach([false, true], id: \.self) { item in
+                        Button {
+                            withAnimation(reduceMotion ? nil : .snappy) { jit = item }
+                        } label: {
+                            Text(item ? "开启 JIT" : "安装与续签")
+                                .font(.body.weight(item == jit ? .semibold : .regular))
+                                .foregroundStyle(item == jit ? .primary : .secondary)
+                                .frame(width: 122, height: 32)
+                                .contentShape(Capsule())
+                                .background {
+                                    if item == jit {
+                                        Capsule().fill(.clear)
+                                            .glassEffect(.regular.interactive(), in: .capsule)
+                                            .glassEffectID("selection", in: indicator)
+                                    }
+                                }
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(item == jit ? .isSelected : [])
+                    }
+                }
+                .padding(3)
+                .background(.quaternary.opacity(0.6), in: .capsule)
+            }
+        }
+    }
+}
+
+@available(macOS 27, *)
+private struct LinkTabs: NSViewRepresentable {
+    @Binding var jit: Bool
+    @Environment(\.isEnabled) private var enabled
+
+    @MainActor final class Handler: NSObject {
+        var value: Binding<Bool>
+        init(_ value: Binding<Bool>) { self.value = value }
+        @objc func selectTab(_ sender: NSSegmentedControl) {
+            guard sender.isEnabled, sender.selectedSegment >= 0 else { return }
+            value.wrappedValue = sender.selectedSegment == 1
+        }
+    }
+
+    func makeCoordinator() -> Handler { Handler($jit) }
+
+    func makeNSView(context: Context) -> NSSegmentedControl {
+        let tabs = NSSegmentedControl(labels: ["安装与续签", "开启 JIT"], trackingMode: .selectOne,
+                                      target: context.coordinator, action: #selector(Handler.selectTab(_:)))
+        tabs.role = .tabs
+        tabs.borderShape = .capsule
+        tabs.controlSize = .large
+        tabs.segmentStyle = .automatic
+        tabs.segmentDistribution = .fillEqually
+        tabs.setAccessibilityLabel("操作")
+        return tabs
+    }
+
+    func updateNSView(_ tabs: NSSegmentedControl, context: Context) {
+        context.coordinator.value = $jit
+        let index = jit ? 1 : 0
+        if tabs.selectedSegment != index { tabs.selectedSegment = index }
+        if tabs.isEnabled != enabled { tabs.isEnabled = enabled }
+    }
+}
+
 struct LinkView: View {
     @State private var model = Model()
     @State private var about = false
     @State private var jitMode = false
     @Environment(\.colorScheme) private var scheme
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     private var brand: NSImage {
         guard let url = Bundle.main.url(forResource: scheme == .dark ? "Dark" : "Light", withExtension: "png"),
               let image = NSImage(contentsOf: url) else { return NSApp.applicationIconImage }
         return image
     }
-    private let release = URL(string: "https://github.com/zhangchengzezcz/Orbito/releases/tag/v1.4.1")!
+    private let release = URL(string: "https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.4.2")!
 
     var body: some View {
         VStack(spacing: 18) {
@@ -153,7 +227,7 @@ struct LinkView: View {
                 Image(nsImage: brand).resizable().frame(width: 54, height: 54).clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous)).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Androvia Link").font(.system(size: 27, weight: .semibold, design: .rounded))
-                    Text("iPhone 与 iPad  ·  Androvia 1.4.1 (24)").foregroundStyle(.secondary)
+                    Text("iPhone 与 iPad  ·  Androvia 1.4.2 (25)").foregroundStyle(.secondary)
                 }
                 Spacer()
                 Button { about = true } label: { Image(systemName: "info.circle") }
@@ -173,11 +247,8 @@ struct LinkView: View {
                     Button("刷新", systemImage: "arrow.clockwise") { Task { await model.run() } }
                         .buttonStyle(.glass)
                 }.controlSize(.large).disabled(model.busy)
-                Picker("操作", selection: $jitMode) {
-                    Text("安装与续签").tag(false)
-                    Text("开启 JIT").tag(true)
-                }
-                .pickerStyle(.segmented).labelsHidden().controlSize(.large).disabled(model.busy)
+                LinkModePicker(jit: $jitMode)
+                    .disabled(model.busy)
                 .onChange(of: jitMode) {
                     model.password = ""
                     model.consent = false
@@ -228,14 +299,8 @@ struct LinkView: View {
             }
         }
         }
-        .padding(24).frame(minWidth: 500, idealWidth: 536, minHeight: 520, idealHeight: 650)
-        .background {
-            ZStack {
-                Color(nsColor: .windowBackgroundColor)
-                if !reduceTransparency { LinearGradient(colors: [.cyan.opacity(0.19), .clear, .blue.opacity(0.13)],
-                               startPoint: .topLeading, endPoint: .bottomTrailing) }
-            }.ignoresSafeArea()
-        }
+        .padding(25).frame(minWidth: 500, idealWidth: 536, minHeight: 520, idealHeight: 650)
+        .background(Color(nsColor: .windowBackgroundColor).ignoresSafeArea())
         .task { await model.run() }
         .interactiveDismissDisabled(model.busy)
         .sheet(isPresented: $about) {
@@ -309,6 +374,6 @@ struct LinkView: View {
 extension View {
     func card() -> some View {
         frame(maxWidth: .infinity, alignment: .leading).padding(18)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20))
+            .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 20))
     }
 }

@@ -206,7 +206,7 @@ struct AppEntry {
         // (and carries over what the earlier switch stored), unless the launch
         // is a harness's and decides for its run alone
         // (`ScreenAreaPreference.launch`).
-        let area = ScreenAreaPreference().launch(automated: !Self.isPersonsLaunch(overrides: launch, environment: environment))
+        let area = ScreenAreaPreference(onPhone: host.idiom == .phone).launch(automated: !Self.isPersonsLaunch(overrides: launch, environment: environment))
         model.screenArea = launch.screenArea ?? area.area
         model.screenAreaDecidedByLaunch = !area.keepsChanges
         model.session.showStats = stats.showOnScreen

@@ -560,6 +560,30 @@ struct GuestEdgesRuleTests {
 /// no top piece, the band under the home indicator and the radii of the corners the guest meets. Every body here is
 /// one the helper's rules accept (`EdgesHelperRules`, the fixture's oracle).
 struct GuestEdgesOptionTwoTests {
+    @Test(arguments: ResolutionChoices(nativeScale: 3).scales)
+    func phoneStatusBarStartsBelowTheSystemEdge(scale: Double) throws {
+        let domain = "Androvia.display." + UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: domain))
+        defer { defaults.removePersistentDomain(forName: domain) }
+        let preferences = ScreenAreaPreference(defaults: defaults, onPhone: true)
+        let choice = preferences.launch(automated: false).area
+        #expect(choice == .bottom)
+        for screen in [iPhone13, iPhone18Pro] {
+            let need = try #require(GuestEdges.need(
+                for: screen, bottomDeferred: true, area: choice, pixelsPerPoint: scale))
+            let guest = try #require(need.layout?.guest)
+            #expect(guest.minY == screen.safeArea.minY)
+            #expect(guest.maxY == screen.window.maxY)
+            #expect(guest.width == screen.safeArea.width)
+            #expect(need.payload.body?.top == nil)
+            #expect(guest == GuestEdges.bottomArea(for: screen, bottomDeferred: true))
+        }
+        for explicit in ScreenArea.allCases {
+            preferences.keep(explicit)
+            #expect(preferences.launch(automated: false).area == explicit)
+        }
+    }
+
     private func bottom(_ reading: ScreenReading, deferred: Bool = true) throws -> WholeScreenLayout {
         try layoutOf(reading, deferred: deferred, area: .bottom)
     }

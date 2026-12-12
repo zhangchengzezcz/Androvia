@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+name: Assemble Androvia IPA
+on:
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: Numeric draft release ID with Androvia.delta and Androvia.ipa.sha256
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.repository == 'zhangchengzezcz/Androvia' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Reuse matching ZIP streams from the original release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DRAFT: ${{ inputs.draft }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$DRAFT" =~ ^[0-9]+$ ]]
+          gh api "repos/$GH_REPO/releases/$DRAFT" > release.json
+          jq -e --arg sha "$GITHUB_SHA" '.draft and .target_commitish == $sha' release.json
+          tag=$(jq -r .tag_name release.json)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          for name in Androvia.delta Androvia.ipa.sha256; do
+            id=$(jq -er --arg n "$name" '.assets[]|select(.name==$n and .state=="uploaded")|.id' release.json)
+            gh api -H 'Accept: application/octet-stream' "repos/$GH_REPO/releases/assets/$id" > "$name"
+          done
+          gh api -H 'Accept: application/octet-stream' "repos/$GH_REPO/releases/assets/869746706" > Orbito.ipa
+          echo '36e0e60a23ac3b62fcb1e7a047a03886551ea04fff9d91b69b14257f6c3f4ee7  Orbito.ipa' | sha256sum -c -
+          python3 - <<'PY'
+          import struct
+          with open("Orbito.ipa","rb") as base, open("Androvia.delta","rb") as patch, open("Androvia.ipa","wb") as out:
+              while header := patch.read(24):
+                  literal, offset, reused = struct.unpack("<QQQ", header)
+                  if out.tell() + literal + reused >= 2**31:
+                      raise ValueError("IPA too large")
+                  base.seek(offset)
+                  for source, size in ((patch,literal),(base,reused)):
+                      while size:
+                          data = source.read(min(size,1048576))
+                          if not data:
+                              raise ValueError("Incomplete input")
+                          out.write(data)
+                          size -= len(data)
+          PY
+          digest=$(awk 'NR==1 && $2=="Androvia.ipa" {print $1}' Androvia.ipa.sha256)
+          [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+          echo "$digest  Androvia.ipa" | sha256sum -c -
+          gh release upload "$tag" Androvia.ipa
+          gh api "repos/$GH_REPO/releases/$DRAFT" | jq -e --arg digest "sha256:$digest" '.assets[]|select(.name=="Androvia.ipa")|.digest==$digest'

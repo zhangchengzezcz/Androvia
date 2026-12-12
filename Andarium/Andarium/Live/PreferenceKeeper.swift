@@ -41,7 +41,7 @@ final class PreferenceKeeper {
         if let on = model.highRefreshToKeep { HighRefreshPreference(defaults: defaults).keep(on) }
         // Only a value that differs from what is read is written, so an install that never
         // chose keeps no value and follows the default (`ScreenAreaPreference.defaultArea`).
-        let screenArea = ScreenAreaPreference(defaults: defaults)
+        let screenArea = ScreenAreaPreference(defaults: defaults, onPhone: model.host.idiom == .phone)
         if let area = model.screenAreaToKeep, screenArea.area != area { screenArea.keep(area) }
     }
 

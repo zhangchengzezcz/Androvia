@@ -74,10 +74,31 @@ final class OrbitoUITests: XCTestCase {
     }
 
     @MainActor
+    func testRecoveryDashboard() {
+        let app = launch("home")
+        let recovery = app.buttons["orbito-recovery"].firstMatch
+        XCTAssertTrue(recovery.waitForExistence(timeout: 12))
+        recovery.tap()
+        for id in ["folder.fill", "clock.arrow.circlepath", "play.fill", "wrench.and.screwdriver.fill"] {
+            XCTAssertTrue(app.buttons["orbito-tile-" + id].firstMatch.waitForExistence(timeout: 5))
+        }
+        capture("Androvia-Recovery")
+    }
+
+    @MainActor
+    private func capture(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    @MainActor
     func testRecoveryPad() {
         let app = launch("recovery")
         let down = app.buttons["下移"].firstMatch
         XCTAssertTrue(down.waitForExistence(timeout: 12))
+        capture("Lineage-Recovery")
         down.tap()
         app.buttons["上移"].firstMatch.tap()
         app.buttons["收起按键"].firstMatch.tap()

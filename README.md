@@ -2,7 +2,7 @@
 
 这是基于 [Kernarium / Andarium 1.2](https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.2) 的个人实验版本。应用标识为 `app.orbito.androidvm`。原 Andarium 和 Androvia 使用不同的沙盒、虚拟机和调试密钥，不会自动迁移账号。
 
-## 第一次安装 · 1.4.1（24）
+## 第一次安装 · 1.4.2（25）
 
 1. 用 [Androvia Link](DesktopLink/README.md)、AltStore 或 SideStore 等工具给 **Androvia.ipa** 重新签名并侧载。要求 iOS 26 或以上、支持 Metal 4 的设备。若工具提示覆盖原 Andarium，请取消并核对应用标识。
 2. 打开 Androvia，在「选择系统版本」中选一种安装方式。首次启动默认选中原版。已有虚拟机可从首页「系统恢复与安装」进入同样的选项。
@@ -16,6 +16,10 @@
 | 从文件安装 | 先把桌面的 **Android17-Play.orbito** 或上面指定的原始 ZIP 保存到 iPhone 的「文件」。不用解压。网络慢时推荐使用预制包。 |
 
 建议预留至少 3 GB 安装空间，另需虚拟机数据盘空间。组装时请保持 Androvia 在前台。预制包和 ZIP 组装版的组件来源相同，磁盘布局和摘要不同，系统列表会分别保留。已使用预制包的用户可直接沿用。
+
+## iPhone 显示区域
+
+默认从系统安全区顶部显示 Android，底部延伸至屏幕边缘。请从 Android 状态栏下拉通知，屏幕物理顶边仍由 iOS 管理。若已选过全屏，可在首页「屏幕区域」选择「延伸到底部」（Extend to bottom），下次启动生效。分辨率调整不会改变这个起点。
 
 ## Mac 上直接试用
 

@@ -93,15 +93,19 @@ public struct ScreenAreaPreference {
     public static let defaultArea = ScreenArea.whole
 
     private let defaults: UserDefaults
+    private let initialArea: ScreenArea
 
-    public init(defaults: UserDefaults = .standard) {
+    // Use the same point-space rectangle for Android, rendering and touch.
+    // On phones, keep notification gestures below the system's top edge.
+    public init(defaults: UserDefaults = .standard, onPhone: Bool = false) {
         self.defaults = defaults
+        initialArea = onPhone ? .bottom : Self.defaultArea
     }
 
-    /// The last value kept; `defaultArea` until one is, and where the stored
+    /// The last value kept; the device default until one is, and where the stored
     /// string is none of the values (a value restored from elsewhere).
     public var area: ScreenArea {
-        defaults.string(forKey: Self.key).flatMap(ScreenArea.init(rawValue:)) ?? Self.defaultArea
+        defaults.string(forKey: Self.key).flatMap(ScreenArea.init(rawValue:)) ?? initialArea
     }
 
     public func keep(_ area: ScreenArea) {
@@ -135,7 +139,7 @@ public struct ScreenAreaPreference {
     /// a run does not inherit the person's choice; only a launch with none
     /// carries the earlier switch over and restores the kept value.
     public func launch(automated: Bool) -> Launch {
-        if automated { return Launch(area: Self.defaultArea, keepsChanges: false) }
+        if automated { return Launch(area: initialArea, keepsChanges: false) }
         migrate()
         return Launch(area: area, keepsChanges: true)
     }

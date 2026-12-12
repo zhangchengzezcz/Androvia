@@ -66,7 +66,7 @@ fn hash(mut file: impl Read) -> Result<String> {
 pub fn prepare(path: &Path) -> Result<(tempfile::TempDir, PathBuf)> {
     let mut file = File::open(path).map_err(|_| "请选择从发布页 下载的 Androvia.ipa。")?;
     if hash(&mut file)? != DIGEST {
-        return Err("安装包校验失败。请使用未修改的 Androvia 1.4.1（24）原始 IPA。");
+        return Err("安装包校验失败。请使用未修改的 Androvia 1.4.2（25）原始 IPA。");
     }
     file.rewind().map_err(|_| "无法重新读取安装包。")?;
     let tmp = tempfile::tempdir().map_err(|_| "无法创建临时目录。")?;

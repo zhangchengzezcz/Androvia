@@ -1,6 +1,6 @@
 # Androvia Link
 
-Windows 11 x64（C# 与 WPF Fluent）和 Apple 芯片 Mac（macOS 26 以上，SwiftUI 与 Liquid Glass） 上的 USB 安装与手动续签工具。仅接受 [Androvia 1.4.1（24）的原始 Androvia.ipa](https://github.com/zhangchengzezcz/Orbito/releases/tag/v1.4.1)。解压工具后将 IPA 放在应用旁边或手动选择。电脑临时目录建议留出 5 GB，手机另需系统镜像与虚拟机数据空间。
+Windows 11 x64（C# 与 WPF Fluent）和 Apple 芯片 Mac（macOS 26 以上，SwiftUI 与 Liquid Glass） 上的 USB 安装与手动续签工具。仅接受 [Androvia 1.4.2（25）的原始 Androvia.ipa](https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.4.2)。解压工具后将 IPA 放在应用旁边或手动选择。电脑临时目录建议留出 5 GB，手机另需系统镜像与虚拟机数据空间。
 
 Windows 需要 Apple Devices 或带 Apple Mobile Device 驱动的 iTunes，以及系统中文字体。Mac 包为本地临时签名，未经 Apple 公证，Windows 程序未做发布者签名。请先从公开仓库核对下载摘要。系统可能阻止启动。
 
@@ -14,7 +14,7 @@ Windows 需要 Apple Devices 或带 Apple Mobile Device 驱动的 iTunes，以�
 
 ## 构建和致谢
 
-界面通过匿名管道调用独立的 Rust 引擎。Windows 使用 .NET 10 和仓库的 Androvia Link 工作流构建。Mac 使用 Mac/build.sh。在 DesktopLink 中使用稳定版 Rust 运行 `cargo test --release --locked` 和 `cargo build --release --locked`。运行生成的程序并给出 `--check Androvia.ipa` 可离线检查包，使用 `--devices` 枚举 USB 设备。源码见 [Androvia](https://github.com/zhangchengzezcz/Orbito/tree/main/DesktopLink)。
+界面通过匿名管道调用独立的 Rust 引擎。Windows 使用 .NET 10 和仓库的 Androvia Link 工作流构建。Mac 使用 Mac/build.sh。在 DesktopLink 中使用稳定版 Rust 运行 `cargo test --release --locked` 和 `cargo build --release --locked`。运行生成的程序并给出 `--check Androvia.ipa` 可离线检查包，使用 `--devices` 枚举 USB 设备。源码见 [Androvia](https://github.com/zhangchengzezcz/Androvia/tree/main/DesktopLink)。
 
 本工具按 GNU GPL v2 或更新版本发布，见 LICENSE。感谢 imxieyi 的 [Kernarium / Andarium](https://github.com/imxieyi/Kernarium)、[isideload](https://github.com/nab138/isideload) 和 iLoader、idevice、apple-codesign-quick、Microsoft .NET 与 WPF、Apple SwiftUI 与 Rust 社区。安装和续签流程参考 [AltStore](https://github.com/altstoreio/AltStore) 与 [SideStore](https://github.com/SideStore/SideStore)。第三方依赖和许可见 NOTICES.txt。项目与 Apple、Google 无隶属关系。
 

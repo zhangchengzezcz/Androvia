@@ -247,7 +247,7 @@ struct AppEntry {
         applyDisplay(to: model)
         model.backgroundModes = backgroundModes
         if let displayEdges { model.system.displayEdges = displayEdges }
-        if let screenArea { model.screenArea = screenArea }
+        model.screenArea = screenArea ?? (host.idiom == .phone ? .bottom : ScreenAreaPreference.defaultArea)
         model.sideKeysIdleOpacity = SideKeysPreference.clampedIdleOpacity(Double(sideKeysIdleOpacity ?? 100) / 100)
         if let sideKeysIdleDelay { model.sideKeysIdleDelay = .seconds(max(sideKeysIdleDelay, 1)) }
         let files = MockGuestFiles()
