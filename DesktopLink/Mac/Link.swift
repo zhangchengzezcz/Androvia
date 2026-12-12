@@ -3,10 +3,10 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 @main
-struct OrbitoLink: App {
+struct AndroviaLink: App {
     init() { signal(SIGPIPE, SIG_IGN) }
     var body: some Scene {
-        Window("Orbito Link", id: "main") {
+        Window("Androvia Link", id: "main") {
             LinkView()
         }
         .windowResizability(.contentSize)
@@ -14,7 +14,14 @@ struct OrbitoLink: App {
     }
 }
 
+struct SMSChoice: Identifiable, Decodable {
+    let id: UInt32
+    let tail: String
+}
+
 struct Message: Decodable {
+    let numbers: [SMSChoice]?
+    let sms, choose, retry: Bool?
     let devices: [String]?
     let status, error, done: String?
     let verify: Bool?
@@ -26,7 +33,7 @@ final class Model {
     var devices = [String]()
     var selected = ""
     var ipa: URL? = {
-        let url = Bundle.main.bundleURL.deletingLastPathComponent().appendingPathComponent("Orbito.ipa")
+        let url = Bundle.main.bundleURL.deletingLastPathComponent().appendingPathComponent("Androvia.ipa")
         return FileManager.default.fileExists(atPath: url.path) ? url : nil
     }()
     var email = ""
@@ -38,6 +45,9 @@ final class Model {
     var verifying = false
     var teams = [String]()
     var code = ""
+    var methods = [SMSChoice]()
+    var sms = false
+    var choosing = false
     var pipe: Pipe?
     var ready: Bool {
         !busy && consent && !selected.isEmpty && ipa != nil &&
@@ -59,18 +69,19 @@ final class Model {
         verifying = false
         teams = []
     }
-    func run(sign: Bool = false, check: URL? = nil) async {
+    func run(sign: Bool = false, check: URL? = nil, jit: Bool = false) async {
         guard !busy, !sign || ready else { return }
         busy = true
         failed = false
         status = sign || check != nil ? "正在校验安装包…" : "正在检测设备…"
-        if !sign && check == nil { selected = ""; devices = [] }
+        if jit { status = "请在 Androvia 首页确认使用 StikDebug。" }
+        if !sign && check == nil && !jit { selected = ""; devices = [] }
         let p = Process()
         let output = Pipe()
         let input = Pipe()
         pipe = input
         p.executableURL = Bundle.main.executableURL?.deletingLastPathComponent().appendingPathComponent("orbito-engine")
-        p.arguments = check.map { ["--check", $0.path] } ?? [sign ? "--sign" : "--devices"]
+        p.arguments = check.map { ["--check", $0.path] } ?? [jit ? "--jit" : sign ? "--sign" : "--devices"]
         p.standardInput = input
         p.standardOutput = output
         p.standardError = FileHandle.nullDevice
@@ -85,6 +96,7 @@ final class Model {
         }
         do {
             try p.run()
+            if jit { try write(selected) }
             if sign, let ipa {
                 try write(selected)
                 try write(ipa.path)
@@ -106,7 +118,13 @@ final class Model {
                 if let s = message.error { failed = true; status = s; finished = true }
                 if let s = message.done { status = s; finished = true }
                 if let list = message.teams { teams = list }
-                if message.verify == true { verifying = true }
+                if message.verify == true {
+                    methods = message.numbers ?? []
+                    sms = message.sms == true
+                    choosing = message.choose == true
+                    status = message.retry == true ? "上次验证未通过，请重试或切换方式。" : "请在三分钟内完成验证。"
+                    verifying = true
+                }
             }
             if !finished { failed = true; status = "服务意外结束，请重新连接设备。" }
         } catch {
@@ -119,22 +137,22 @@ final class Model {
 struct LinkView: View {
     @State private var model = Model()
     @State private var about = false
-    private let release = URL(string: "https://github.com/zhangchengzezcz/Orbito/releases/tag/v1.3.1")!
+    private let release = URL(string: "https://github.com/zhangchengzezcz/Orbito/releases/tag/v1.4.0")!
 
     var body: some View {
         VStack(spacing: 18) {
             HStack(spacing: 12) {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 68, height: 68)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Orbito Link").font(.system(size: 27, weight: .semibold, design: .rounded))
-                    Text("iPhone 与 iPad  ·  Orbito 1.3.1 (22)").foregroundStyle(.secondary)
+                    Text("Androvia Link").font(.system(size: 27, weight: .semibold, design: .rounded))
+                    Text("iPhone 与 iPad  ·  Androvia 1.4.0 (23)").foregroundStyle(.secondary)
                 }
                 Spacer()
                 Button { about = true } label: { Image(systemName: "info.circle") }
                     .buttonStyle(.glass).controlSize(.large).help("许可与致谢")
             }
             if model.verifying || !model.teams.isEmpty {
-                challenge
+                ScrollView { challenge }
             } else {
                 VStack(spacing: 16) {
                     HStack {
@@ -146,6 +164,9 @@ struct LinkView: View {
                             }
                         }.labelsHidden()
                         Spacer()
+                        Button("开启 JIT") { Task { await model.run(jit: true) } }
+                            .disabled(model.selected.isEmpty).buttonStyle(.glass)
+                            .help("USB 直连，在手机首页确认使用 StikDebug")
                         Button { Task { await model.run() } } label: { Image(systemName: "arrow.clockwise") }
                             .buttonStyle(.glass).help("刷新设备")
                     }
@@ -168,7 +189,7 @@ struct LinkView: View {
                     SecureField("密码，仅本次使用", text: $model.password)
                     Text("账户由 Apple 验证，使用 ani.iloader.app 的 Anisette 服务。签名私钥和验证状态存入系统钥匙串。")
                         .foregroundStyle(.secondary).font(.callout).fixedSize(horizontal: false, vertical: true)
-                    Toggle("允许注册所选设备、申请开发签名并安装 Orbito", isOn: $model.consent)
+                    Toggle("允许注册所选设备、申请开发签名并安装 Androvia", isOn: $model.consent)
                 }.textFieldStyle(.roundedBorder).controlSize(.large).card().disabled(model.busy)
             }
             HStack {
@@ -200,8 +221,8 @@ struct LinkView: View {
         .interactiveDismissDisabled(model.busy)
         .sheet(isPresented: $about) {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Orbito Link · GPL 2.0+").font(.title2.bold())
-                Text("感谢 Kernarium / Andarium、isideload、iLoader、idevice、apple-codesign-quick、AltStore 和 SideStore。")
+                Text("Androvia Link · GPL 2.0+").font(.title2.bold())
+                Text("感谢 Kernarium / Andarium、isideload、iLoader、idevice、apple-codesign-quick、StikDebug、AltStore 和 SideStore。")
                 ForEach(["README.md", "LICENSE", "NOTICES.txt"], id: \.self) { file in
                     Button(file) {
                         if let url = Bundle.main.url(forResource: file, withExtension: nil) {
@@ -217,11 +238,20 @@ struct LinkView: View {
         VStack(alignment: .leading, spacing: 14) {
             if model.verifying {
                 Text("Apple 双重认证").font(.title2)
-                SecureField("六位验证码", text: $model.code)
+                if !model.choosing {
+                    Text(model.sms ? "请输入短信验证码" : "请输入受信任设备上的验证码")
+                    SecureField("六位验证码", text: $model.code)
                 HStack {
                     Button("验证") { model.answer(model.code) }.buttonStyle(.glassProminent)
                         .disabled(model.code.count != 6 || !model.code.allSatisfy(\.isNumber))
                     Button("重新发送") { model.answer("resend") }
+                }
+                }
+                if model.choosing || model.sms {
+                    Button("发送到受信任设备") { model.answer("devices") }
+                }
+                ForEach(model.methods) { number in
+                    Button("短信验证 · 尾号 " + number.tail) { model.answer("sms:" + String(number.id)) }
                 }
             } else {
                 Text("选择开发团队").font(.title2)
