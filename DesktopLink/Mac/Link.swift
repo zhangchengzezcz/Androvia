@@ -9,7 +9,7 @@ struct AndroviaLink: App {
         Window("Androvia Link", id: "main") {
             LinkView()
         }
-        .windowResizability(.contentSize)
+        .windowResizability(.contentMinSize)
         .windowStyle(.hiddenTitleBar)
     }
 }
@@ -137,84 +137,103 @@ final class Model {
 struct LinkView: View {
     @State private var model = Model()
     @State private var about = false
-    private let release = URL(string: "https://github.com/zhangchengzezcz/Orbito/releases/tag/v1.4.0")!
+    @State private var jitMode = false
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    private var brand: NSImage {
+        guard let url = Bundle.main.url(forResource: scheme == .dark ? "Dark" : "Light", withExtension: "png"),
+              let image = NSImage(contentsOf: url) else { return NSApp.applicationIconImage }
+        return image
+    }
+    private let release = URL(string: "https://github.com/zhangchengzezcz/Orbito/releases/tag/v1.4.1")!
 
     var body: some View {
         VStack(spacing: 18) {
             HStack(spacing: 12) {
-                Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 68, height: 68)
+                Image(nsImage: brand).resizable().frame(width: 54, height: 54).clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous)).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Androvia Link").font(.system(size: 27, weight: .semibold, design: .rounded))
-                    Text("iPhone 与 iPad  ·  Androvia 1.4.0 (23)").foregroundStyle(.secondary)
+                    Text("iPhone 与 iPad  ·  Androvia 1.4.1 (24)").foregroundStyle(.secondary)
                 }
                 Spacer()
                 Button { about = true } label: { Image(systemName: "info.circle") }
-                    .buttonStyle(.glass).controlSize(.large).help("许可与致谢")
+                    .buttonStyle(.glass).controlSize(.large).help("许可与致谢").accessibilityLabel("许可与致谢")
             }
             if model.verifying || !model.teams.isEmpty {
                 ScrollView { challenge }
             } else {
-                VStack(spacing: 16) {
-                    HStack {
-                        Label("设备", systemImage: "iphone")
-                        Picker("设备", selection: $model.selected) {
-                            Text("选择 USB 设备").tag("")
-                            ForEach(model.devices, id: \.self) { id in
-                                Text("USB  ·  \(id.suffix(6))").tag(id)
-                            }
-                        }.labelsHidden()
-                        Spacer()
-                        Button("开启 JIT") { Task { await model.run(jit: true) } }
-                            .disabled(model.selected.isEmpty).buttonStyle(.glass)
-                            .help("USB 直连，在手机首页确认使用 StikDebug")
-                        Button { Task { await model.run() } } label: { Image(systemName: "arrow.clockwise") }
-                            .buttonStyle(.glass).help("刷新设备")
-                    }
-                    Divider()
-                    HStack {
-                        Label("应用", systemImage: "shippingbox")
-                        Text(model.ipa?.lastPathComponent ?? "请选择原始 IPA").lineLimit(1)
-                            .foregroundStyle(.secondary).help(model.ipa?.path ?? "")
-                        Spacer()
-                        if let ipa = model.ipa {
-                            Button("校验") { Task { await model.run(check: ipa) } }
-                                .buttonStyle(.glass).help("在本地校验 SHA-256 和系统镜像")
+                HStack(spacing: 12) {
+                    Label("设备", systemImage: "iphone")
+                    Picker("设备", selection: $model.selected) {
+                        Text("选择 USB 设备").tag("")
+                        ForEach(model.devices, id: \.self) { id in
+                            Text("USB  ·  \(id.suffix(6))").tag(id)
                         }
-                        Button("选择…") { model.choose() }.buttonStyle(.glass)
+                    }.labelsHidden().frame(maxWidth: .infinity)
+                    Button("刷新", systemImage: "arrow.clockwise") { Task { await model.run() } }
+                        .buttonStyle(.glass)
+                }.controlSize(.large).disabled(model.busy)
+                Picker("操作", selection: $jitMode) {
+                    Text("安装与续签").tag(false)
+                    Text("开启 JIT").tag(true)
+                }
+                .pickerStyle(.segmented).labelsHidden().controlSize(.large).disabled(model.busy)
+                .onChange(of: jitMode) {
+                    model.password = ""
+                    model.consent = false
+                    model.failed = false
+                    model.status = model.selected.isEmpty ? "请连接设备，解锁并信任电脑后刷新。" :
+                        (jitMode ? "请在手机首页确认本次请求。" : "续签请使用原账户和团队。")
+                }
+                ScrollView {
+                    if jitMode {
+                        VStack(alignment: .leading, spacing: 18) {
+                            Label("通过 USB 开启 JIT", systemImage: "bolt.fill").font(.title2.weight(.semibold))
+                            Text("无需输入 Apple 账户，也无需连接同一 Wi-Fi。").foregroundStyle(.secondary)
+                            Divider()
+                            Label("打开开发者模式，完成 StikDebug 配对和本地隧道配置。", systemImage: "1.circle")
+                            Label("打开 Androvia，停留在虚拟机首页。", systemImage: "2.circle")
+                            Label("点下方「开启 JIT」，在手机上确认请求。", systemImage: "3.circle")
+                            Text("仅本次运行有效。退出应用后需要重新开启。").foregroundStyle(.secondary)
+                        }.card()
+                    } else {
+                        signing
                     }
-                }.card().disabled(model.busy)
-                VStack(alignment: .leading, spacing: 13) {
-                    Label("Apple 账户", systemImage: "person.crop.circle").font(.headline)
-                    TextField("邮箱地址", text: $model.email).textContentType(.username)
-                    SecureField("密码，仅本次使用", text: $model.password)
-                    Text("账户由 Apple 验证，使用 ani.iloader.app 的 Anisette 服务。签名私钥和验证状态存入系统钥匙串。")
-                        .foregroundStyle(.secondary).font(.callout).fixedSize(horizontal: false, vertical: true)
-                    Toggle("允许注册所选设备、申请开发签名并安装 Androvia", isOn: $model.consent)
-                }.textFieldStyle(.roundedBorder).controlSize(.large).card().disabled(model.busy)
+                }.scrollBounceBehavior(.basedOnSize).disabled(model.busy)
             }
             HStack {
                 if model.busy { ProgressView().controlSize(.small) }
+                else if model.failed { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.red) }
+                else { Image(systemName: "info.circle").foregroundStyle(.secondary) }
                 Text(model.status).foregroundStyle(model.failed ? Color.red : .secondary).font(.callout)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer()
             }
-            Spacer(minLength: 0)
+            if !model.verifying && model.teams.isEmpty {
             GlassEffectContainer(spacing: 16) {
                 HStack {
+                    if jitMode {
+                        Spacer()
+                        Button("开启 JIT", systemImage: "bolt.fill") { Task { await model.run(jit: true) } }
+                            .buttonStyle(.glassProminent).controlSize(.extraLarge)
+                            .disabled(model.selected.isEmpty || model.busy)
+                    } else {
                     Link("下载原始 IPA", destination: release)
                     Spacer()
                     Button { Task { await model.run(sign: true) } } label: {
                         Label("签名并安装 / 续签", systemImage: "arrow.down.to.line").padding(.horizontal, 12)
                     }.buttonStyle(.glassProminent).controlSize(.extraLarge).disabled(!model.ready)
+                    }
                 }
             }
         }
-        .padding(26).frame(width: 508, height: 595)
+        }
+        .padding(24).frame(minWidth: 500, idealWidth: 536, minHeight: 520, idealHeight: 650)
         .background {
             ZStack {
                 Color(nsColor: .windowBackgroundColor)
-                LinearGradient(colors: [.cyan.opacity(0.19), .clear, .blue.opacity(0.13)],
-                               startPoint: .topLeading, endPoint: .bottomTrailing)
+                if !reduceTransparency { LinearGradient(colors: [.cyan.opacity(0.19), .clear, .blue.opacity(0.13)],
+                               startPoint: .topLeading, endPoint: .bottomTrailing) }
             }.ignoresSafeArea()
         }
         .task { await model.run() }
@@ -233,6 +252,28 @@ struct LinkView: View {
                 Button("完成") { about = false }.buttonStyle(.glassProminent)
             }.padding(28).frame(width: 420)
         }
+    }
+    var signing: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Image(systemName: "shippingbox").foregroundStyle(.secondary)
+                Text(model.ipa?.lastPathComponent ?? "请选择原始 IPA").lineLimit(1)
+                    .truncationMode(.middle).help(model.ipa?.path ?? "")
+                Spacer()
+                if let ipa = model.ipa {
+                    Button("校验") { Task { await model.run(check: ipa) } }
+                        .help("在本地校验 SHA-256 和系统镜像")
+                }
+                Button("选择…") { model.choose() }
+            }
+            Divider()
+            Label("Apple 账户", systemImage: "person.crop.circle").font(.headline)
+            TextField("邮箱地址", text: $model.email).textContentType(.username)
+            SecureField("密码，仅本次使用", text: $model.password)
+            Text("Apple 验证账户，ani.iloader.app 提供 Anisette 服务。签名私钥和验证状态保存在系统钥匙串。")
+                .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            Toggle("允许注册所选设备、申请开发签名并安装 Androvia", isOn: $model.consent)
+        }.textFieldStyle(.roundedBorder).controlSize(.large).card()
     }
     var challenge: some View {
         VStack(alignment: .leading, spacing: 14) {
