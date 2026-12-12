@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+[package]
+name = "orbito-link"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-2.0-or-later"
+publish = false
+
+[dependencies]
+isideload = "=0.6.0"
+idevice = { version = "=0.1.68", default-features = false, features = ["usbmuxd", "ring"] }
+tokio = { version = "1.54", features = ["rt-multi-thread", "time"] }
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
+sha2 = "0.11"
+zeroize = "1"
+apple-codesign-quick = "=0.1.0"
+tempfile = "3"
+zip = {version = "9.9", default-features = false, features = ["deflate"]}
+plist = "1.10"
+eframe = { version = "=0.32.3", default-features = false, features = ["glow", "default_fonts"] }
+rfd = "0.15"
+[profile.release]
+strip = true
+opt-level = 2

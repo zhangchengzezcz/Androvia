@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+name: Orbito Link
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['DesktopLink/**', '.github/workflows/orbito-link.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: DesktopLink
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: DesktopLink
+      - run: rustup update stable --no-self-update
+      - run: cargo +stable test --release --locked
+      - run: cargo +stable build --release --locked
+      - run: |
+          Copy-Item target/release/orbito-link.exe 'Orbito Link.exe'
+          Compress-Archive -Path 'Orbito Link.exe',README.md,LICENSE,NOTICES.txt -DestinationPath Orbito-Link-Windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: DesktopLink/Orbito-Link-Windows-x64.zip
+          if-no-files-found: error
