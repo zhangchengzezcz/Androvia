@@ -23,7 +23,7 @@ use std::{
 };
 use zeroize::Zeroizing;
 
-pub const DIGEST: &str = "36e0e60a23ac3b62fcb1e7a047a03886551ea04fff9d91b69b14257f6c3f4ee7";
+pub const DIGEST: &str = "2d9af12864a32006b6aa55c02c2c1dc5208d8573067dfdb67e0721a3f2819c9c";
 pub const ID: &str = "app.orbito.androidvm";
 const SERVICE: &str = "app.orbito.link.signing";
 type Result<T> = std::result::Result<T, &'static str>;
@@ -64,9 +64,9 @@ fn hash(mut file: impl Read) -> Result<String> {
 // Extract only a verified release, into a unique temporary directory.
 // Hand the directory to the signer so it never modifies the original IPA.
 pub fn prepare(path: &Path) -> Result<(tempfile::TempDir, PathBuf)> {
-    let mut file = File::open(path).map_err(|_| "请选择从私有 Release 下载的 Orbito.ipa。")?;
+    let mut file = File::open(path).map_err(|_| "请选择从私有 Release 下载的 Androvia.ipa。")?;
     if hash(&mut file)? != DIGEST {
-        return Err("安装包校验失败。请使用未修改的 Orbito 1.3.1（22）原始 IPA。");
+        return Err("安装包校验失败。请使用未修改的 Androvia 1.4.0（23）原始 IPA。");
     }
     file.rewind().map_err(|_| "无法重新读取安装包。")?;
     let tmp = tempfile::tempdir().map_err(|_| "无法创建临时目录。")?;
@@ -74,7 +74,7 @@ pub fn prepare(path: &Path) -> Result<(tempfile::TempDir, PathBuf)> {
     archive
         .extract(tmp.path())
         .map_err(|_| "解包失败，请检查临时目录是否有 5 GB 可用空间。")?;
-    let dir = tmp.path().join("Payload/Orbito.app");
+    let dir = tmp.path().join("Payload/Androvia.app");
     let info = Value::from_file(dir.join("Info.plist")).map_err(|_| "应用清单读取失败。")?;
     if info
         .as_dictionary()
@@ -143,7 +143,7 @@ pub async fn sign(
         .into_iter()
         .find(|d| d.udid == selected.udid)
         .ok_or("目标设备已断开。")?;
-    let provider = usb.to_provider(UsbmuxdAddr::default(), "Orbito Link");
+    let provider = usb.to_provider(UsbmuxdAddr::default(), "Androvia Link");
     let device = IdeviceInfo::from_device(&provider)
         .await
         .map_err(|_| "请解锁 iPhone 或 iPad，确认信任此电脑并重新连接。")?;
@@ -209,7 +209,7 @@ pub async fn sign(
     )
     .storage(Box::new(KeyringStorage::new(SERVICE.into())))
     .max_certs_behavior(MaxCertsBehavior::Error)
-    .machine_name("Orbito Link".into())
+    .machine_name("Androvia Link".into())
     .build();
     status("申请内存权限和描述文件，签名中…");
     let (signed,_)=signer.sign_app(dir,Some(team.clone()),true,None::<fn(f32)->std::future::Ready<()>>,None,Some(&device.udid)).await

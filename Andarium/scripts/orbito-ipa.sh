@@ -3,8 +3,8 @@
 # Create a locally sealed container for a sideloading tool to re-sign.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-target="${ORBITO_IPA:-$PWD/Orbito.ipa}"
-[[ ! -e "$target" ]] || { echo "Move the previous Orbito.ipa first." >&2; exit 1; }
+target="${ORBITO_IPA:-$PWD/Androvia.ipa}"
+[[ ! -e "$target" ]] || { echo "Move the previous Androvia.ipa first." >&2; exit 1; }
 source_app=${1:-}
 if [[ -z "$source_app" ]]; then
     xcodebuild -project Andarium/Andarium.xcodeproj -scheme Andarium -configuration Release \
@@ -14,7 +14,7 @@ fi
 stage=$(mktemp -d "${TMPDIR:-/tmp}/orbito-ipa.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 mkdir "$stage/Payload"
-app="$stage/Payload/Orbito.app"
+app="$stage/Payload/Androvia.app"
 cp -RX "$source_app" "$app"
 [[ $(plutil -extract CFBundleIdentifier raw "$app/Info.plist") == app.orbito.androidvm ]]
 xattr -cr "$app"
@@ -43,7 +43,7 @@ with zipfile.ZipFile(stage / "orbito.zip", "w", compression=zipfile.ZIP_DEFLATED
             raise SystemExit("Unexpected symlink in iOS bundle")
         archive.write(item, item.relative_to(stage))
 with zipfile.ZipFile(stage / "orbito.zip") as archive:
-    if archive.read("Payload/Orbito.app/致谢.md") != Path("致谢.md").read_bytes():
+    if archive.read("Payload/Androvia.app/致谢.md") != Path("致谢.md").read_bytes():
         raise SystemExit("Credits missing from IPA")
 PYTHON
 unzip -tq "$stage/orbito.zip"

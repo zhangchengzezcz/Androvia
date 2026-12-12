@@ -1,6 +1,6 @@
-# Orbito Link
+# Androvia Link
 
-Windows 11 x64（C# 与 WPF Fluent）和 Apple 芯片 Mac（macOS 26 以上，SwiftUI 与 Liquid Glass） 上的 USB 安装与手动续签工具。仅接受 [Orbito 1.3.1（22）的原始 Orbito.ipa](https://github.com/zhangchengzezcz/Orbito/releases/tag/v1.3.1)。解压工具后将 IPA 放在应用旁边或手动选择。电脑临时目录建议留出 5 GB，手机另需系统镜像与虚拟机数据空间。
+Windows 11 x64（C# 与 WPF Fluent）和 Apple 芯片 Mac（macOS 26 以上，SwiftUI 与 Liquid Glass） 上的 USB 安装与手动续签工具。仅接受 [Androvia 1.4.0（23）的原始 Androvia.ipa](https://github.com/zhangchengzezcz/Orbito/releases/tag/v1.4.0)。解压工具后将 IPA 放在应用旁边或手动选择。电脑临时目录建议留出 5 GB，手机另需系统镜像与虚拟机数据空间。
 
 Windows 需要 Apple Devices 或带 Apple Mobile Device 驱动的 iTunes，以及系统中文字体。Mac 包为本地临时签名，未经 Apple 公证，Windows 程序未做发布者签名。请先从私有仓库核对下载摘要。系统可能阻止启动。
 
@@ -14,6 +14,14 @@ Windows 需要 Apple Devices 或带 Apple Mobile Device 驱动的 iTunes，以�
 
 ## 构建和致谢
 
-界面通过匿名管道调用独立的 Rust 引擎。Windows 使用 .NET 10 和仓库的 Orbito Link 工作流构建。Mac 使用 Mac/build.sh。在 DesktopLink 中使用稳定版 Rust 运行 `cargo test --release --locked` 和 `cargo build --release --locked`。运行生成的程序并给出 `--check Orbito.ipa` 可离线检查包和枚举 USB 设备。源码见 [Orbito](https://github.com/zhangchengzezcz/Orbito/tree/main/DesktopLink)。
+界面通过匿名管道调用独立的 Rust 引擎。Windows 使用 .NET 10 和仓库的 Androvia Link 工作流构建。Mac 使用 Mac/build.sh。在 DesktopLink 中使用稳定版 Rust 运行 `cargo test --release --locked` 和 `cargo build --release --locked`。运行生成的程序并给出 `--check Androvia.ipa` 可离线检查包，使用 `--devices` 枚举 USB 设备。源码见 [Androvia](https://github.com/zhangchengzezcz/Orbito/tree/main/DesktopLink)。
 
 本工具按 GNU GPL v2 或更新版本发布，见 LICENSE。感谢 imxieyi 的 [Kernarium / Andarium](https://github.com/imxieyi/Kernarium)、[isideload](https://github.com/nab138/isideload) 和 iLoader、idevice、apple-codesign-quick、Microsoft .NET 与 WPF、Apple SwiftUI 与 Rust 社区。安装和续签流程参考 [AltStore](https://github.com/altstoreio/AltStore) 与 [SideStore](https://github.com/SideStore/SideStore)。第三方依赖和许可见 NOTICES.txt。项目与 Apple、Google 无隶属关系。
+
+## USB 开启 JIT
+
+手机先完成开发者模式、StikDebug 配对和本地隧道配置。连接 USB，解锁手机，停留在 Androvia 1.4 首页，选择电脑上的「开启 JIT」并在手机确认。仅在自己刚发起请求时确认。手机通过 StikDebug 的 universal.js 准备本次进程，退出后需重新开启。请以手机首页显示的状态为准。更改虚拟机内存或 CPU 后可能需要重开应用。
+
+请求经 USB 转发到手机的回环接口，不依赖同一 Wi-Fi、AltServer 或公共 JIT 服务器。首次配对、签名、开发者支持文件和第三方工具可能需要联网。受系统版本、VPN 或设备管理策略限制时可能失败。感谢 StikDebug 和 Andarium 的 JIT 支持。
+
+Apple 双重认证支持受信任设备及 Apple 返回的可用短信号码。号码仅显示尾号，验证码请在本机输入。切换方式或重新发送后请使用最新验证码。

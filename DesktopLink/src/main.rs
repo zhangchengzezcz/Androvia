@@ -101,7 +101,7 @@ fn run() -> Result<(), &'static str> {
         if !dir.join("andarium-system/guest/system.img").is_file() {
             return Err("缺少系统镜像");
         }
-        send(json!({"done":"Orbito 1.3.1 (22) SHA-256 OK"}));
+        send(json!({"done":"Androvia 1.4.0 (23) SHA-256 OK"}));
         return Ok(());
     }
     let rt = tokio::runtime::Runtime::new().map_err(|_| "无法启动服务")?;
@@ -110,6 +110,29 @@ fn run() -> Result<(), &'static str> {
         .map_err(|_| "连接超时")??;
     if cmd == "--devices" {
         send(json!({"devices":list.iter().map(|d|&d.udid).collect::<Vec<_>>()}));
+        return Ok(());
+    }
+    if cmd == "--jit" {
+        let id = input().ok_or("未选择设备")?;
+        let device = list
+            .into_iter()
+            .find(|d| d.udid == id)
+            .ok_or("USB 设备已断开。")?;
+        let state = rt
+            .block_on(async {
+                tokio::time::timeout(Duration::from_secs(145), async {
+                    let mux = idevice::usbmuxd::UsbmuxdConnection::default().await?;
+                    let mut phone = mux
+                        .connect_to_device(device.device_id, 49837, "Androvia Link")
+                        .await?;
+                    phone.send_raw(b"ANDROVIA-JIT-1").await?;
+                    phone.read_raw(1).await
+                })
+                .await
+            })
+            .map_err(|_| "JIT 请求超时，请检查手机上的实际状态。")?
+            .map_err(|_| "请连接 USB，在手机上打开 Androvia 1.4 的首页后重试。")?;
+        send(json!({"done":jit_reply(&state)?}));
         return Ok(());
     }
     if cmd != "--sign" {
@@ -174,4 +197,20 @@ fn run() -> Result<(), &'static str> {
         }
     }
     Err("服务已中断。")
+}
+
+fn jit_reply(state: &[u8]) -> Result<&'static str, &'static str> {
+    match state {
+        b"A" => Ok("手机已确认 JIT 就绪，本次进程有效。"),
+        b"C" => Err("请求已取消或首页不可用。"),
+        b"U" => Err("请检查 StikDebug 配置、开发者模式和虚拟机状态。"),
+        _ => Err("手机没有确认 JIT 就绪，请查看应用首页。"),
+    }
+}
+#[test]
+fn jit_requires_positive_acknowledgement() {
+    assert!(jit_reply(b"A").is_ok());
+    for b in [b"C", b"U", b"F", b"?"] {
+        assert!(jit_reply(b).is_err());
+    }
 }

@@ -52,7 +52,7 @@ struct GSFRegistrationPage: View {
             } header: {
                 Text("未认证设备注册")
             } footer: {
-                Text("在 www.google.com 登录，粘贴 GSF ID 并自行提交。Orbito 不会自动发送 ID。注册不会改变设备的 Play Integrity 状态。")
+                Text("在 www.google.com 登录，粘贴 GSF ID 并自行提交。Androvia 不会自动发送 ID。注册不会改变设备的 Play Integrity 状态。")
             }
         }
         .navigationTitle("Google 设备注册")

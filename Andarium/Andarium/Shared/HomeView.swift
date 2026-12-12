@@ -2,10 +2,12 @@
 
 import AndariumCore
 import SwiftUI
+import Network
 
 /// The only screen before a run: the guest's storage, processors and memory,
 /// its options and Start. Without a guest it offers to set one up.
 struct HomeView: View {
+    @State private var link = AndroviaJITLink()
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// The notes zoom out of the ribbon and back into it.
@@ -51,7 +53,7 @@ struct HomeView: View {
             // The control under the JIT status comes and goes with the wait:
             // the rows below it slide instead of jumping.
             .animation(reduceMotion ? nil : .default, value: model.jitTurnOnOffered)
-            .navigationTitle("Orbito")
+            .navigationTitle("Androvia")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     OrbitoRecoveryButton()
@@ -106,6 +108,16 @@ struct HomeView: View {
         #if FEEDBACK_MAIL
         .sendFeedbackSheet(model)
         #endif
+        .onAppear { link.start(model) }
+        .onDisappear { link.stop() }
+        .alert("允许本次 JIT 请求？", isPresented: Binding(
+            get: { link.pending }, set: { _ in }
+        )) {
+            Button("使用 StikDebug") { link.accept(model) }
+            Button("取消", role: .cancel) { link.finish("C") }
+        } message: {
+            Text("仅在你刚刚从 Androvia Link 发起请求时允许。将打开 StikDebug 为本次运行准备 JIT。")
+        }
         .microphoneAccessAlert()
         .locationAccessAlert()
         .cameraAccessAlert()
@@ -769,5 +781,92 @@ struct ZoomFrom: ViewModifier {
         } else {
             content
         }
+    }
+}
+
+// A USB port forward reaches the device's loopback interface. Never listen
+// on Wi-Fi, trust the caller, or accept a bundle identifier or executable.
+@MainActor @Observable
+private final class AndroviaJITLink {
+    var pending = false
+    private var listener: NWListener?
+    private var current: NWConnection?
+    private var deadline: Task<Void, Never>?
+
+    func start(_ model: AppModel) {
+        guard listener == nil else { return }
+        let parameters = NWParameters.tcp
+        parameters.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: 49837)
+        guard let server = try? NWListener(using: parameters) else { return }
+        listener = server
+        server.newConnectionHandler = { [weak self, weak model] peer in
+            Task { @MainActor in
+                guard let self, let model, self.listener === server, self.current == nil,
+                      UIApplication.shared.applicationState == .active else { peer.cancel(); return }
+                self.receive(peer, model)
+            }
+        }
+        server.start(queue: .main)
+    }
+
+    func receive(_ peer: NWConnection, _ model: AppModel) {
+        current = peer
+        peer.start(queue: .main)
+        deadline = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(5))
+            if !Task.isCancelled { self?.finish("C") }
+        }
+        let magic = Data("ANDROVIA-JIT-1".utf8)
+        peer.receive(minimumIncompleteLength: magic.count, maximumLength: magic.count) { [weak self, weak model] data, _, _, _ in
+            Task { @MainActor in
+                guard let self, self.current === peer, let model else { peer.cancel(); return }
+                guard data == magic, UIApplication.shared.applicationState == .active,
+                      model.sheet == nil, model.orbitoPage == nil else { self.finish("C"); return }
+                model.refreshJit()
+                if model.jitStatus.state == .active { self.finish("A"); return }
+                guard model.jitTurnOnOffered else { self.finish("U"); return }
+                self.deadline?.cancel()
+                self.pending = true
+                self.deadline = Task { [weak self] in
+                    try? await Task.sleep(for: .seconds(30))
+                    if !Task.isCancelled { self?.finish("C") }
+                }
+            }
+        }
+    }
+
+    func accept(_ model: AppModel) {
+        guard pending, model.jitTurnOnOffered else { finish("U"); return }
+        pending = false
+        deadline?.cancel()
+        model.turnOnJit()
+        deadline = Task { [weak self, weak model] in
+            for _ in 0..<200 {
+                try? await Task.sleep(for: .milliseconds(500))
+                guard !Task.isCancelled, let model else { return }
+                switch model.jitStatus.state {
+                case .active: self?.finish("A"); return
+                case .failed, .timedOut, .needsReopen: self?.finish("F"); return
+                default: continue
+                }
+            }
+            self?.finish("F")
+        }
+    }
+
+    func finish(_ status: String) {
+        deadline?.cancel()
+        deadline = nil
+        pending = false
+        guard let peer = current else { return }
+        current = nil
+        peer.send(content: Data(status.utf8), completion: .contentProcessed { _ in peer.cancel() })
+    }
+
+    func stop() {
+        listener?.newConnectionHandler = nil
+        listener?.cancel()
+        listener = nil
+        finish("C")
     }
 }

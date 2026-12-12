@@ -140,7 +140,7 @@ struct InfoSheet: View {
                         StackMark(lit: true, width: 62)
                             .frame(width: 80)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Orbito").font(.title3.weight(.semibold))
+                            Text("Androvia").font(.title3.weight(.semibold))
                             Text("Version \(model.system.appVersion)")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)

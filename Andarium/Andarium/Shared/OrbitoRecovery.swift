@@ -41,7 +41,7 @@ struct OrbitoPanel: View {
             }
             Text(systemName(model.orbitoID)).font(.title2.bold())
             if model.orbitoNeedsRestart {
-                Text("已切换下次启动的镜像。请从多任务界面划掉 Orbito，再重新打开。").font(.subheadline)
+                Text("已切换下次启动的镜像。请从多任务界面划掉 Androvia，再重新打开。").font(.subheadline)
             } else if model.orbitoReturned {
                 Text("上次试启动未完成，已回到原系统和对应数据盘。").font(.subheadline)
             } else {
@@ -106,7 +106,7 @@ struct OrbitoSetup: View {
                 Text("首次设置建议先跳过 Google 登录，进入桌面后再打开 Play 商店登录。")
                     .font(.footnote).foregroundStyle(.secondary)
             }
-            if model.orbitoNeedsRestart { Text("请重新打开 Orbito 以完成切换。").font(.callout) }
+            if model.orbitoNeedsRestart { Text("请重新打开 Androvia 以完成切换。").font(.callout) }
             Button {
                 model.sheet = .create
             } label: {
@@ -315,7 +315,7 @@ struct OrbitoRecovery: View {
                     Section {
                         ProgressView(remote && progress < 0.6 ? "正在下载" : "正在校验并安装", value: progress)
                         Button("取消安装", role: .cancel) { operation?.cancel() }
-                    } footer: { Text("请保持 Orbito 在前台。取消安装不会修改现有镜像。") }
+                    } footer: { Text("请保持 Androvia 在前台。取消安装不会修改现有镜像。") }
                 }
                 if let message { Text(message).font(.callout).foregroundStyle(.secondary) }
                 Group {
@@ -401,7 +401,7 @@ struct OrbitoRecovery: View {
             Button("从「文件」安装", systemImage: "folder.badge.plus") { picking = true }
             Button("从网址安装更新", systemImage: "link") { addingURL = true }
         } footer: {
-            Text("支持 Orbito 签名的 .orbito 包或 MindTheGapps 17 arm64（20261127_104311）原始 ZIP。安装保留原系统。")
+            Text("支持 Androvia 签名的 .orbito 包或 MindTheGapps 17 arm64（20261127_104311）原始 ZIP。安装保留原系统。")
         }
     }
 

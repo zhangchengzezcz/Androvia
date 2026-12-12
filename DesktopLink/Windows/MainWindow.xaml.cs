@@ -14,7 +14,7 @@ public partial class App : Application {}
 public partial class MainWindow : Window
 {
     static readonly string Root = AppContext.BaseDirectory;
-    string ipa = Path.Combine(Root, "Orbito.ipa");
+    string ipa = Path.Combine(Root, "Androvia.ipa");
     string[] ids = [];
     Process? worker;
     bool verifying;
@@ -31,21 +31,22 @@ public partial class MainWindow : Window
     }
     bool protocolReceived;
     void ShowFile() {
-        FileName.Text = File.Exists(ipa) ? Path.GetFileName(ipa) : "请选择 Orbito.ipa";
+        FileName.Text = File.Exists(ipa) ? Path.GetFileName(ipa) : "请选择 Androvia.ipa";
         FileName.ToolTip = ipa;
         UpdateButton();
     }
     void Changed(object s, RoutedEventArgs e) => UpdateButton();
     void UpdateButton() {
         if (!IsLoaded) return;
+        Jit.IsEnabled = Devices.SelectedIndex >= 0;
         Install.IsEnabled = Devices.SelectedIndex >= 0 && File.Exists(ipa) &&
             Consent.IsChecked == true && Email.Text.Trim().Length > 0 && Password.SecurePassword.Length > 0;
     }
     void Choose(object s,RoutedEventArgs e) {
-        var dlg=new OpenFileDialog{Filter="Orbito|*.ipa"};
+        var dlg=new OpenFileDialog{Filter="Androvia|*.ipa"};
         if (dlg.ShowDialog()==true) { ipa=dlg.FileName; ShowFile(); }
     }
-    void Download(object s,RoutedEventArgs e) => Open("https://github.com/zhangchengzezcz/Orbito/releases/tag/v1.3.1");
+    void Download(object s,RoutedEventArgs e) => Open("https://github.com/zhangchengzezcz/Orbito/releases/tag/v1.4.0");
     void License(object s,RoutedEventArgs e) => Open(Path.Combine(Root,"README.txt"));
     void Open(string path) {
         try { Process.Start(new ProcessStartInfo(path){UseShellExecute=true}); }
@@ -67,18 +68,20 @@ public partial class MainWindow : Window
         }
         Respond(verifying ? Code.Password : Teams.SelectedIndex.ToString());
     }
-    async Task Run(bool sign) {
+    async void EnableJit(object s,RoutedEventArgs e) => await Run(false,true);
+    async Task Run(bool sign, bool jit=false) {
         Form.IsEnabled=false;
-        Status.Text=sign ? "正在检查安装包…" : "正在检测设备…";
+        Status.Text=jit ? "请在 Androvia 首页确认使用 StikDebug。" : sign ? "正在检查安装包…" : "正在检测设备…";
         var utf8=new UTF8Encoding(false);
-        using var p=new Process {StartInfo=new ProcessStartInfo(Path.Combine(Root,"orbito-engine.exe"),sign?"--sign":"--devices"){
+        using var p=new Process {StartInfo=new ProcessStartInfo(Path.Combine(Root,"orbito-engine.exe"),jit?"--jit":sign?"--sign":"--devices"){
             RedirectStandardInput=true,RedirectStandardOutput=true,StandardInputEncoding=utf8,StandardOutputEncoding=utf8,
             UseShellExecute=false,CreateNoWindow=true
         }};
         worker=p;
-        if(!sign) Devices.Items.Clear();
+        if(!sign && !jit) Devices.Items.Clear();
         try {
             p.Start();
+            if(jit) Send(ids[Devices.SelectedIndex]);
             if(sign) {
                 Send(ids[Devices.SelectedIndex]); Send(ipa); Send(Email.Text); Send(Password.Password);
             }

@@ -131,7 +131,7 @@ struct AppEntry {
                 problem = String(localized: "This copy of Andarium does not carry a usable system: \(error.localizedDescription)")
             }
         } else {
-            problem = problem ?? "未找到 Orbito 系统镜像。"
+            problem = problem ?? "未找到 Androvia 系统镜像。"
         }
 
         let locations = GuestLocations(directory: directory)

@@ -198,10 +198,10 @@ struct AcknowledgementsView: View {
                 NavigationLink {
                     OrbitoCredits()
                 } label: {
-                    Label("Orbito 项目致谢", systemImage: "heart")
+                    Label("Androvia 项目致谢", systemImage: "heart")
                 }.accessibilityIdentifier("orbito-credits")
                 if let gpl = acknowledgements.licenses["gpl-2.0"] {
-                    NavigationLink("Kernarium / Orbito · GPL-2.0-or-later") {
+                    NavigationLink("Kernarium / Androvia · GPL-2.0-or-later") {
                         ScrollView {
                             Text(verbatim: gpl.text).font(.footnote).textSelection(.enabled).padding()
                         }.navigationTitle("GNU GPL v2")
@@ -357,6 +357,6 @@ private struct OrbitoCredits: View {
                     }
                 }
             }.frame(maxWidth: 680, alignment: .leading).padding(20).textSelection(.enabled)
-        }.navigationTitle("Orbito 项目致谢").navigationBarTitleDisplayMode(.inline)
+        }.navigationTitle("Androvia 项目致谢").navigationBarTitleDisplayMode(.inline)
     }
 }
