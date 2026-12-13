@@ -39,14 +39,15 @@ Android 13 以上的 MEETS_DEVICE_INTEGRITY 要求硬件支持的证明，确认
 
 ### 维护签名元数据
 
-使用 [AOSP avbtool 1.3.0](https://android.googlesource.com/platform/external/avb/+/refs/tags/android-16.0.0_r1/avbtool.py)。在独立暂存目录操作 system.img 副本。签名私钥保留在发布者本机。校验已有元数据时可以用 openssl 从仓库中的 PKCS#1 公钥导出 PEM，传给 verify_image。工具需在元数据旁找到 system.img。
+使用 [AOSP avbtool 1.3.0](https://android.googlesource.com/platform/external/avb/+/refs/tags/android-16.0.0_r1/avbtool.py)。在独立暂存目录操作 system.img 副本。签名私钥保留在发布者本机。校验已有元数据时可以用 openssl 从仓库中的 PKCS#1 公钥导出 PEM，传给 verify_image。avbtool 按元数据扩展名查找分区文件。验证仓库内已有的 .vbmeta 文件时，先把它复制为与 system.img 同目录的 vbmeta.img。
 
 ```sh
 id=$(shasum -a 256 system.img | cut -d' ' -f1)
 python3 "$AVBTOOL" add_hash_footer --image system.img --partition_name system \
   --dynamic_partition_size --algorithm SHA256_RSA4096 --key "$SIGNING_KEY" \
-  --salt '' --do_not_use_ab --do_not_append_vbmeta_image --output_vbmeta_image "$id.vbmeta"
-python3 "$AVBTOOL" verify_image --image "$id.vbmeta" --key "$SIGNING_KEY"
+  --salt '' --do_not_use_ab --do_not_append_vbmeta_image --output_vbmeta_image vbmeta.img
+python3 "$AVBTOOL" verify_image --image vbmeta.img --key "$SIGNING_KEY"
+cp vbmeta.img "$id.vbmeta"
 ```
 
 签名文件位于 AndariumCore 的 Resources/BootTrust。新增版本时同步更新 BootTrust.swift 内的受信任镜像摘要。若使用自己的密钥，需替换公钥、固定摘要并重签所有镜像。
