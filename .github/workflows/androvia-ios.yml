@@ -18,12 +18,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
+        id: rust
         with:
           path: |
             ~/.cargo/registry
             DesktopLink/target
-          key: ios-release-${{ hashFiles(DesktopLink/Cargo.lock, DesktopLink/src/renewal.rs) }}
+          key: ios-release-${{ hashFiles('DesktopLink/Cargo.lock', 'DesktopLink/src/renewal.rs') }}
       - name: Prepare the mobile signer
         run: |
           rustup update stable --no-self-update
@@ -31,6 +32,13 @@ jobs:
           rustup target add aarch64-apple-ios
           cargo fetch --locked --manifest-path DesktopLink/Cargo.toml
           bash DesktopLink/build-renewal.sh
+      - uses: actions/cache/save@v4
+        if: steps.rust.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.cargo/registry
+            DesktopLink/target
+          key: ${{ steps.rust.outputs.cache-primary-key }}
       - name: Verify and stage the accepted release
         env:
           GH_TOKEN: ${{ github.token }}
