@@ -1,6 +1,6 @@
 # Androvia Link
 
-Windows 11 x64（C# 与 WPF Fluent）和 Apple 芯片 Mac（macOS 26 以上，SwiftUI 与 Liquid Glass） 上的 USB 安装与手动续签工具。仅接受 [Androvia 1.4.3（26）的原始 Androvia.ipa](https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.4.3)。解压工具后将 IPA 放在应用旁边或手动选择。电脑临时目录建议留出 5 GB，手机另需系统镜像与虚拟机数据空间。
+Windows 11 x64（C# 与 WPF Fluent）和 Apple 芯片 Mac（macOS 26 以上，SwiftUI 与 Liquid Glass） 上的 USB 安装与手动续签工具。仅接受 [Androvia 1.5.0（27）的原始 Androvia.ipa](https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.5.0)。解压工具后将 IPA 放在应用旁边或手动选择。电脑临时目录建议留出 5 GB，手机另需系统镜像与虚拟机数据空间。
 
 Windows 需要 Apple Devices 或带 Apple Mobile Device 驱动的 iTunes，以及系统中文字体。Mac 包为本地临时签名，未经 Apple 公证，Windows 程序未做发布者签名。请先从公开仓库核对下载摘要。系统可能阻止启动。
 

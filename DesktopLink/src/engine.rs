@@ -23,7 +23,7 @@ use std::{
 };
 use zeroize::Zeroizing;
 
-pub const DIGEST: &str = "ff3b30a0c89dafce7b60122c663739590d73e81676f89d5f20e8ad55653bf8e7";
+pub const DIGEST: &str = "30e5fd2fdf3d47346ee80bb99cad71d483f709a3ddb85d90704d5ae963feab0e";
 pub const ID: &str = "app.orbito.androidvm";
 const SERVICE: &str = "app.orbito.link.signing";
 type Result<T> = std::result::Result<T, &'static str>;
@@ -66,7 +66,7 @@ fn hash(mut file: impl Read) -> Result<String> {
 pub fn prepare(path: &Path) -> Result<(tempfile::TempDir, PathBuf)> {
     let mut file = File::open(path).map_err(|_| "请选择从发布页 下载的 Androvia.ipa。")?;
     if hash(&mut file)? != DIGEST {
-        return Err("安装包校验失败。请使用未修改的 Androvia 1.4.3（26）原始 IPA。");
+        return Err("安装包校验失败。请使用未修改的 Androvia 1.5.0（27）原始 IPA。");
     }
     file.rewind().map_err(|_| "无法重新读取安装包。")?;
     let tmp = tempfile::tempdir().map_err(|_| "无法创建临时目录。")?;

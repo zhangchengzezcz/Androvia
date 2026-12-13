@@ -672,8 +672,19 @@ final class LiveRuntime: RuntimeDriver {
     private func prepareAndLaunch(_ run: PendingRun, generation: Int) async {
         preparing = true
         do {
-            if run.mode == .normal, let model {
-                try model.orbitoStore?.begin(model.orbitoID)
+            if let model, let disks = model.orbitoStore {
+                model.verifiedBootDisk = nil
+                let id = model.orbitoID
+                guard disks.system(id).standardizedFileURL.path == storage.releaseDirectory.standardizedFileURL.path
+                else { throw OrbitoStore.Problem.selection }
+                if run.mode == .normal { try disks.begin(id) }
+                let worker = Task.detached(priority: .userInitiated) { try disks.verifyForBoot(id) }
+                let avb = try await withTaskCancellationHandler {
+                    try await worker.value
+                } onCancel: { worker.cancel() }
+                if launchWasStopped(generation) { return }
+                guard model.orbitoID == id else { throw OrbitoStore.Problem.selection }
+                model.verifiedBootDisk = avb ? "AVB 签名与整盘摘要通过" : "Ed25519 签名与整盘摘要通过"
             }
             try await prepareFiles(for: run.guest) { fraction in
                 Task { @MainActor in self.preparingDisk(fraction) }

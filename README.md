@@ -2,7 +2,7 @@
 
 这是基于 [Kernarium / Andarium 1.2](https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.2) 的个人实验版本。应用标识为 `app.orbito.androidvm`。原 Andarium 和 Androvia 使用不同的沙盒、虚拟机和调试密钥，不会自动迁移账号。
 
-## 第一次安装 · 1.4.3（26）
+## 第一次安装 · 1.5.0（27）
 
 1. 用 [Androvia Link](DesktopLink/README.md)、AltStore 或 SideStore 等工具给 **Androvia.ipa** 重新签名并侧载。要求 iOS 26 或以上、支持 Metal 4 的设备。若工具提示覆盖原 Andarium，请取消并核对应用标识。
 2. 打开 Androvia，在「选择系统版本」中选一种安装方式。首次启动默认选中原版。已有虚拟机可从首页「系统恢复与安装」进入同样的选项。
@@ -24,6 +24,32 @@
 3. 核对文件名和来源，将滑块拖到最右端后松手。短滑不会安装，点「取消」即可退出。VoiceOver 用户可激活「确认安装」并在提示框中确认。请保持应用在前台，等待校验并生成独立的只读镜像。这一步由 iPhone 上的 Androvia 完成，无需进入 Lineage Recovery 的 Apply update。
 4. 点「切换系统」，确认显示「LineageOS 24 · Google Play」后创建或启动虚拟机。原系统及快照会保留。已有实例默认使用独立数据盘，若有复制选项，请注意复制也会带上账号和设备身份。需要回退时正常关机，在「启动镜像」中选择原系统。
 5. 进入桌面后打开 Play 商店登录。正常启动无需 Root、Magisk 或反复刷包。校验失败请确认版本和下载是否完整，勿尝试靠修改文件名通过校验。
+
+## 启动校验和 Play Integrity
+
+iPhone 每次从宿主启动 Android 或 Recovery 前，在后台读取整个系统盘。原版、Google Play ZIP 版及预制版均使用 Android 官方 avbtool 生成的独立 VBMeta。应用用固定的 RSA-4096 公钥验证签名，然后核对整盘 SHA-256、长度和启动参数文件。导入版还要通过原有 Ed25519 布局签名检查。其他受信任的自定义 .orbito 包仅使用 Ed25519 签名布局和整盘摘要，不显示 AVB 签名通过。检查会增加启动读盘时间。
+
+校验失败会阻止本次启动。请先保留数据，退出并重新打开应用。未完成的正常试启动会撤回；必要时在「系统恢复与安装」选择原版。不要卸载应用或删除数据盘。
+
+**查看结果**：启动 Android，进入 Androvia「设置 → 高级选项 → Google Play 与设备注册」，点「检查当前虚拟机」。本地检查结果、Android 报告的 verifiedbootstate、vbmeta.device_state 及 veritymode 分开显示。空值显示「未报告」。此版本的来宾仍报告 orange / unlocked。独立 VBMeta 覆盖整盘，未改变分区表；不涵盖运行时内核、可选 Root 替换 ramdisk、用户数据、运行期间的修改或硬件防回滚。宿主和应用签名是本地检查的信任前提。Android 构建本身仍关闭原生 AVB，虚拟机没有硬件支持的 KeyMint。
+
+**获取 Google 的实际判定**：在上述页面展开「检查 Play Integrity」，打开已登录的 Play 商店。点头像 → 设置 → 关于，查看 Play 保护机制认证。连续点「Play 商店版本」7 次，进入设置 → 常规 → 开发者选项 → Play Integrity → 检查完整性（Check integrity）。不同商店版本的入口可能不同。结果在商店中查看，Androvia 不收集账号或令牌。
+
+Android 13 以上的 MEETS_DEVICE_INTEGRITY 要求硬件支持的证明，确认引导程序锁定且系统镜像经过认证。Google 对 MEETS_VIRTUAL_INTEGRITY 的说明针对 Google Play Games for PC。不能从本地校验、GSF 注册或能否下载某个应用推断这些判定。参见 [Google 检测步骤](https://developer.android.com/google/play/integrity/additional-tools)、[判定要求](https://developer.android.com/google/play/integrity/verdicts) 和 [Android 启动契约](android/lineage-24/README.md#static-disk-and-boot-contract)。
+
+### 维护签名元数据
+
+使用 [AOSP avbtool 1.3.0](https://android.googlesource.com/platform/external/avb/+/refs/tags/android-16.0.0_r1/avbtool.py)。在独立暂存目录操作 system.img 副本。签名私钥保留在发布者本机。校验已有元数据时可以用 openssl 从仓库中的 PKCS#1 公钥导出 PEM，传给 verify_image。工具需在元数据旁找到 system.img。
+
+```sh
+id=$(shasum -a 256 system.img | cut -d' ' -f1)
+python3 "$AVBTOOL" add_hash_footer --image system.img --partition_name system \
+  --dynamic_partition_size --algorithm SHA256_RSA4096 --key "$SIGNING_KEY" \
+  --salt '' --do_not_use_ab --do_not_append_vbmeta_image --output_vbmeta_image "$id.vbmeta"
+python3 "$AVBTOOL" verify_image --image "$id.vbmeta" --key "$SIGNING_KEY"
+```
+
+签名文件位于 AndariumCore 的 Resources/BootTrust。新增版本时同步更新 BootTrust.swift 内的受信任镜像摘要。若使用自己的密钥，需替换公钥、固定摘要并重签所有镜像。
 
 ## 为什么有的 Google 应用无法下载
 

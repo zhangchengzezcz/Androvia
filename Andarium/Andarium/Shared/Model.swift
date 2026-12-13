@@ -123,6 +123,7 @@ final class SessionState {
 @Observable
 final class AppModel {
     var orbitoStore: OrbitoStore?
+    var verifiedBootDisk: String?
     var orbitoID = OrbitoStore.factory
     var orbitoNeedsRestart = false
     var orbitoIsInstalling = false

@@ -26,7 +26,7 @@ let package = Package(
         .target(
             name: "AndariumCore",
             dependencies: [.product(name: "GuestHostCore", package: "Core")],
-            resources: [.process("Resources/Localizable.xcstrings")]
+            resources: [.process("Resources/Localizable.xcstrings"), .copy("Resources/BootTrust")]
         ),
         // Simulated controllers, the guest end of the gamepad and Bluetooth wires and
         // the layer below the Bluetooth controller, for tests and the probe tools. The application never links it; the hosted

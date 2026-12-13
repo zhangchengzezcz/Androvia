@@ -75,6 +75,22 @@ struct OrbitoStoreTests {
         }
     }
 
+    @Test func signedBootMetadata() throws {
+        let id = BootTrust.factory
+        let original = try BootTrust.resource(id + ".vbmeta")
+        try BootTrust.authenticate(original, disk: id, size: 1098817536)
+        for offset in [0, 120, 256, 291, 850, 975, 1032] {
+            var damaged = original
+            damaged[offset] ^= 1
+            #expect(throws: OrbitoStore.Problem.boot) {
+                try BootTrust.authenticate(damaged, disk: id, size: 1098817536)
+            }
+        }
+        #expect(throws: OrbitoStore.Problem.boot) {
+            try BootTrust.authenticate(original, disk: id, size: 1)
+        }
+    }
+
     @Test func localImage() async throws {
         guard let path = ProcessInfo.processInfo.environment["ORBITO_LOCAL_TEST"] else { return }
         let repo = URL(fileURLWithPath: path)
@@ -103,6 +119,9 @@ struct OrbitoStoreTests {
         let target = try store.install(zip)
         #expect(target == "b3154c328399ed4375816f02be610248d0ffeffac762c00db3283ee83c900d5d")
         try store.validate(target)
+        for release in [OrbitoStore.factory, id, target] {
+            #expect(try store.verifyForBoot(release))
+        }
         if let mode = ProcessInfo.processInfo.environment["ORBITO_DOWNLOAD_TEST"] {
             if mode == "resume" {
                 let part = store.root.appendingPathComponent(".play-20261127.partial")
@@ -133,6 +152,22 @@ struct OrbitoStoreTests {
         try store.select(target)
         try store.begin(target)
         #expect(try store.open().selected == id)
+        // Only mutate the disposable copy, never the user's image.
+        let folder = store.system(target)
+        let command = folder.appendingPathComponent("boot/kernel-command-line.txt")
+        let original = try Data(contentsOf: command)
+        try Data("changed".utf8).write(to: command, options: .atomic)
+        #expect(throws: OrbitoStore.Problem.boot) { try store.verifyForBoot(target) }
+        try original.write(to: command, options: .atomic)
+        let image = folder.appendingPathComponent("guest/system.img")
+        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: image.path)
+        let handle = try FileHandle(forUpdating: image)
+        let byte = try #require(handle.read(upToCount: 1)?.first)
+        try handle.seek(toOffset: 0)
+        try handle.write(contentsOf: Data([byte ^ 1]))
+        try handle.close()
+        try store.validate(target)
+        #expect(throws: OrbitoStore.Problem.boot) { try store.verifyForBoot(target) }
         let bad = temp.appendingPathComponent("bad.zip")
         try Data([80, 75, 3, 4, 0, 1, 2, 3]).write(to: bad)
         #expect(throws: OrbitoStore.Problem.zip) { try store.install(bad) }

@@ -10,6 +10,7 @@ public struct OrbitoStore: Sendable {
         case zip = "ZIP 不匹配或已损坏。仅支持 MindTheGapps 17.0.0 arm64 20261127_104311 原包。"
         case migration = "只能从已正常关机的兼容系统复制到空白实例，已有数据不会被覆盖。"
         case signature = "签名不匹配。请选择由这台 Mac 的 Androvia 密钥签名的包。"
+        case boot = "启动校验未通过。请切换到可信系统镜像，或重新安装官方发布的应用。数据盘未清除。"
         case corrupt = "磁盘长度或 SHA-256 校验失败，请重新传输。"
         case incompatible = "镜像与当前 Android 17 内核、启动分区或数据布局不兼容。"
         case selection = "系统选择已变更，请重新打开 Androvia。"
@@ -167,6 +168,49 @@ public struct OrbitoStore: Sendable {
         let image = folder.appendingPathComponent("guest/system.img")
         guard disk.sha256 == id,
               try image.resourceValues(forKeys: [.fileSizeKey]).fileSize == disk.size_bytes else { throw Problem.corrupt }
+    }
+
+    /// Check every host launch, including Recovery. The app bundle supplies the trust anchor.
+    /// Other signed .orbito releases use their Ed25519 layout without an AVB claim.
+    @discardableResult
+    public func verifyForBoot(_ id: String) throws -> Bool {
+        try validate(id)
+        let folder = system(id)
+        let layout = try Data(contentsOf: folder.appendingPathComponent("guest/partition-layout.json"))
+        let disk: Layout.Disk
+        if id == Self.factory {
+            disk = try JSONDecoder().decode(Layout.self, from: layout).system_disk
+            guard disk.sha256 == BootTrust.factory else { throw Problem.boot }
+        } else {
+            disk = try checked(layout, signature: Data(contentsOf: folder.appendingPathComponent("layout.sig")))
+            guard disk.sha256 == id else { throw Problem.boot }
+            let manifest = try Data(contentsOf: folder.appendingPathComponent("release-manifest.json"))
+            guard let info = try JSONSerialization.jsonObject(with: manifest) as? [String: Any],
+                  info["root"] == nil else { throw Problem.boot }
+        }
+        let command = try Data(contentsOf: folder.appendingPathComponent("boot/kernel-command-line.txt"))
+        guard BootTrust.hex(SHA256.hash(data: command)) == "4204d28f1ef1f71a869830c86f2d0547477e8220e682769f084fa24e31ff85fa"
+        else { throw Problem.boot }
+        let hasAVB = BootTrust.releases.contains(disk.sha256)
+        if hasAVB {
+            try BootTrust.authenticate(BootTrust.resource(disk.sha256 + ".vbmeta"),
+                                       disk: disk.sha256, size: disk.size_bytes)
+        }
+        let image = folder.appendingPathComponent("guest/system.img")
+        guard try image.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey]).isRegularFile == true,
+              try image.resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink != true else { throw Problem.boot }
+        let file = try FileHandle(forReadingFrom: image)
+        defer { try? file.close() }
+        var hash = SHA256()
+        var count = 0
+        while let bytes = try file.read(upToCount: 4 * 1024 * 1024), !bytes.isEmpty {
+            try Task.checkCancellation()
+            count += bytes.count
+            guard count <= disk.size_bytes else { throw Problem.boot }
+            hash.update(data: bytes)
+        }
+        guard count == disk.size_bytes, BootTrust.hex(hash.finalize()) == disk.sha256 else { throw Problem.boot }
+        return hasAVB
     }
 
     /// The signed layout commits to the full disk. No archive paths, scripts or boot arguments are imported.
