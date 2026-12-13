@@ -15,7 +15,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / ".build"
-TOOLS = BUILD / "orbito-tools"
+TOOLS = BUILD / "androvia-tools"
 SOURCE = BUILD / "andarium-system/guest"
 PRODUCER = ROOT / "android/lineage-24"
 BASE = "e3ebe5bb47f59e14d8d46dc11cf9b22df1a947e38366d9d6c173ca407413344c"
@@ -166,8 +166,8 @@ def main():
         if args.template:
             for path in work.glob("*.files"):
                 path.rename(dest / path.name)
-        final = BUILD / ("orbito-template" if args.template else "orbito-guest")
-        check(not final.exists(), "Move the previous .build/orbito-guest before rebuilding")
+        final = BUILD / ("androvia-template" if args.template else "androvia-guest")
+        check(not final.exists(), "Move the previous .build/androvia-guest before rebuilding")
         dest.rename(final)
 
 

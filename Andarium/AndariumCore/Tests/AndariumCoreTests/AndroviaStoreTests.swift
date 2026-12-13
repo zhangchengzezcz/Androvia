@@ -97,9 +97,9 @@ struct OrbitoStoreTests {
         let temp = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: temp) }
         let base = repo.appendingPathComponent(".build/andarium-system")
-        let key = try Data(contentsOf: repo.appendingPathComponent("Andarium/Andarium/Shared/OrbitoKey.bin"))
+        let key = try Data(contentsOf: repo.appendingPathComponent("Andarium/Andarium/Shared/AndroviaKey.bin"))
         let store = OrbitoStore(root: temp, base: base, key: key)
-        let id = try store.install(repo.appendingPathComponent("Android17-Play.orbito"))
+        let id = try store.install(repo.appendingPathComponent("Androvia-Android17-Play.androvia"))
         try store.select(id)
         let system = store.system(try store.open().selected)
         let manifest = try Data(contentsOf: system.appendingPathComponent("release-manifest.json"))

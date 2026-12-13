@@ -89,7 +89,7 @@ struct AppEntry {
         var directory = Self.guestDirectory(instance: launch.instance)
         if let base = systemFolder {
             do {
-                guard let key = bundle.url(forResource: "OrbitoKey", withExtension: "bin") else {
+                guard let key = bundle.url(forResource: "AndroviaKey", withExtension: "bin") else {
                     throw OrbitoStore.Problem.signature
                 }
                 let disks = OrbitoStore(root: directory.appendingPathComponent("Orbito"), base: base,

@@ -385,6 +385,7 @@ struct OrbitoRecovery: View {
                     filesSection
                     if page != .play && (existingPlay == nil || canResume) { playSection }
                     systemSection
+                    if page == .recovery { AndroviaBootLockSection() }
                     if page != .recovery { toolsSection }
                 }.disabled(!model.orbitoIdle || model.orbitoStore == nil)
             }
@@ -478,7 +479,7 @@ struct OrbitoRecovery: View {
                 Text("3. 校验完成后点「切换系统」，创建或启动虚拟机。无需进入 Lineage Recovery，也无需开启 Root。")
             }
         } footer: {
-            Text("支持 Androvia 签名的 .orbito 包或 MindTheGapps 17 arm64（20261127_104311）原始 ZIP。安装保留原系统。")
+            Text("支持 Androvia 签名的 .androvia 或旧版 .orbito 包或 MindTheGapps 17 arm64（20261127_104311）原始 ZIP。安装保留原系统。")
         }
     }
 

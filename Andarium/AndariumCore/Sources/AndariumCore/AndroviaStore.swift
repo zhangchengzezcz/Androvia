@@ -6,7 +6,7 @@ import Foundation
 /// One record per VM. System selection never overwrites an instance's data or its snapshots.
 public struct OrbitoStore: Sendable {
     public enum Problem: String, LocalizedError {
-        case format = "请选择签名的 .orbito 系统包或指定版本的 MindTheGapps ZIP。"
+        case format = "请选择签名的 .androvia 或 .orbito 系统包或指定版本的 MindTheGapps ZIP。"
         case zip = "ZIP 不匹配或已损坏。仅支持 MindTheGapps 17.0.0 arm64 20261127_104311 原包。"
         case migration = "只能从已正常关机的兼容系统复制到空白实例，已有数据不会被覆盖。"
         case signature = "签名不匹配。请选择由这台 Mac 的 Androvia 密钥签名的包。"

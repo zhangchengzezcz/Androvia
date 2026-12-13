@@ -677,6 +677,9 @@ final class LiveRuntime: RuntimeDriver {
                 let id = model.orbitoID
                 guard disks.system(id).standardizedFileURL.path == storage.releaseDirectory.standardizedFileURL.path
                 else { throw OrbitoStore.Problem.selection }
+                let locked = try await Task.detached { try AndroviaBootLock.locked() }.value
+                if launchWasStopped(generation) { return }
+                if locked && run.mode == .normal && run.guest.root.startRooted { throw AndroviaBootLock.Problem.denied }
                 if run.mode == .normal { try disks.begin(id) }
                 let worker = Task.detached(priority: .userInitiated) { try disks.verifyForBoot(id) }
                 let avb = try await withTaskCancellationHandler {
@@ -684,6 +687,7 @@ final class LiveRuntime: RuntimeDriver {
                 } onCancel: { worker.cancel() }
                 if launchWasStopped(generation) { return }
                 guard model.orbitoID == id else { throw OrbitoStore.Problem.selection }
+                if locked && !avb { throw AndroviaBootLock.Problem.denied }
                 model.verifiedBootDisk = avb ? "AVB 签名与整盘摘要通过" : "Ed25519 签名与整盘摘要通过"
             }
             try await prepareFiles(for: run.guest) { fraction in

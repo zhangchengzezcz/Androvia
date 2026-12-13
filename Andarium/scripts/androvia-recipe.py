@@ -14,10 +14,10 @@ import zipfile
 
 root = Path(__file__).resolve().parents[2]
 build = root / ".build"
-guest = build / "orbito-template"
+guest = build / "androvia-template"
 base = build / "andarium-system/guest"
 archive = build / "MindTheGapps.zip"
-output = build / "orbito-recipe"
+output = build / "androvia-recipe"
 
 
 def require(condition, what):
@@ -32,7 +32,7 @@ def ranges(image, part, work, source, raw):
     path.write_bytes(image[start:start + part["image_bytes"]])
     for entry in json.loads((guest / (name + ".files")).read_text()):
         info = source.getinfo("system/" + name + "/" + entry)
-        details = subprocess.check_output([build / "orbito-tools/dump.erofs", "-e", "--path=/" + entry, path])
+        details = subprocess.check_output([build / "androvia-tools/dump.erofs", "-e", "--path=/" + entry, path])
         require(b"Layout: 0 " in details and b"1 extents found" in details, entry)
         offset = start + int(re.search(rb"\|\s*\d+\s*:\s*(\d+)\.\.", details)[1])
         require(image[offset:offset + info.file_size] == source.read(info), entry)
@@ -44,7 +44,7 @@ def ranges(image, part, work, source, raw):
 
 def generate(work, image, original, source, raw):
     package = work / "signed.orbito"
-    subprocess.run(["python3", root / "Andarium/scripts/orbito-pack.py", guest, package], check=True)
+    subprocess.run(["python3", root / "Andarium/scripts/androvia-pack.py", guest, package], check=True)
     with package.open("rb") as stream:
         header = stream.read(76 + (guest / "partition-layout.json").stat().st_size)
     layout = json.loads(header[76:])["system_disk"]

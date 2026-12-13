@@ -80,7 +80,7 @@ final class Model {
         let output = Pipe()
         let input = Pipe()
         pipe = input
-        p.executableURL = Bundle.main.executableURL?.deletingLastPathComponent().appendingPathComponent("orbito-engine")
+        p.executableURL = Bundle.main.executableURL?.deletingLastPathComponent().appendingPathComponent("androvia-engine")
         p.arguments = check.map { ["--check", $0.path] } ?? [jit ? "--jit" : sign ? "--sign" : "--devices"]
         p.standardInput = input
         p.standardOutput = output
@@ -219,7 +219,7 @@ struct LinkView: View {
               let image = NSImage(contentsOf: url) else { return NSApp.applicationIconImage }
         return image
     }
-    private let release = URL(string: "https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.5.0")!
+    private let release = URL(string: "https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.5.1")!
 
     var body: some View {
         VStack(spacing: 18) {
@@ -227,7 +227,7 @@ struct LinkView: View {
                 Image(nsImage: brand).resizable().frame(width: 54, height: 54).clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous)).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Androvia Link").font(.system(size: 27, weight: .semibold, design: .rounded))
-                    Text("iPhone 与 iPad  ·  Androvia 1.5.0 (27)").foregroundStyle(.secondary)
+                    Text("iPhone 与 iPad  ·  Androvia 1.5.1 (28)").foregroundStyle(.secondary)
                 }
                 Spacer()
                 Button { about = true } label: { Image(systemName: "info.circle") }

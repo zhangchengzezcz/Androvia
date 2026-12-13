@@ -215,7 +215,7 @@ struct GSFRegistrationPage: View {
                 }
                 guard model.bootRun == boot else { return }
                 if !helperReady {
-                    guard let url = Bundle.main.url(forResource: "OrbitoReader", withExtension: "apk") else {
+                    guard let url = Bundle.main.url(forResource: "AndroviaReader", withExtension: "apk") else {
                         throw GSFRegistration.Problem.install
                     }
                     do {

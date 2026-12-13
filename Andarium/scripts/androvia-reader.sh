@@ -7,7 +7,7 @@ sdk="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
 export PATH="$JAVA_HOME/bin:$sdk/build-tools/36.0.0:$PATH"
 jar="$sdk/platforms/android-37.0/android.jar"
 src="$PWD/Andarium/GSFReader"
-out="$PWD/Andarium/Andarium/Live/OrbitoReader.apk"
+out="$PWD/Andarium/Andarium/Live/AndroviaReader.apk"
 mkdir -p .build/gsf-reader
 cd .build/gsf-reader
 umask 077

@@ -646,7 +646,7 @@ struct AppEntry {
         if case .running = model.phase { model.screenReaderBootFinished() }
         if UserDefaults.standard.bool(forKey: "orbitoDisks"),
            let base = Bundle.main.resourceURL?.appendingPathComponent("andarium-system"),
-           let url = Bundle.main.url(forResource: "OrbitoKey", withExtension: "bin"),
+           let url = Bundle.main.url(forResource: "AndroviaKey", withExtension: "bin"),
            let key = try? Data(contentsOf: url) {
             let disks = OrbitoStore(root: URL.applicationSupportDirectory.appendingPathComponent("OrbitoTests"),
                                     base: base, key: key)

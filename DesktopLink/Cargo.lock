@@ -1915,7 +1915,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "orbito-link"
+name = "androvia-link"
 version = "0.1.0"
 dependencies = [
  "apple-codesign-quick",

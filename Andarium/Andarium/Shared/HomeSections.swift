@@ -733,6 +733,7 @@ extension View {
 /// says that JIT is experimental, in every state. AOT has no group: the
 /// translated libraries are always on.
 struct HomePerformanceSection: View {
+    @AppStorage("androvia.autoJIT") private var autoJIT = false
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -750,6 +751,20 @@ struct HomePerformanceSection: View {
                             // A debugger attached while Home was away, or from the
                             // computer, is served when Home shows.
                             .task { model.prepareJitIfAttached() }
+                        HomeGroup {
+                            OptionRow(title: "打开应用时请求 JIT", symbol: "bolt.fill") {
+                                Toggle("打开应用时请求 JIT", isOn: $autoJIT).labelsHidden()
+                                    .accessibilityIdentifier("androvia-auto-jit")
+                            }
+                        } footer: {
+                            SectionNote("每次冷启动最多请求一次 StikDebug。同一进程可复用，进程结束或配置不再适用时需要重新准备。")
+                        }
+                    }
+                    if let guest = model.guest {
+                        let policy = model.host.memory
+                        let safe = policy.safeMemoryMiB(vCPUs: guest.cores)
+                        let maximum = policy.maximumMiB(vCPUs: guest.cores)
+                        SectionNote("当前内存 \(guest.memoryMiB) MiB · 建议上限 \(safe) MiB · 可选上限 \(maximum) MiB。实际额度由系统与签名权限决定。")
                     }
                 }
             }

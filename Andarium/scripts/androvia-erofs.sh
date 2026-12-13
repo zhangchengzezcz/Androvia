@@ -6,7 +6,7 @@ cd "$(dirname "$0")/../../.build"
 archive="$PWD/erofs-utils-1.9.4.tar.gz"
 expected=7d135aa2550326a5acf20f53c518aea5a8900015ce50700044e40f818c31dd80
 [[ "$(shasum -a 256 "$archive" | cut -d' ' -f1)" == "$expected" ]]
-out="$PWD/orbito-tools"
+out="$PWD/androvia-tools"
 mkdir -p "$out"
 scratch=$(mktemp -d "$PWD/erofs.XXXXXXXX")
 trap 'rm -rf "$scratch"' EXIT

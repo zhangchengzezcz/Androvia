@@ -11,20 +11,20 @@ if [[ -z "$source_app" ]]; then
         -destination 'generic/platform=iOS' -derivedDataPath "$PWD/.build/ios" CODE_SIGNING_ALLOWED=NO build
     source_app="$PWD/.build/ios/Build/Products/Release-iphoneos/Andarium.app"
 fi
-stage=$(mktemp -d "${TMPDIR:-/tmp}/orbito-ipa.XXXXXXXX")
+stage=$(mktemp -d "${TMPDIR:-/tmp}/androvia-ipa.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 mkdir "$stage/Payload"
 app="$stage/Payload/Androvia.app"
 cp -RX "$source_app" "$app"
 [[ $(plutil -extract CFBundleIdentifier raw "$app/Info.plist") == app.orbito.androidvm ]]
 xattr -cr "$app"
-cmp "$app/OrbitoReader.apk" Andarium/Andarium/Live/OrbitoReader.apk
+cmp "$app/AndroviaReader.apk" Andarium/Andarium/Live/AndroviaReader.apk
 cmp "$app/致谢.md" 致谢.md
 cmp "$app/Acknowledgements.json" Andarium/Andarium/Shared/Acknowledgements.json
 for name in blocks.bin recipe.json; do
-    cmp "$app/orbito-recipe/$name" ".build/orbito-recipe/$name"
+    cmp "$app/androvia-recipe/$name" ".build/androvia-recipe/$name"
 done
-cmp "$app/OrbitoKey.bin" Andarium/Andarium/Shared/OrbitoKey.bin
+cmp "$app/AndroviaKey.bin" Andarium/Andarium/Shared/AndroviaKey.bin
 cmp "$app/andarium-system/guest/system.img" .build/andarium-system/guest/system.img
 for name in KRuntime_Android_6_18_4K MesaEGL MesaGallium KosmicKrisp UmlArm64Aot; do
     codesign --force --sign - --timestamp=none "$app/Frameworks/$name.framework"

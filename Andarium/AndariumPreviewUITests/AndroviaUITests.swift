@@ -42,6 +42,23 @@ final class OrbitoUITests: XCTestCase {
     }
 
     @MainActor
+    func testCancelBootLock() {
+        let app = launch("welcome")
+        app.buttons["orbito-recovery"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["orbito-tile-folder.fill"].firstMatch.waitForExistence(timeout: 6))
+        app.swipeUp()
+        capture("Boot-Lock")
+        let toggle = app.descendants(matching: .any)["androvia-boot-lock"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 8))
+        if !toggle.isHittable { app.swipeUp() }
+        let before = toggle.value as? String
+        toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 5))
+        app.alerts.buttons["取消"].firstMatch.tap()
+        XCTAssertEqual(toggle.value as? String, before)
+    }
+
+    @MainActor
     func testSetup() {
         let app = launch("welcome")
         for name in ["cpu", "bag", "folder", "create"] {

@@ -27,7 +27,7 @@ struct OrbitoRecipe {
 
     init(base: URL) throws {
         self.base = base
-        folder = base.deletingLastPathComponent().appendingPathComponent("orbito-recipe")
+        folder = base.deletingLastPathComponent().appendingPathComponent("androvia-recipe")
         recipe = try JSONDecoder().decode(Recipe.self, from: Data(contentsOf: folder.appendingPathComponent("recipe.json")))
     }
 

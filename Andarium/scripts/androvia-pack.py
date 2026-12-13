@@ -10,8 +10,8 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-KEY = ROOT / ".build/orbito-signing.pem"
-PUBLIC = ROOT / "Andarium/Andarium/Shared/OrbitoKey.bin"
+KEY = ROOT / ".build/androvia-signing.pem"
+PUBLIC = ROOT / "Andarium/Andarium/Shared/AndroviaKey.bin"
 SSL = os.environ.get("OPENSSL", "/opt/homebrew/opt/openssl@3/bin/openssl")
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("guest", type=Path, nargs="?")

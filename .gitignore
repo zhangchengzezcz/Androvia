@@ -68,9 +68,9 @@ CMakeUserPresets.json
 *.orbito
 *.ipa
 *.pem
-/Andarium/Andarium/Shared/OrbitoKey.bin
-/Andarium/Andarium/Live/OrbitoReader.apk
-/Mac 实测/
+/Andarium/Andarium/Shared/AndroviaKey.bin
+/Andarium/Andarium/Live/AndroviaReader.apk
+/Androvia Mac 实测/
 
 /Androvia Link.app/
 /Androvia-Link-*.zip
@@ -79,3 +79,8 @@ CMakeUserPresets.json
 /Orbito Link.app/
 /Orbito-Link-*.zip
 /Orbito-Link-*.sha256
+
+*.androvia
+/Andarium/Andarium/Shared/OrbitoKey.bin
+/Andarium/Andarium/Live/OrbitoReader.apk
+/Mac 实测/

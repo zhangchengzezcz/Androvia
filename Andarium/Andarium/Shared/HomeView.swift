@@ -8,6 +8,7 @@ import Network
 /// its options and Start. Without a guest it offers to set one up.
 struct HomeView: View {
     @State private var link = AndroviaJITLink()
+    @MainActor private static var checkedAutomaticJIT = false
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// The notes zoom out of the ribbon and back into it.
@@ -109,6 +110,16 @@ struct HomeView: View {
         .sendFeedbackSheet(model)
         #endif
         .onAppear { link.start(model) }
+        .task(id: model.applicationActive) {
+            guard model.applicationActive, model.guest != nil, !Self.checkedAutomaticJIT else { return }
+            Self.checkedAutomaticJIT = true
+            guard UserDefaults.standard.bool(forKey: "androvia.autoJIT") else { return }
+            try? await Task.sleep(for: .milliseconds(650))
+            guard !Task.isCancelled, model.applicationActive, model.orbitoIdle, model.sheet == nil,
+                  model.orbitoPage == nil, model.alert == nil, !link.pending else { return }
+            model.refreshJit()
+            if model.jitTurnOnOffered { model.turnOnJit() }
+        }
         .onDisappear { link.stop() }
         .alert("允许本次 JIT 请求？", isPresented: Binding(
             get: { link.pending }, set: { _ in }

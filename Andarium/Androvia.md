@@ -1,6 +1,6 @@
-# Orbito 开发说明
+# Androvia 开发说明
 
-Orbito 复用 Andarium 的 SwiftUI 宿主、Linux UML 内核和 Android 运行时。开发工程保留原来的目标名称。Orbito 的系统选择由 `OrbitoStore` 管理，`AppEntry` 在进程启动或空闲切换时绑定系统和数据路径。测试实例与主实例各有自己的选择记录。系统盘仍为只读的 ubd0r，数据盘为可写的 ubd1。
+Androvia 复用 Andarium 的 SwiftUI 宿主、Linux UML 内核和 Android 运行时。开发工程保留原来的目标名称。Androvia 的系统选择由 `OrbitoStore` 管理，`AppEntry` 在进程启动或空闲切换时绑定系统和数据路径。测试实例与主实例各有自己的选择记录。系统盘仍为只读的 ubd0r，数据盘为可写的 ubd1。
 
 ## 本地构建
 
@@ -9,10 +9,10 @@ Orbito 复用 Andarium 的 SwiftUI 宿主、Linux UML 内核和 Android 运行�
 首次运行签名脚本会在本机生成 Ed25519 密钥和供 Xcode 打包的公钥。私钥只用于系统包签名，需单独安全备份。更换密钥后，旧版应用无法验证新包。应用的侧载签名与此密钥无关。
 
 ```sh
-python3 Andarium/scripts/orbito-pack.py
-Andarium/scripts/orbito-reader.sh
+python3 Andarium/scripts/androvia-pack.py
+Andarium/scripts/androvia-reader.sh
 # 先按下节生成 ZIP 组装资源，再构建设备包。
-TMPDIR=/private/tmp Andarium/scripts/orbito-ipa.sh
+TMPDIR=/private/tmp Andarium/scripts/androvia-ipa.sh
 ```
 
 在仓库根目录运行，使用 Xcode 27 的开发者工具。若系统选择了 Command Line Tools，先将 DEVELOPER_DIR 设为完整 Xcode 的 Contents/Developer 目录。打包脚本拒绝覆盖已有 IPA。
@@ -22,21 +22,21 @@ TMPDIR=/private/tmp Andarium/scripts/orbito-ipa.sh
 镜像脚本使用本地文件。输入为原版 r33 系统目录、`.build/MindTheGapps.zip` 和 `.build/erofs-utils-1.9.4.tar.gz`。主机需要 arm64 macOS、Python 3、Clang、Zstandard 与 OpenSSL 3。工具脚本从已校验的本地源码编译，给 dump.erofs 添加扩展属性输出，以便在不经过 macOS 文件系统权限转换的情况下保留原始 Android 元数据。请先移走同名的旧产物。
 
 ```sh
-Andarium/scripts/orbito-erofs.sh
-python3 Andarium/scripts/orbito-image.py
-python3 Andarium/scripts/orbito-pack.py .build/orbito-guest Android17-Play.orbito
+Andarium/scripts/androvia-erofs.sh
+python3 Andarium/scripts/androvia-image.py
+python3 Andarium/scripts/androvia-pack.py .build/androvia-guest Androvia-Android17-Play.androvia
 ```
 
-1.3 的两个 Xcode 目标还需要本机构建的 .build/orbito-recipe 目录。以下命令另外生成可按固定偏移写入的 EROFS 分区，并从签名目标中提取组装方案。已有同名产物时先移走旧产物。不要移动或重新生成签名密钥。
+1.3 的两个 Xcode 目标还需要本机构建的 .build/androvia-recipe 目录。以下命令另外生成可按固定偏移写入的 EROFS 分区，并从签名目标中提取组装方案。已有同名产物时先移走旧产物。不要移动或重新生成签名密钥。
 
 ```sh
-python3 Andarium/scripts/orbito-image.py --template
-python3 Andarium/scripts/orbito-recipe.py
+python3 Andarium/scripts/androvia-image.py --template
+python3 Andarium/scripts/androvia-recipe.py
 ```
 
 blocks.bin 只包含未由原盘和 ZIP 提供的区间。recipe.json 包含签名布局、整个 ZIP 及下载分段的 SHA-256、数据来源与长度。iOS 校验 ZIP 后从固定区间流式解压，写入只读系统盘的临时副本。自动下载使用 8 MiB 分段，重试时重新校验已下载区间。成功后删除缓存。HTTPS 直链也可安装兼容的签名系统更新。这里没有公网 OTA 服务。
 
-签名覆盖分区布局，布局包含整盘和分区的 SHA-256。打包前使用上游 GPT 工具验证布局、各分区和整盘。应用逐块写入临时目录并校验完整磁盘，验证成功才发布。每个镜像以磁盘摘要为标识，重新构建的不同摘要显示为本地镜像。运行时不对新磁盘复用原版的预翻译库。原版系统仍携带上游随附的 Root 文件，Orbito 不启用这些文件。
+签名覆盖分区布局，布局包含整盘和分区的 SHA-256。打包前使用上游 GPT 工具验证布局、各分区和整盘。应用逐块写入临时目录并校验完整磁盘，验证成功才发布。每个镜像以磁盘摘要为标识，重新构建的不同摘要显示为本地镜像。运行时不对新磁盘复用原版的预翻译库。原版系统仍携带上游随附的 Root 文件，Androvia 不启用这些文件。
 
 ## 验证
 

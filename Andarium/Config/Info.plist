@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSFaceIDUsageDescription</key>
+	<string>验证身份以关闭 Androvia 启动锁。</string>
 #ifdef FEEDBACK_MAIL
 	<key>AndariumFeedbackAddress</key>
 	<string>$(FEEDBACK_ADDRESS)</string>

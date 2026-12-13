@@ -2,7 +2,7 @@
 
 这是基于 [Kernarium / Andarium 1.2](https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.2) 的个人实验版本。应用标识为 `app.orbito.androidvm`。原 Andarium 和 Androvia 使用不同的沙盒、虚拟机和调试密钥，不会自动迁移账号。
 
-## 第一次安装 · 1.5.0（27）
+## 第一次安装 · 1.5.1（28）
 
 1. 用 [Androvia Link](DesktopLink/README.md)、AltStore 或 SideStore 等工具给 **Androvia.ipa** 重新签名并侧载。要求 iOS 26 或以上、支持 Metal 4 的设备。若工具提示覆盖原 Andarium，请取消并核对应用标识。
 2. 打开 Androvia，在「选择系统版本」中选一种安装方式。首次启动默认选中原版。已有虚拟机可从首页「系统恢复与安装」进入同样的选项。
@@ -13,7 +13,7 @@
 | --- | --- |
 | 原版 | 内置 Android 17 / LineageOS 24 r33，不含 Google Play，无需联网下载。 |
 | Google Play 版 | 确认后从 GitHub 下载 [MindTheGapps 17.0.0 arm64 20261127_104311](https://github.com/MindTheGapps/17.0.0-arm64/releases/tag/MindTheGapps-17.0.0-arm64-20261127_104311)，约 544 MB。中断后可续传或清除下载。 |
-| 从文件安装 | 先把桌面的 **Android17-Play.orbito** 或上面指定的原始 ZIP 保存到 iPhone 的「文件」。不用解压。网络慢时推荐使用预制包。 |
+| 从文件安装 | 先把桌面的 **Androvia-Android17-Play.androvia** 或上面指定的原始 ZIP 保存到 iPhone 的「文件」。不用解压。网络慢时推荐使用预制包。 |
 
 建议预留至少 3 GB 安装空间，另需虚拟机数据盘空间。组装时请保持 Androvia 在前台。预制包和 ZIP 组装版的组件来源相同，磁盘布局和摘要不同，系统列表会分别保留。已使用预制包的用户可直接沿用。
 
@@ -24,6 +24,13 @@
 3. 核对文件名和来源，将滑块拖到最右端后松手。短滑不会安装，点「取消」即可退出。VoiceOver 用户可激活「确认安装」并在提示框中确认。请保持应用在前台，等待校验并生成独立的只读镜像。这一步由 iPhone 上的 Androvia 完成，无需进入 Lineage Recovery 的 Apply update。
 4. 点「切换系统」，确认显示「LineageOS 24 · Google Play」后创建或启动虚拟机。原系统及快照会保留。已有实例默认使用独立数据盘，若有复制选项，请注意复制也会带上账号和设备身份。需要回退时正常关机，在「启动镜像」中选择原系统。
 5. 进入桌面后打开 Play 商店登录。正常启动无需 Root、Magisk 或反复刷包。校验失败请确认版本和下载是否完整，勿尝试靠修改文件名通过校验。
+
+## 启动锁、内存和 JIT
+
+- 在 iPhone「系统恢复与安装」下方可以选择开启启动锁。默认关闭，适用于同一应用中的全部实例。开启后仅允许通过宿主 AVB 校验的原版和两种 Google Play 版启动，禁止以 Root 模式启动。正常启动和 Recovery 都检查镜像，不会格式化数据盘。此选项不会锁定 Android 硬件引导程序或改变 Play Integrity。
+- 开启时生成随机 256 位密钥，使用系统钥匙串的本机专属访问控制，关闭时需通过设备密码、Face ID 或 Touch ID 验证。请使用同一签名团队及应用标识续签；更换签名身份、清除钥匙串或更换设备可能改变锁状态。此功能不负责加密数据盘，不提供防止修改宿主应用的硬件保障。
+- 首页性能区显示当前 vCPU 配置的建议内存和可选上限。应用申请 increased-memory-limit 和 extended-virtual-addressing。后者扩大地址空间，实际 RAM 和进程终止策略仍由 iOS 决定。内存压力大时建议先降到建议上限以内。
+- 「打开应用时请求 JIT」默认关闭。打开后，已有虚拟机且 StikDebug 可用时，每次进入新应用进程最多发起一次请求。首次配对、开发者模式和隧道仍需配置。同一进程内配置兼容时重启 Android 可复用 JIT。被 iOS 回收、强退、手机重启后需重新附加，变更虚拟机 CPU 或内存可能需要重开应用。未开启 JIT 仍可使用原有执行方式。
 
 ## 启动校验和 Play Integrity
 
@@ -66,7 +73,7 @@ cp vbmeta.img "$id.vbmeta"
 
 ## Mac 上直接试用
 
-Mac 启动脚本仅适用于已准备本地运行文件的开发机。GitHub 仓库不含个人数据盘、设备身份或私钥。在开发机的 Orbito 文件夹里双击 **启动 Android 02.command**。02 已经完成首次设置，点击主屏的 **Play Store** 即可进入登录流程。原来的 **启动 Android.command** 仍打开 01。两个实例有各自的设备身份和数据盘。运行中保留终端，退出时请在 Android 内正常关机。运行文件与数据在隐藏的 `.build/OrbitoLab`，清理构建文件时请保留这个目录。
+Mac 启动脚本仅适用于已准备本地运行文件的开发机。GitHub 仓库不含个人数据盘、设备身份或私钥。在开发机的 Androvia 文件夹里双击 **启动 Androvia 02.command**。02 已经完成首次设置，点击主屏的 **Play Store** 即可进入登录流程。原来的 **启动 Androvia 01.command** 仍打开 01。两个实例有各自的设备身份和数据盘。运行中保留终端，退出时请在 Android 内正常关机。运行文件与数据在隐藏的 `.build/AndroviaLab`，清理构建文件时请保留这个目录。
 
 如果在首次设置确认 Google 服务和云备份后一直转圈，新实例可先在登录页点 **Skip**，在 Seedvault 恢复页选 **Skip**，完成桌面设置后再打开商店。此路径已在 Mac 通过测试，用户反馈可登录和下载。登录后首次设置中的云备份问题仍待复现。
 
@@ -108,7 +115,7 @@ Mac 启动脚本仅适用于已准备本地运行文件的开发机。GitHub 仓
 
 本地 Google 镜像基于 Andarium r33 和 MindTheGapps 17 arm64，包含 GSF、Play 服务 APEX、Play 商店和配套权限配置，去掉了依赖 USB 的 Android Switch 和迁移声明。兼容性参考 [Kernarium PR #16](https://github.com/imxieyi/Kernarium/pull/16)。首次启动、Google 账号、设备认证及商店下载仍需在真机上验证。请仅供个人测试，勿分发包含 Google 组件的镜像。
 
-Xcode 工程仍在 `Andarium/Andarium.xcodeproj`。构建、镜像和签名说明见 [Androvia 开发说明](Andarium/Orbito.md)。隐藏目录 `.build` 内含私钥，勿公开或随意清理。
+Xcode 工程仍在 `Andarium/Andarium.xcodeproj`。构建、镜像和签名说明见 [Androvia 开发说明](Andarium/Androvia.md)。隐藏目录 `.build` 内含私钥，勿公开或随意清理。
 
 ---
 

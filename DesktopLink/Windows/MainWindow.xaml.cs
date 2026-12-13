@@ -56,7 +56,7 @@ public partial class MainWindow : Window
         var dlg=new OpenFileDialog{Filter="Androvia|*.ipa"};
         if (dlg.ShowDialog()==true) { ipa=dlg.FileName; ShowFile(); }
     }
-    void Download(object s,RoutedEventArgs e) => Open("https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.5.0");
+    void Download(object s,RoutedEventArgs e) => Open("https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.5.1");
     void License(object s,RoutedEventArgs e) => Open(Path.Combine(Root,"README.txt"));
     void Open(string path) {
         try { Process.Start(new ProcessStartInfo(path){UseShellExecute=true}); }
@@ -84,7 +84,7 @@ public partial class MainWindow : Window
         Form.IsEnabled=false;
         Status.Text=jit ? "请在 Androvia 首页确认使用 StikDebug。" : sign || check ? "正在检查安装包…" : "正在检测设备…";
         var utf8=new UTF8Encoding(false);
-        using var p=new Process {StartInfo=new ProcessStartInfo(Path.Combine(Root,"orbito-engine.exe"),check?"--check":jit?"--jit":sign?"--sign":"--devices"){
+        using var p=new Process {StartInfo=new ProcessStartInfo(Path.Combine(Root,"androvia-engine.exe"),check?"--check":jit?"--jit":sign?"--sign":"--devices"){
             RedirectStandardInput=true,RedirectStandardOutput=true,StandardInputEncoding=utf8,StandardOutputEncoding=utf8,
             UseShellExecute=false,CreateNoWindow=true
         }};
