@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Build host utilities from a local erofs-utils 1.9.4 tarball, including raw xattr reporting.
 set -euo pipefail
-cd "$(dirname "$0")/../../.build"
+CDPATH= cd -- "$(dirname "$0")/../../.build"
 archive="$PWD/erofs-utils-1.9.4.tar.gz"
 expected=7d135aa2550326a5acf20f53c518aea5a8900015ce50700044e40f818c31dd80
 [[ "$(shasum -a 256 "$archive" | cut -d' ' -f1)" == "$expected" ]]
@@ -10,7 +10,7 @@ out="$PWD/androvia-tools"
 mkdir -p "$out"
 scratch=$(mktemp -d "$PWD/erofs.XXXXXXXX")
 trap 'rm -rf "$scratch"' EXIT
-cd "$scratch"
+CDPATH= cd -- "$scratch"
 tar -xf "$archive" --strip-components 1
 python3 - <<'PY'
 from pathlib import Path

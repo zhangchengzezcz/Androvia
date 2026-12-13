@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-or-later
 set -euo pipefail
-cd "$(dirname "$0")/../.."
+CDPATH= cd -- "$(dirname "$0")/../.."
 export JAVA_HOME="${JAVA_HOME:-/Applications/Android Studio.app/Contents/jbr/Contents/Home}"
 sdk="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
 export PATH="$JAVA_HOME/bin:$sdk/build-tools/36.0.0:$PATH"
@@ -9,7 +9,7 @@ jar="$sdk/platforms/android-37.0/android.jar"
 src="$PWD/Andarium/GSFReader"
 out="$PWD/Andarium/Andarium/Live/AndroviaReader.apk"
 mkdir -p .build/gsf-reader
-cd .build/gsf-reader
+CDPATH= cd -- .build/gsf-reader
 umask 077
 if [[ ! -f reader.p12 ]]; then
     openssl rand -hex 32 > reader.pass

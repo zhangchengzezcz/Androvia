@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Create a locally sealed container for a sideloading tool to re-sign.
 set -euo pipefail
-cd "$(dirname "$0")/../.."
+CDPATH= cd -- "$(dirname "$0")/../.."
 target="${ORBITO_IPA:-$PWD/Androvia.ipa}"
 [[ ! -e "$target" ]] || { echo "Move the previous Androvia.ipa first." >&2; exit 1; }
 source_app=${1:-}
