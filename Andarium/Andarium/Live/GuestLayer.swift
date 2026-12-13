@@ -33,6 +33,7 @@ struct GuestLayer: View {
                     ZStack {
                         Color.black.ignoresSafeArea()
                         display
+                            .modifier(DisplayBrightness())
                             .frame(width: area?.width, height: area?.height)
                             .background { pictureInPictureAnchor }
                             .offset(x: area.map { $0.midX - centre.x } ?? 0, y: area.map { $0.midY - centre.y } ?? 0)

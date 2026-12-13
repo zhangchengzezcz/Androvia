@@ -84,3 +84,11 @@ CMakeUserPresets.json
 /Andarium/Andarium/Shared/OrbitoKey.bin
 /Andarium/Andarium/Live/OrbitoReader.apk
 /Mac 实测/
+
+# Local launchers and packaged releases stay outside source distributions.
+/本地虚拟机/
+/安装包/
+/启动*.command
+/*.dmg
+/*.exe
+/*.png

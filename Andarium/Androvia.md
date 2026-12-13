@@ -63,4 +63,14 @@ ORBITO_LOCAL_TEST="$PWD" xcrun swift test --package-path Andarium/AndariumCore -
 3. 运行 AndariumPreviewUITests/OrbitoUITests，关闭并行测试以使用同一模拟器。未预置镜像时，切换测试会跳过。联网续传测试可对上面的 Swift 命令另设 `ORBITO_DOWNLOAD_TEST=resume`，以被截断且有一个坏块的本地副本测试从 GitHub 修复区间。
 4. 设备版框架只有 ios-arm64 切片。真正的模拟器 Android 启动还需要独立的软件渲染运行时。设备启动、Google 账号和 Play 下载仍需实测。
 
-项目来源与参考见[致谢](../致谢.md)。该文件也作为资源进入设备与预览应用。
+项目来源与参考见[致谢](致谢.md)。该文件也作为资源进入设备与预览应用。
+
+## 启动校验和 Play Integrity
+
+宿主从应用包读取固定 RSA 公钥与独立 VBMeta，校验受信任的系统盘和启动参数文件。其他兼容镜像使用 Ed25519 签名布局和整盘摘要。启动锁密钥仅存本机钥匙串。宿主检查不覆盖运行时内核、可选 Root ramdisk、数据盘或硬件防回滚，不能替代 Android 原生 AVB 或 Google 设备认证。
+
+维护 Resources/BootTrust 时，使用 AOSP avbtool 1.3 的 SHA256_RSA4096 单哈希描述符，将整盘作为 system.img 输入，使用空盐、无 A/B 后缀、独立 vbmeta.img。验证时两个文件放在同一目录，签名私钥独立保管。更新系统后同步维护可信摘要和对应的 VBMeta 文件。
+
+## 屏幕亮度
+
+iPhone 正常运行期间通过已有的虚拟机内部连接读取 Android 显示百分比和自动模式。手动调节只在前台拥有临时亮度控制权。自动模式使用当前窗口所在屏幕的系统亮度，镜像没有独立的环境光传感器。Recovery 不接管亮度。

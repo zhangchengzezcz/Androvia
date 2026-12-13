@@ -19,7 +19,7 @@ cp -RX "$source_app" "$app"
 [[ $(plutil -extract CFBundleIdentifier raw "$app/Info.plist") == app.orbito.androidvm ]]
 xattr -cr "$app"
 cmp "$app/AndroviaReader.apk" Andarium/Andarium/Live/AndroviaReader.apk
-cmp "$app/致谢.md" 致谢.md
+cmp "$app/致谢.md" Andarium/致谢.md
 cmp "$app/Acknowledgements.json" Andarium/Andarium/Shared/Acknowledgements.json
 for name in blocks.bin recipe.json; do
     cmp "$app/androvia-recipe/$name" ".build/androvia-recipe/$name"
@@ -43,7 +43,7 @@ with zipfile.ZipFile(stage / "orbito.zip", "w", compression=zipfile.ZIP_DEFLATED
             raise SystemExit("Unexpected symlink in iOS bundle")
         archive.write(item, item.relative_to(stage))
 with zipfile.ZipFile(stage / "orbito.zip") as archive:
-    if archive.read("Payload/Androvia.app/致谢.md") != Path("致谢.md").read_bytes():
+    if archive.read("Payload/Androvia.app/致谢.md") != Path("Andarium/致谢.md").read_bytes():
         raise SystemExit("Credits missing from IPA")
 PYTHON
 unzip -tq "$stage/orbito.zip"
