@@ -211,11 +211,11 @@ struct RenewalView: View {
             peer = TunnelInterface.peer ?? ""
         }
         .onDisappear { password = ""; code = "" }
-        .fileImporter(isPresented: $picking, allowedContentTypes: [.data]) { result in
+        .documentCopyPicker(isPresented: $picking, types: [.data]) { result in
             do {
-                let file = try result.get()
-                let scoped = file.startAccessingSecurityScopedResource()
-                defer { if scoped { file.stopAccessingSecurityScopedResource() } }
+                let copies = try result.get()
+                defer { withExtendedLifetime(copies) {} }
+                guard let file = copies.urls.first else { throw CocoaError(.fileReadCorruptFile) }
                 let handle = try FileHandle(forReadingFrom: file)
                 defer { try? handle.close() }
                 guard let data = try handle.read(upToCount: 65537), data.count <= 65536,
