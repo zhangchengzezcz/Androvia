@@ -6,6 +6,12 @@ Run Android 17 on your iPhone or iPad. Built on [Kernarium and Andarium](https:/
 
 **[Download the latest release](https://github.com/zhangchengzezcz/Androvia/releases/latest)** · [Installation and renewal](DesktopLink/README.md) · [Build guide](Andarium/Androvia.md) · [Credits](Andarium/致谢.md)
 
+## AltStore Classic
+
+In AltStore Classic, open **Browse → Sources → +** and paste this address. Confirm that the source lists Androvia. If you installed with Androvia Link, keep using Link for updates to preserve your app data.
+
+<https://raw.githubusercontent.com/zhangchengzezcz/Androvia/main/sideload/source.json>
+
 ## Choose your downloads
 
 Get the IPA and the desktop tool from the same release. Androvia Link checks the SHA-256 digest of the original IPA before signing.

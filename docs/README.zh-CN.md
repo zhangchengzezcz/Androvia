@@ -6,6 +6,12 @@
 
 **[下载最新版本](https://github.com/zhangchengzezcz/Androvia/releases/latest)**　·　[安装与续签](../DesktopLink/README.md)　·　[开发指南](../Andarium/Androvia.md)　·　[项目致谢](../Andarium/致谢.md)
 
+## AltStore Classic
+
+在 AltStore Classic 的「浏览 → 来源 → ＋」粘贴下方地址，确认显示 Androvia 后添加。已用 Androvia Link 安装的用户请继续用 Link 更新，以保留现有数据。
+
+<https://raw.githubusercontent.com/zhangchengzezcz/Androvia/main/sideload/source.json>
+
 ## 选择安装包
 
 在同一条 Release 中下载 iPhone 安装包和电脑对应的工具。Androvia Link 会校验同版本原始 IPA 的 SHA-256。
