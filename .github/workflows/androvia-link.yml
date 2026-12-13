@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   windows:
-    runs-on: windows-latest
+    runs-on: windows-2025
     timeout-minutes: 40
     defaults:
       run:
@@ -30,11 +30,21 @@ jobs:
           Copy-Item target/release/androvia-link.exe dist/androvia-engine.exe
           Copy-Item LICENSE,NOTICES.txt dist
           Copy-Item README.md dist/README.txt
-          $p = Start-Process -FilePath './dist/Androvia Link.exe' -ArgumentList '--smoke' -PassThru
-          if (!$p.WaitForExit(60000) -or $p.ExitCode -ne 0) { throw "WPF launch or USB probe failed" }
-          Compress-Archive -Path 'dist/Androvia Link.exe',dist/androvia-engine.exe,dist/README.txt,dist/LICENSE,dist/NOTICES.txt -DestinationPath Androvia-Link-Windows-x64.zip
+          $version = ([xml](Get-Content Windows/Link.csproj -Raw)).Project.PropertyGroup.Version
+          $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          & $compiler "/DReleaseVersion=$version" Windows/Setup.iss
+          if ($LASTEXITCODE -ne 0) { throw "Installer compilation failed" }
+          $installer = "dist/Androvia-Link-$version-Windows-x64.exe"
+          $target = Join-Path $env:RUNNER_TEMP 'AndroviaTest'
+          $setup = Start-Process $installer -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$target`"" -PassThru
+          if (!$setup.WaitForExit(90000) -or $setup.ExitCode -ne 0) { throw "Installer failed" }
+          foreach ($name in 'Androvia Link.exe','androvia-engine.exe','README.txt','LICENSE','NOTICES.txt') {
+            if ((Get-FileHash "$target/$name").Hash -ne (Get-FileHash "dist/$name").Hash) { throw "Installed file mismatch" }
+          }
+          $p = Start-Process -FilePath "$target/Androvia Link.exe" -ArgumentList '--smoke' -PassThru
+          if (!$p.WaitForExit(60000) -or $p.ExitCode -ne 0) { throw "Installed WPF launch or USB probe failed" }
       - uses: actions/upload-artifact@v4
         with:
           name: windows-x64
-          path: DesktopLink/Androvia-Link-Windows-x64.zip
+          path: DesktopLink/dist/Androvia-Link-*-Windows-x64.exe
           if-no-files-found: error

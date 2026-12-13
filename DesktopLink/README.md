@@ -1,6 +1,6 @@
 # Androvia Link
 
-Windows 11 x64（C# 与 WPF Fluent）和 Apple 芯片 Mac（macOS 26 以上，SwiftUI 与 Liquid Glass） 上的 USB 安装与手动续签工具。仅接受 [Androvia 1.5.1（28）的原始 Androvia.ipa](https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.5.1)。解压工具后将 IPA 放在应用旁边或手动选择。电脑临时目录建议留出 5 GB，手机另需系统镜像与虚拟机数据空间。
+Windows 11 x64（C# 与 WPF Fluent）和 Apple 芯片 Mac（macOS 26 以上，SwiftUI 与 Liquid Glass） 上的 USB 安装与手动续签工具。仅接受 [Androvia 1.6.0（29）的原始 Androvia.ipa](https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.6.0)。Windows 运行 EXE 安装程序，Mac 打开 DMG 并将应用拖到「应用程序」。打开工具后选择同版本 IPA。电脑临时目录建议留出 5 GB，手机另需系统镜像与虚拟机数据空间。
 
 Windows 需要 Apple Devices 或带 Apple Mobile Device 驱动的 iTunes，以及系统中文字体。Mac 包为本地临时签名，未经 Apple 公证，Windows 程序未做发布者签名。请先从公开仓库核对下载摘要。系统可能阻止启动。
 
@@ -20,7 +20,7 @@ Windows 需要 Apple Devices 或带 Apple Mobile Device 驱动的 iTunes，以�
 
 ## USB 开启 JIT
 
-手机先完成开发者模式、StikDebug 配对和本地隧道配置。连接 USB，解锁手机，停留在 Androvia 1.4 首页，选择电脑上的「开启 JIT」并在手机确认。仅在自己刚发起请求时确认。手机通过 StikDebug 的 universal.js 准备本次进程，退出后需重新开启。请以手机首页显示的状态为准。更改虚拟机内存或 CPU 后可能需要重开应用。
+手机先完成开发者模式、StikDebug 配对和本地隧道配置。连接 USB，解锁手机，停留在 Androvia 首页，选择电脑上的「开启 JIT」并在手机确认。仅在自己刚发起请求时确认。手机通过 StikDebug 的 universal.js 准备本次进程，退出后需重新开启。请以手机首页显示的状态为准。更改虚拟机内存或 CPU 后可能需要重开应用。
 
 请求经 USB 转发到手机的回环接口，不依赖同一 Wi-Fi、AltServer 或公共 JIT 服务器。首次配对、签名、开发者支持文件和第三方工具可能需要联网。受系统版本、VPN 或设备管理策略限制时可能失败。感谢 StikDebug 和 Andarium 的 JIT 支持。
 

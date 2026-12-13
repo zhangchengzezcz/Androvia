@@ -101,7 +101,7 @@ fn run() -> Result<(), &'static str> {
         if !dir.join("andarium-system/guest/system.img").is_file() {
             return Err("缺少系统镜像");
         }
-        send(json!({"done":"Androvia 1.5.1 (28) SHA-256 OK"}));
+        send(json!({"done":"Androvia 1.6.0 (29) SHA-256 OK"}));
         return Ok(());
     }
     let rt = tokio::runtime::Runtime::new().map_err(|_| "无法启动服务")?;

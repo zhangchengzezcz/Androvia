@@ -56,7 +56,7 @@ public partial class MainWindow : Window
         var dlg=new OpenFileDialog{Filter="Androvia|*.ipa"};
         if (dlg.ShowDialog()==true) { ipa=dlg.FileName; ShowFile(); }
     }
-    void Download(object s,RoutedEventArgs e) => Open("https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.5.1");
+    void Download(object s,RoutedEventArgs e) => Open("https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.6.0");
     void License(object s,RoutedEventArgs e) => Open(Path.Combine(Root,"README.txt"));
     void Open(string path) {
         try { Process.Start(new ProcessStartInfo(path){UseShellExecute=true}); }
