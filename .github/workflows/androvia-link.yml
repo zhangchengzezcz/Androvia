@@ -48,3 +48,52 @@ jobs:
           name: windows-x64
           path: DesktopLink/dist/Androvia-Link-*-Windows-x64.exe
           if-no-files-found: error
+  mac:
+    runs-on: xcode-27
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            DesktopLink
+            Andarium/Andarium/Shared/DuskJade.icon
+      - run: rustup update stable --no-self-update && rustup default stable
+      - run: cargo test --release --locked --manifest-path DesktopLink/Cargo.toml
+      - run: bash DesktopLink/Mac/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macOS-arm64
+          path: DesktopLink/dist/Androvia-Link-*-macOS-arm64.dmg
+          if-no-files-found: error
+  stage:
+    if: github.repository == 'zhangchengzezcz/Androvia' && github.ref == 'refs/heads/main'
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: DesktopLink
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+          path: dist
+      - name: Attach matching installers to the draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^version = "\([^"]*\)"$/\1/p' DesktopLink/Cargo.toml | head -1)
+          sha=$(sed -n 's/^pub const DIGEST: .*= "\([a-f0-9]*\)";/\1/p' DesktopLink/src/engine.rs)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$sha" =~ ^[a-f0-9]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/releases" --jq ".[] | select(.draft and .tag_name == \"v$version\")" > draft.json
+          if [[ ! -s draft.json ]]; then exit 0; fi
+          jq -e --arg sha "sha256:$sha" '.assets[] | select(.name=="Androvia.ipa" and .digest==$sha)' draft.json
+          cd dist
+          stem="Androvia-Link-$version"
+          sha256sum "$stem-macOS-arm64.dmg" "$stem-Windows-x64.exe" > "$stem.sha256"
+          gh release upload "v$version" "$stem-macOS-arm64.dmg" "$stem-Windows-x64.exe" "$stem.sha256"
