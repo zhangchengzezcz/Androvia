@@ -30,6 +30,53 @@ struct Message: Decodable {
 
 @Observable @MainActor
 final class Model {
+    var checking = false
+    var updateVersion = ""
+    var updateNotes = ""
+    var offerUpdate = false
+
+    func update(install: Bool = false, automatic: Bool = false) async {
+        guard !busy, !checking else { return }
+        checking = true
+        if install { busy = true; status = "正在下载并校验 Androvia Link…" }
+        defer {
+            checking = false
+            if install { busy = false }
+        }
+        let process = Process()
+        let output = Pipe()
+        process.executableURL = Bundle.main.executableURL?.deletingLastPathComponent().appendingPathComponent("androvia-engine")
+        process.arguments = install ? ["--update", updateVersion] : ["--update"]
+        process.standardInput = FileHandle.nullDevice
+        process.standardOutput = output
+        process.standardError = FileHandle.nullDevice
+        do {
+            try process.run()
+            for try await line in output.fileHandleForReading.bytes.lines {
+                let reply = try JSONDecoder().decode([String:String].self, from: Data(line.utf8))
+                if !install && busy { return }
+                if let version = reply["version"], !install {
+                    updateVersion = version
+                    updateNotes = reply["notes"] ?? ""
+                    offerUpdate = true
+                } else if let path = reply["installer"], install {
+                    let file = URL(fileURLWithPath: path)
+                    guard file.lastPathComponent == "Androvia-Link-\(updateVersion)-macOS-arm64.dmg",
+                          NSWorkspace.shared.open(file) else { throw CocoaError(.fileReadUnknown) }
+                    status = "校验通过。退出 Link 后，将新版本拖入「应用程序」替换旧版。"
+                    failed = false
+                } else if !automatic {
+                    failed = reply["error"] != nil
+                    status = reply["error"] ?? reply["done"] ?? "更新失败。"
+                }
+                return
+            }
+            throw CocoaError(.fileReadUnknown)
+        } catch {
+            if !automatic && (install || !busy) { failed = true; status = "无法完成更新，请稍后重试。" }
+        }
+    }
+
     var devices = [String]()
     var selected = ""
     var ipa: URL? = {
@@ -219,7 +266,7 @@ struct LinkView: View {
               let image = NSImage(contentsOf: url) else { return NSApp.applicationIconImage }
         return image
     }
-    private let release = URL(string: "https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.6.0")!
+    private let release = URL(string: "https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.7.0")!
 
     var body: some View {
         VStack(spacing: 18) {
@@ -227,9 +274,13 @@ struct LinkView: View {
                 Image(nsImage: brand).resizable().frame(width: 54, height: 54).clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous)).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Androvia Link").font(.system(size: 27, weight: .semibold, design: .rounded))
-                    Text("iPhone 与 iPad  ·  Androvia 1.6.0 (29)").foregroundStyle(.secondary)
+                    Text("iPhone 与 iPad  ·  Androvia 1.7.0 (30)").foregroundStyle(.secondary)
                 }
                 Spacer()
+                Button { Task { await model.update() } } label: {
+                    Image(systemName: "arrow.down.circle")
+                }.buttonStyle(.glass).controlSize(.large).help("检查 Link 更新")
+                    .accessibilityLabel("检查 Link 更新").disabled(model.checking || model.busy)
                 Button { about = true } label: { Image(systemName: "info.circle") }
                     .buttonStyle(.glass).controlSize(.large).help("许可与致谢").accessibilityLabel("许可与致谢")
             }
@@ -301,7 +352,11 @@ struct LinkView: View {
         }
         .padding(25).frame(minWidth: 500, idealWidth: 536, minHeight: 520, idealHeight: 650)
         .background(Color(nsColor: .windowBackgroundColor).ignoresSafeArea())
-        .task { await model.run() }
+        .task { await model.run(); await model.update(automatic: true) }
+        .alert("Androvia Link \(model.updateVersion) 可用", isPresented: $model.offerUpdate) {
+            Button("下载并打开磁盘映像") { Task { await model.update(install: true) } }
+            Button("稍后", role: .cancel) {}
+        } message: { Text(verbatim: model.updateNotes) }
         .interactiveDismissDisabled(model.busy)
         .sheet(isPresented: $about) {
             VStack(alignment: .leading, spacing: 16) {

@@ -21,6 +21,12 @@
             "state" : "translated",
             "value" : "在%@上追蹤開發者"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivez le développeur sur %@"
+          }
         }
       }
     }

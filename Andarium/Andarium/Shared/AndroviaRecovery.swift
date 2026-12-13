@@ -13,17 +13,17 @@ private let playID = "b3154c328399ed4375816f02be610248d0ffeffac762c00db3283ee83c
 private let classicID = "3e2d5cb238a8b89a759262ac8eae5760a50a04c11aaadf51228b7ececc5999cd"
 
 private func systemName(_ id: String) -> String {
-    if id == OrbitoStore.factory { return "LineageOS 24 · 原版" }
+    if id == OrbitoStore.factory { return String(localized: "LineageOS 24 · Base") }
     if id == playID || id == classicID {
         return "LineageOS 24 · Google Play"
     }
-    return "本地镜像 · " + String(id.prefix(10))
+    return String(localized: "Local image · ") + String(id.prefix(10))
 }
 
 struct OrbitoRecoveryButton: View {
     @Environment(AppModel.self) private var model
     var body: some View {
-        Button("系统恢复", systemImage: "externaldrive.badge.plus") { model.orbitoPage = .recovery }
+        Button(String(localized: "System Recovery"), systemImage: "externaldrive.badge.plus") { model.orbitoPage = .recovery }
             .accessibilityIdentifier("orbito-recovery")
             .disabled(!model.orbitoIdle)
     }
@@ -37,16 +37,16 @@ struct OrbitoPanel: View {
                 .foregroundStyle(.secondary)
             Text(systemName(model.orbitoID)).font(.title2.bold()).fixedSize(horizontal: false, vertical: true)
             if model.orbitoNeedsRestart {
-                Label("请重新打开 Androvia 以完成系统切换。", systemImage: "arrow.clockwise")
+                Label(String(localized: "Reopen Androvia to finish switching systems."), systemImage: "arrow.clockwise")
             } else if model.orbitoReturned {
-                Label("试启动未完成，已恢复原系统和数据盘。", systemImage: "arrow.uturn.backward")
+                Label(String(localized: "The trial boot did not finish. The previous system and data disk were restored."), systemImage: "arrow.uturn.backward")
             } else {
-                Label(model.orbitoTrial ? "试启动 · 独立数据盘" : "只读系统 · 独立数据盘",
+                Label(model.orbitoTrial ? String(localized: "Trial boot · Separate data disk") : String(localized: "Read-only system · Separate data disk"),
                       systemImage: model.orbitoTrial ? "clock" : "internaldrive")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
             Button { model.orbitoPage = .recovery } label: {
-                Label("系统恢复与安装", systemImage: "externaldrive.badge.plus")
+                Label(String(localized: "System Recovery and Installation"), systemImage: "externaldrive.badge.plus")
                     .font(.headline).frame(maxWidth: .infinity, minHeight: 44)
             }.buttonStyle(.glass)
         }
@@ -61,24 +61,24 @@ struct OrbitoSetup: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("选择系统版本").font(.title.bold())
+            Text(String(localized: "Choose a system")).font(.title.bold())
             Text("Android 17  ·  LineageOS 24  ·  ARM64")
                 .font(.subheadline).foregroundStyle(.secondary)
             if model.orbitoReturned {
-                Label("上次试启动未完成，已回到原系统。", systemImage: "arrow.uturn.backward.circle")
+                Label(String(localized: "The previous system was restored after an incomplete trial boot."), systemImage: "arrow.uturn.backward.circle")
                     .font(.callout).foregroundStyle(.orange)
             }
             VStack(spacing: 0) {
-                choice("原版", "内置系统，无需下载", "cpu", .blue, model.orbitoID == OrbitoStore.factory) {
+                choice(String(localized: "Base"), String(localized: "Built in, no download needed"), "cpu", .blue, model.orbitoID == OrbitoStore.factory) {
                     model.orbitoPage = .factory
                 }
                 Divider().padding(.leading, 64)
                 let play = [playID, classicID].contains(model.orbitoID)
-                choice("Google Play 版", play ? "已安装 · 无需 Root" : "Play 商店和 Google 服务", "bag", .teal, play) {
+                choice(String(localized: "Google Play edition"), play ? String(localized: "Installed · No root required") : String(localized: "Play Store and Google services"), "bag", .teal, play) {
                     model.orbitoPage = .play
                 }
                 Divider().padding(.leading, 64)
-                choice("从文件安装", "签名镜像或指定的 GApps ZIP", "folder", .indigo, false) {
+                choice(String(localized: "Install from Files"), String(localized: "Signed image or supported GApps ZIP"), "folder", .indigo, false) {
                     model.orbitoPage = .files
                 }
             }
@@ -86,14 +86,14 @@ struct OrbitoSetup: View {
             Label(systemName(model.orbitoID), systemImage: "checkmark.circle.fill")
                 .font(.subheadline.weight(.medium)).foregroundStyle(Color.accentColor)
             if [playID, classicID].contains(model.orbitoID) {
-                Text("首次设置建议先跳过 Google 登录，进入桌面后再打开 Play 商店登录。")
+                Text(String(localized: "You can skip sign-in during setup and sign in through the Play Store later."))
                     .font(.footnote).foregroundStyle(.secondary)
             }
-            if model.orbitoNeedsRestart { Text("请重新打开 Androvia 以完成切换。").font(.callout) }
+            if model.orbitoNeedsRestart { Text(String(localized: "Reopen Androvia to finish switching.")).font(.callout) }
             Button {
                 model.sheet = .create
             } label: {
-                Text("创建虚拟机").font(.headline).frame(maxWidth: .infinity, minHeight: 44)
+                Text(String(localized: "Create virtual machine")).font(.headline).frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.glassProminent)
             .accessibilityIdentifier("orbito-create")
@@ -130,9 +130,9 @@ private enum OrbitoPowerAction: String, Identifiable, CaseIterable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .system: "重启系统"
-        case .recovery: "重启到 Recovery"
-        case .shutdown: "关机"
+        case .system: String(localized: "Restart Android")
+        case .recovery: String(localized: "Restart in Recovery")
+        case .shutdown: String(localized: "Shut down")
         }
     }
     var symbol: String {
@@ -177,25 +177,25 @@ struct OrbitoPowerMenu: View {
                     }.accessibilityIdentifier("orbito-power-" + action.rawValue)
                 }
             } footer: {
-                Text("仅影响当前虚拟机。请先保存 Android 内的工作。关机后可在首页安装镜像或备份数据。")
+                Text(String(localized: "Save your work in Android. This affects only the current VM. After shutdown you can install images and back up data from Home."))
             }.disabled(!available)
-            if sending { ProgressView("正在发送请求…") }
+            if sending { ProgressView(String(localized: "Sending request…")) }
             if let problem { Text(problem).foregroundStyle(.secondary) }
         }
-        .navigationTitle("重启与关机")
+        .navigationTitle(String(localized: "Restart and shut down"))
         .navigationBarTitleDisplayMode(.inline)
-        .alert("确认操作", isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
+        .alert(String(localized: "Confirm action"), isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
                presenting: pending) { action in
             Button(action.label, role: .destructive) { perform(action) }
-            Button("取消", role: .cancel) {}
+            Button(String(localized: "Cancel"), role: .cancel) {}
         } message: { action in
-            Text("即将对当前 Android 虚拟机执行「" + action.label + "」。未保存的内容可能丢失。")
+            Text(String(localized: "Run “") + action.label + String(localized: "” on this VM? Unsaved changes may be lost."))
         }
     }
 
     private func perform(_ action: OrbitoPowerAction) {
         guard available, let shell = model.driver?.guestShell else {
-            problem = "当前没有可用的 Android 连接。"
+            problem = String(localized: "Android is not connected.")
             return
         }
         let boot = model.bootRun
@@ -208,7 +208,7 @@ struct OrbitoPowerMenu: View {
                 let result = try await shell.run(action.command, limit: .seconds(30))
                 guard model.bootRun == boot else { return }
                 if let code = result.exitCode, code != 0 {
-                    problem = "Android 拒绝了请求（" + String(code) + "）。"
+                    problem = String(localized: "Android declined the request (") + String(code) + ")."
                 } else {
                     close()
                 }
@@ -216,7 +216,7 @@ struct OrbitoPowerMenu: View {
                 // A restart may tear down adbd before it returns the exit code.
                 try? await Task.sleep(for: .seconds(3))
                 if model.bootRun == boot, model.phase == .running(.normal) {
-                    problem = "未收到 Android 的确认。请先查看虚拟机状态，再决定是否重试。"
+                    problem = String(localized: "No confirmation from Android. Check the VM before retrying.")
                 }
             }
         }
@@ -234,14 +234,14 @@ struct OrbitoRecoveryPad: View {
                 HStack {
                     Text("Lineage Recovery").font(.subheadline.bold())
                     Spacer()
-                    Button("操作说明", systemImage: "questionmark.circle") { help = true }
+                    Button(String(localized: "Instructions"), systemImage: "questionmark.circle") { help = true }
                         .labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44)
                     collapseButton
                 }
                 HStack(spacing: 8) {
-                    Button("上移", systemImage: "chevron.up", action: actions.volumeUp)
-                    Button("下移", systemImage: "chevron.down", action: actions.volumeDown)
-                    Button("确认", systemImage: "checkmark", action: actions.power)
+                    Button(String(localized: "Move up"), systemImage: "chevron.up", action: actions.volumeUp)
+                    Button(String(localized: "Move down"), systemImage: "chevron.down", action: actions.volumeDown)
+                    Button(String(localized: "Confirm"), systemImage: "checkmark", action: actions.power)
                         .buttonStyle(.borderedProminent).tint(.teal)
                 }
                 .buttonStyle(.bordered).controlSize(.large)
@@ -256,15 +256,15 @@ struct OrbitoRecoveryPad: View {
         .background(Color(red: 0.04, green: 0.09, blue: 0.17).opacity(0.96),
                     in: RoundedRectangle(cornerRadius: 24))
         .padding(.horizontal, 12).padding(.bottom, 8)
-        .alert("恢复模式操作", isPresented: $help) {
-            Button("知道了", role: .cancel) {}
+        .alert(String(localized: "Recovery controls"), isPresented: $help) {
+            Button(String(localized: "Got it"), role: .cancel) {}
         } message: {
-            Text("用上下箭头选中菜单项，点对勾执行。选 Reboot system now 返回 Android。安装系统包和备份数据请先关机，再打开首页的「系统恢复与安装」。Factory reset 会清空当前数据。")
+            Text(String(localized: "Use the arrows to select an item and the checkmark to confirm. Choose Reboot system now to return to Android. Shut down before installing or backing up. Factory reset erases all data."))
         }
     }
 
     private var collapseButton: some View {
-        Button(collapsed ? "展开按键" : "收起按键", systemImage: collapsed ? "gamecontroller" : "chevron.down.circle") {
+        Button(collapsed ? String(localized: "Show controls") : String(localized: "Hide controls"), systemImage: collapsed ? "gamecontroller" : "chevron.down.circle") {
             collapsed.toggle()
         }.labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44)
     }
@@ -288,31 +288,31 @@ private struct InstallConfirmation: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("安装来源") {
-                    Label(request.url.lastPathComponent.isEmpty ? "系统包" : request.url.lastPathComponent,
+                Section(String(localized: "Installation source")) {
+                    Label(request.url.lastPathComponent.isEmpty ? String(localized: "System package") : request.url.lastPathComponent,
                           systemImage: "shippingbox")
-                    Text(request.url.host ?? "本机文件").foregroundStyle(.secondary)
+                    Text(request.url.host ?? String(localized: "Local file")).foregroundStyle(.secondary)
                 }
-                Section("安装后") {
-                    Text("校验通过后生成独立的只读系统镜像。原系统和数据会保留，完成后再选择是否切换。")
-                    Text("请预留至少 3 GB 空间并保持应用在前台。").foregroundStyle(.secondary)
+                Section(String(localized: "After installation")) {
+                    Text(String(localized: "Verification creates a separate read-only image. You can switch to it later. Your system and data are preserved."))
+                    Text(String(localized: "Keep Androvia open and allow at least 3 GB of free space.")).foregroundStyle(.secondary)
                 }
             }
-            .navigationTitle("确认安装")
+            .navigationTitle(String(localized: "Confirm installation"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(String(localized: "Cancel")) { dismiss() } } }
             .safeAreaInset(edge: .bottom) {
                 GeometryReader { geo in
                     let travel = max(1, geo.size.width - 56)
                     let x = min(travel, max(0, drag))
                     ZStack(alignment: .leading) {
-                        Capsule().fill(.quaternary)
-                        Text("向右滑动安装").font(.headline).lineLimit(1).minimumScaleFactor(0.7)
+                        Capsule().fill(.clear).glassEffect(.regular, in: .capsule)
+                        Text(String(localized: "Slide to install")).font(.headline).lineLimit(1).minimumScaleFactor(0.7)
                             .padding(.horizontal, 54).frame(maxWidth: .infinity)
                             .opacity(1 - min(1, x / travel * 3))
                         Image(systemName: "chevron.right.2").font(.headline.bold())
                             .foregroundStyle(.white).frame(width: 48, height: 48)
-                            .background(Color.accentColor, in: Circle())
+                            .glassEffect(.regular.tint(.accentColor).interactive(), in: .circle)
                             .contentShape(Circle())
                             .gesture(DragGesture(minimumDistance: 2, coordinateSpace: .global)
                                 .updating($drag) { value, state, _ in state = value.translation.width }
@@ -324,16 +324,16 @@ private struct InstallConfirmation: View {
                     .environment(\.layoutDirection, .leftToRight)
                     .animation(reduceMotion || drag != 0 ? nil : .snappy, value: drag)
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("确认安装")
+                    .accessibilityLabel(String(localized: "Confirm installation"))
                     .accessibilityAddTraits(.isButton)
                     .accessibilityIdentifier("orbito-slide")
                     .accessibilityAction { accessiblePrompt = true }
                 }
                 .frame(height: 56).padding()
             }
-            .alert("确认安装此系统包？", isPresented: $accessiblePrompt) {
-                Button("安装") { submit() }
-                Button("取消", role: .cancel) {}
+            .alert(String(localized: "Install this system package?"), isPresented: $accessiblePrompt) {
+                Button(String(localized: "Install")) { submit() }
+                Button(String(localized: "Cancel"), role: .cancel) {}
             }
         }
     }
@@ -355,6 +355,8 @@ struct OrbitoRecovery: View {
     @State private var picking = false
     @State private var systems: [String] = []
     @State private var state = OrbitoStore.Selection()
+    @AppStorage("downloadConcurrency") private var concurrency = 16
+    @State private var meter = DownloadMeter()
     @State private var progress = 0.0
     @State private var errorText: String?
     @State private var candidate: String?
@@ -374,9 +376,10 @@ struct OrbitoRecovery: View {
             List {
                 if model.orbitoIsInstalling {
                     Section {
-                        ProgressView(remote && progress < 0.6 ? "正在下载" : "正在校验并安装", value: progress)
-                        Button("取消安装", role: .cancel) { operation?.cancel() }
-                    } footer: { Text("请保持 Androvia 在前台。取消安装不会修改现有镜像。") }
+                        ProgressView(remote && progress < 0.6 ? String(localized: "Downloading") : String(localized: "Verifying and installing"), value: progress)
+                        if remote && progress < 0.6 { TransferView(meter: meter) }
+                        Button(String(localized: "Cancel installation"), role: .cancel) { operation?.cancel() }
+                    } footer: { Text(String(localized: "Keep Androvia open. Cancelling leaves existing images unchanged.")) }
                 }
                 if let message { Text(message).font(.callout).foregroundStyle(.secondary) }
                 Group {
@@ -389,8 +392,8 @@ struct OrbitoRecovery: View {
                     if page != .recovery { toolsSection }
                 }.disabled(!model.orbitoIdle || model.orbitoStore == nil)
             }
-            .navigationTitle(page == .play ? "Google Play 版" : "系统恢复")
-            .toolbar { Button("完成") { dismiss() }.disabled(model.orbitoIsInstalling) }
+            .navigationTitle(page == .play ? String(localized: "Google Play edition") : String(localized: "System Recovery"))
+            .toolbar { Button(String(localized: "Done")) { dismiss() }.disabled(model.orbitoIsInstalling) }
             .onAppear { refresh() }
             .task {
                 guard model.orbitoStore != nil else { return }
@@ -414,31 +417,31 @@ struct OrbitoRecovery: View {
                     pendingInstall = nil
                 }
             }
-            .alert("从网址安装", isPresented: $addingURL) {
+            .alert(String(localized: "Install from URL"), isPresented: $addingURL) {
                 TextField("https://", text: $address)
                     .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
-                Button("下一步") {
+                Button(String(localized: "Next")) {
                     guard let url = URL(string: address.trimmingCharacters(in: .whitespacesAndNewlines)),
-                          OrbitoDownload.allowed(url) else { errorText = "请输入 HTTPS 下载地址。"; return }
+                          OrbitoDownload.allowed(url) else { errorText = String(localized: "Enter an HTTPS download URL."); return }
                     pendingInstall = InstallRequest(url: url)
                     address = ""
                 }
-                Button("取消", role: .cancel) { address = "" }
-            } message: { Text("输入签名系统包或指定 ZIP 的 HTTPS 直链。") }
-            .alert("切换到此系统？", isPresented: Binding(get: { candidate != nil }, set: { if !$0 { candidate = nil } }),
+                Button(String(localized: "Cancel"), role: .cancel) { address = "" }
+            } message: { Text(String(localized: "Enter a direct HTTPS link to a signed system package or supported ZIP.")) }
+            .alert(String(localized: "Switch to this system?"), isPresented: Binding(get: { candidate != nil }, set: { if !$0 { candidate = nil } }),
                    presenting: candidate) { id in
-                Button("切换系统") { select(id) }
+                Button(String(localized: "Switch system")) { select(id) }
                 if offersCopy(id) {
-                    Button("复制当前数据并切换") { select(id, copy: true) }
+                    Button(String(localized: "Copy current data and switch")) { select(id, copy: true) }
                 }
-                Button("取消", role: .cancel) {}
+                Button(String(localized: "Cancel"), role: .cancel) {}
             } message: { id in
                 Text(systemName(id) + (offersCopy(id)
-                    ? " 默认使用全新数据盘。可选择复制应用、账号和设备身份，原系统及快照会保留。"
-                    : " 将使用自己的数据盘和快照。"))
+                    ? String(localized: " A fresh data disk is used by default. You can copy apps, accounts and device identity. The original system and snapshots are preserved.")
+                    : String(localized: " This system uses its own data disk and snapshots.")))
             }
-            .alert("无法完成操作", isPresented: Binding(get: { errorText != nil }, set: { if !$0 { errorText = nil } })) {
-                Button("好", role: .cancel) {}
+            .alert(String(localized: "Couldn’t complete the operation"), isPresented: Binding(get: { errorText != nil }, set: { if !$0 { errorText = nil } })) {
+                Button(String(localized: "OK"), role: .cancel) {}
             } message: { Text(errorText ?? "") }
         }.interactiveDismissDisabled(model.orbitoIsInstalling)
     }
@@ -446,15 +449,20 @@ struct OrbitoRecovery: View {
     private var playSection: some View {
         Section {
             if let id = existingPlay, page == .play {
-                Button(id == state.selected ? "Google Play 版已选用" : "选用已安装的 Google Play 版",
+                Button(id == state.selected ? String(localized: "Google Play edition selected") : String(localized: "Use installed Google Play edition"),
                        systemImage: "bag") { candidate = id }.disabled(id == state.selected)
             } else if existingPlay == nil {
-                Button(canResume ? "继续下载 Google Play 版" : "下载并安装 Google Play 版", systemImage: "arrow.down.circle") {
+                Button(canResume ? String(localized: "Resume Google Play download") : String(localized: "Download and install Google Play"), systemImage: "arrow.down.circle") {
                     pendingInstall = InstallRequest(url: OrbitoDownload.play)
                 }.accessibilityIdentifier("orbito-download")
             }
+            if existingPlay == nil {
+                Picker("Parallel downloads", selection: $concurrency) {
+                    ForEach([1, 4, 8, 16, 32, 64], id: \.self) { n in Text(verbatim: String(n)).tag(n) }
+                }
+            }
             if canResume, let store = model.orbitoStore {
-                Button("清除未完成的下载", systemImage: "trash") {
+                Button(String(localized: "Clear partial download"), systemImage: "trash") {
                     do {
                         try OrbitoDownload.discardPartial(store)
                         canResume = false
@@ -463,23 +471,23 @@ struct OrbitoRecovery: View {
             }
         } footer: {
             if existingPlay == nil {
-                Text("从 GitHub 下载 MindTheGapps 17.0.0 arm64（20261127_104311，544 MB）。使用内置系统在本机生成只读镜像，建议预留 3 GB 空间。")
+                Text(String(localized: "Download MindTheGapps 17.0.0 arm64 (20261127_104311, 544 MB) from GitHub. Assembly uses the built-in image on this device. Allow at least 3 GB of free space."))
             }
         }
     }
 
     private var filesSection: some View {
         Section {
-            Button("从「文件」安装", systemImage: "folder.badge.plus") { picking = true }
-            Button("从网址安装更新", systemImage: "link") { addingURL = true }
-            DisclosureGroup("如何导入 GApps？") {
-                Text("1. 将下方指定的 MindTheGapps 原始 ZIP 保存到「文件」，不要解压或改包。")
-                Link("下载 Android 17 · ARM64 原包", destination: OrbitoDownload.play)
-                Text("2. 关闭 Android，点「从『文件』安装」，选中 ZIP，核对文件名后向右滑动安装。")
-                Text("3. 校验完成后点「切换系统」，创建或启动虚拟机。无需进入 Lineage Recovery，也无需开启 Root。")
+            Button(String(localized: "Install from the Files app"), systemImage: "folder.badge.plus") { picking = true }
+            Button(String(localized: "Install update from URL"), systemImage: "link") { addingURL = true }
+            DisclosureGroup(String(localized: "How to import GApps")) {
+                Text(String(localized: "1. Save the original MindTheGapps ZIP to Files. Do not extract or modify it."))
+                Link(String(localized: "Download the Android 17 ARM64 ZIP"), destination: OrbitoDownload.play)
+                Text(String(localized: "2. Shut down Android, choose Install from Files, select the ZIP and slide to confirm."))
+                Text(String(localized: "3. After verification, switch systems and create or start the VM. No root access or Recovery required."))
             }
         } footer: {
-            Text("支持 Androvia 签名的 .androvia 或旧版 .orbito 包或 MindTheGapps 17 arm64（20261127_104311）原始 ZIP。安装保留原系统。")
+            Text(String(localized: "Use a signed .androvia or legacy .orbito package, or the original MindTheGapps 17 arm64 ZIP (20261127_104311). Your current system is preserved."))
         }
     }
 
@@ -498,24 +506,24 @@ struct OrbitoRecovery: View {
                 }.accessibilityAddTraits(id == state.selected ? .isSelected : [])
                 .accessibilityIdentifier("orbito-system-" + String(id.prefix(8)))
             }
-        } header: { Text("启动镜像") } footer: {
-            Text("各系统的数据和快照互相独立。若试启动未完成，重新打开应用会自动回退。")
+        } header: { Text(String(localized: "Boot image")) } footer: {
+            Text(String(localized: "Each system has separate data and snapshots. Reopening the app after an incomplete trial boot restores the previous system."))
         }
     }
 
     private var dashboard: some View {
         Section {
             LazyVGrid(columns: typeSize.isAccessibilitySize ? [GridItem(.flexible())] : [GridItem(.adaptive(minimum: 130), spacing: 12)], spacing: 12) {
-                tile("安装系统", "folder.fill", .blue) { picking = true }
-                tile("备份与恢复", "clock.arrow.circlepath", .teal) {
+                tile(String(localized: "Install system"), "folder.fill", .blue) { picking = true }
+                tile(String(localized: "Backup and restore"), "clock.arrow.circlepath", .teal) {
                     model.orbitoShowSnapshots = true
                     dismiss()
                 }.disabled(model.guest == nil || model.orbitoNeedsRestart)
-                tile("启动系统", "play.fill", .indigo) {
+                tile(String(localized: "Start system"), "play.fill", .indigo) {
                     dismiss()
                     model.start(.normal, withoutRoot: true)
                 }.disabled(!canBoot)
-                tile("进入恢复模式", "wrench.and.screwdriver.fill", .orange) {
+                tile(String(localized: "Enter Recovery"), "wrench.and.screwdriver.fill", .orange) {
                     dismiss()
                     model.start(.recovery, withoutRoot: true)
                 }.disabled(!canBoot)
@@ -523,8 +531,8 @@ struct OrbitoRecovery: View {
         } header: {
             Text(systemName(model.orbitoID)).textCase(nil)
         } footer: {
-            Text(model.guest == nil ? "先创建虚拟机，即可启动、备份或进入 Lineage Recovery。" :
-                 "恢复模式使用 Lineage Recovery。备份只包含当前实例的数据，切换系统请在下方选择启动镜像。")
+            Text(model.guest == nil ? String(localized: "Create a VM to start Android, back it up or enter Lineage Recovery.") :
+                 String(localized: "Recovery uses Lineage Recovery. Backups contain only the current instance’s data. Choose a boot image below to switch systems."))
         }
     }
 
@@ -545,30 +553,30 @@ struct OrbitoRecovery: View {
 
     private var toolsSection: some View {
         Section {
-            Button("备份与恢复数据", systemImage: "clock.arrow.circlepath") {
+            Button(String(localized: "Back up and restore data"), systemImage: "clock.arrow.circlepath") {
                 model.orbitoShowSnapshots = true
                 dismiss()
             }.disabled(model.guest == nil || model.orbitoNeedsRestart)
-            Button("进入 Lineage Recovery", systemImage: "wrench.and.screwdriver") {
+            Button(String(localized: "Enter Lineage Recovery"), systemImage: "wrench.and.screwdriver") {
                 dismiss()
                 model.start(.recovery, withoutRoot: true)
             }.disabled(model.guest == nil || model.orbitoNeedsRestart || !model.plan.allowsStart || !model.host.runsGuestGraphics)
         } footer: {
-            Text("创建虚拟机后可用。在 Recovery 中，点底部箭头移动，再点确认。")
+            Text(String(localized: "Available after creating a VM. In Recovery, navigate with the arrows and tap Confirm."))
         }
     }
 
     private func subtitle(_ id: String) -> String {
-        let version = id == classicID ? " · 预制版" : (id == playID ? " · ZIP 版" : "")
-        if id == model.orbitoID { return (model.orbitoTrial ? "待试启动" : "当前系统") + version }
-        if id == state.previous || id == state.current { return "回退到此系统及其数据" + version }
-        return "可切换" + version + " · " + String(id.prefix(10))
+        let version = id == classicID ? String(localized: " · Prebuilt") : (id == playID ? String(localized: " · ZIP") : "")
+        if id == model.orbitoID { return (model.orbitoTrial ? String(localized: "Trial boot pending") : String(localized: "Current system")) + version }
+        if id == state.previous || id == state.current { return String(localized: "Restore this system and its data") + version }
+        return String(localized: "Available") + version + " · " + String(id.prefix(10))
     }
 
     private func refresh() {
         guard let store = model.orbitoStore else {
             systems = [OrbitoStore.factory]
-            message = "未连接系统存储。"
+            message = String(localized: "System storage unavailable.")
             return
         }
         do {
@@ -603,9 +611,12 @@ struct OrbitoRecovery: View {
         let update: @Sendable (Double) -> Void = { value in
             Task { @MainActor in progress = max(progress, value) }
         }
+        let current = DownloadMeter()
+        meter = current
+        let maximum = concurrency
         let worker = Task.detached(priority: .userInitiated) {
             if url.isFileURL { return try store.install(url, progress: update) }
-            return try await OrbitoDownload(url: url, progress: update).install(url, into: store)
+            return try await OrbitoDownload(url: url, concurrency: maximum, meter: current, progress: update).install(url, into: store)
         }
         operation = worker
         Task {
@@ -618,11 +629,14 @@ struct OrbitoRecovery: View {
             do {
                 let id = try await worker.value
                 refresh()
-                message = "校验通过，安装完成。"
+                message = String(localized: "Verified and installed.")
                 if id != state.selected { candidate = id }
             } catch {
-                if worker.isCancelled { message = "已取消安装。" }
-                else if url == OrbitoDownload.play { errorText = error.localizedDescription + " 可重新下载续传，或从文件安装。" }
+                if worker.isCancelled { message = String(localized: "Installation cancelled.") }
+                else if OrbitoDownload.isTLS(error) {
+                    errorText = String(localized: "TLS verification failed. Check the system clock and VPN rules for github.com and release-assets.githubusercontent.com. Disable HTTPS inspection for these hosts or import the original ZIP.")
+                }
+                else if url == OrbitoDownload.play { errorText = error.localizedDescription + String(localized: " Resume the download or install from Files.") }
                 else { errorText = error.localizedDescription }
             }
         }

@@ -2,9 +2,9 @@
 <Window x:Class="Link.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Androvia Link" Width="554" Height="755" MinWidth="445" MinHeight="500" WindowStartupLocation="CenterScreen" FontSize="14">
 <ScrollViewer VerticalScrollBarVisibility="Auto">
 <StackPanel Margin="26,18">
-<DockPanel><Image Name="Brand" Width="52" Height="52" DockPanel.Dock="Left" Margin="0,0,14,10"/><StackPanel>
+<DockPanel><Button Name="CheckLinkUpdate" DockPanel.Dock="Right" VerticalAlignment="Center" Click="CheckForUpdate">检查更新</Button><Image Name="Brand" Width="52" Height="52" DockPanel.Dock="Left" Margin="0,0,14,10"/><StackPanel>
 <TextBlock Text="Androvia Link" FontSize="28" FontWeight="SemiBold"/>
-<TextBlock Margin="0,4,0,18" Text="iPhone 与 iPad   ·   Androvia 1.6.0 (29)" Opacity=".75"/>
+<TextBlock Margin="0,4,0,18" Text="iPhone 与 iPad   ·   Androvia 1.7.0 (30)" Opacity=".75"/>
 </StackPanel></DockPanel>
 <StackPanel Name="Form">
 <TextBlock Text="USB 设备" FontWeight="SemiBold"/>

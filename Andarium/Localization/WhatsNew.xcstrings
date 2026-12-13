@@ -21,6 +21,12 @@
             "state" : "translated",
             "value" : "120 Hz"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "120 Hz"
+          }
         }
       }
     },
@@ -43,6 +49,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "離開Andarium時，相機錄影現在會結束並儲存"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un enregistrement de caméra se termine maintenant et est enregistré lorsque vous quittez Androvia"
           }
         }
       }
@@ -67,6 +79,12 @@
             "state" : "translated",
             "value" : "此裝置上的終端機應用程式現在可以透過網路連線到ADB"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une application terminal sur ce périphérique peut maintenant se connecter à ADB sur le réseau"
+          }
         }
       }
     },
@@ -89,6 +107,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AOT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AUCUNE"
           }
         }
       }
@@ -113,6 +137,12 @@
             "state" : "translated",
             "value" : "加入主畫面"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter à l'écran principal"
+          }
         }
       }
     },
@@ -135,6 +165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Andarium現已支援旁白。要朗讀Android畫面，請在「輔助使用」中開啟Android的螢幕閱讀器TalkBack。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androvia maintenant travaille avec VoiceOver. Pour entendre AndroidÉcran de s, allumer TalkBack, AndroidLecteur d'écran, sous Accessibilité."
           }
         }
       }
@@ -159,6 +195,12 @@
             "state" : "translated",
             "value" : "Android現在可以接收你撰寫的簡訊。在Android執行時，於「設定」中選擇「傳送簡訊…」，它會作為收到的簡訊送達。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android peut maintenant recevoir un message texte que vous écrivez. Choisissez Envoyer un message texte... dans Paramètres pendant Android est en cours d'exécution, et il arrive comme un texte entrant."
+          }
         }
       }
     },
@@ -181,6 +223,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Android現在預設全螢幕顯示。可在「首頁」的「螢幕範圍」中選擇。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android maintenant remplit l'écran entier par défaut. Choisissez combien sous la zone Écran sur la maison."
           }
         }
       }
@@ -205,6 +253,12 @@
             "state" : "translated",
             "value" : "現在只有在裝置溫度非常高時，Android才會降低影格速率。若要在這時仍維持影格速率，請在「效能」中將「高溫時」設為「不限制影格速率」。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android Maintenant, baisse le taux d'image uniquement lorsque cet appareil est très chaud. Pour le garder même alors, définissez Quand chaud à plein taux d'image sous Performance."
+          }
         }
       }
     },
@@ -227,6 +281,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "加快Android的啟動速度"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android commence plus vite"
           }
         }
       }
@@ -251,6 +311,12 @@
             "state" : "translated",
             "value" : "Android的系統程式庫現在使用預先轉譯的程式碼執行，因此Android執行更快。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AndroidLes bibliothèques système φs fonctionnent désormais à partir de code traduit à l'avance, donc Android C'est plus rapide."
+          }
         }
       }
     },
@@ -273,6 +339,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你在Magisk中允許的應用程式現在可以以Root身分執行。在「首頁」中開啟「Root權限」後，下次啟動時會安裝官方Magisk應用程式。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applis que vous autorisez dans Magisk peut maintenant fonctionner comme root. Activer l'accès Root sur Home, et le prochain démarrage installe le officiel Magisk app."
           }
         }
       }
@@ -297,6 +369,12 @@
             "state" : "translated",
             "value" : "瀏覽虛擬機器的內部儲存空間，並匯入或匯出檔案和檔案夾。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parcourez la machine virtuelle pour le stockage interne, et importez ou exportez des fichiers et des dossiers."
+          }
         }
       }
     },
@@ -319,6 +397,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "相機"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caméra"
           }
         }
       }
@@ -343,6 +427,12 @@
             "state" : "translated",
             "value" : "在「首頁」的「資訊」選單中或虛擬機器執行時的「設定」中傳送電子郵件給開發者，還可以附上截圖和錯誤報告。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyez un e-mail au développeur depuis le menu Info sur la maison, ou depuis Paramètres pendant que la machine virtuelle tourne, avec des captures d'écran et un rapport de bogue si vous voulez."
+          }
         }
       }
     },
@@ -365,6 +455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "檔案瀏覽器"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navigateur de fichiers"
           }
         }
       }
@@ -389,6 +485,12 @@
             "state" : "translated",
             "value" : "修正在執行PC程式的應用程式中3D圖形無法啟動的問題"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correction graphique 3D ne démarre pas dans les applications qui exécutent des programmes PC"
+          }
         }
       }
     },
@@ -411,6 +513,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "修正安裝超大APK時Andarium未預期結束的問題"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixé Androvia cesser d'installer un APK très grand"
           }
         }
       }
@@ -435,6 +543,12 @@
             "state" : "translated",
             "value" : "修正在部分使用iOS 26的裝置上Android無法啟動的問題"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixé Android ne pas démarrer sur certains appareils avec iOS 26"
+          }
         }
       }
     },
@@ -457,6 +571,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "修正此裝置靜止不動時Android失去定位的問題"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixé Android perdre l'emplacement pendant que cet appareil reste immobile"
           }
         }
       }
@@ -481,6 +601,12 @@
             "state" : "translated",
             "value" : "修正網路連線突然關閉時當機的問題"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correction d'un crash lorsqu'une connexion réseau se ferme soudainement"
+          }
         }
       }
     },
@@ -503,6 +629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "修正從背景返回Andarium時當機的問題"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correction d'un crash lors du retour à Androvia du contexte général"
           }
         }
       }
@@ -527,6 +659,12 @@
             "state" : "translated",
             "value" : "修正使用陀螺儀時當機的問題"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correction d'un accident lors de l'utilisation du gyroscope"
+          }
         }
       }
     },
@@ -549,6 +687,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "修正網路恢復後應用程式在一段時間內無法連線到伺服器的問題"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les applications fixes ne parviennent pas à atteindre les serveurs pendant un certain temps après le retour du réseau"
           }
         }
       }
@@ -573,6 +717,12 @@
             "state" : "translated",
             "value" : "修正透過「安裝APK」安裝的應用程式未出現在Android主畫面的問題"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applications fixes installées avec Installer APK ne figurant pas sur AndroidÉcran d'accueil"
+          }
         }
       }
     },
@@ -595,6 +745,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "修正此裝置從Wi-Fi切換到行動數據後連線卡住的問題"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connexions fixes suspendues après que ce périphérique passe du Wi-Fi aux données cellulaires"
           }
         }
       }
@@ -619,6 +775,12 @@
             "state" : "translated",
             "value" : "修正部分3D遊戲和應用程式當機的問題"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crashs fixes dans certains jeux et applications 3D"
+          }
         }
       }
     },
@@ -641,6 +803,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "修正部分使用前置相機的應用程式中臉部辨識失敗的問題"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correction des scans de visage en panne dans certaines applications qui utilisent la caméra avant"
           }
         }
       }
@@ -665,6 +833,12 @@
             "state" : "translated",
             "value" : "修正網路連線中斷後CPU使用率偏高和發熱的問題"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correction de l'utilisation et de la chaleur de CPU élevée après une baisse de connexion réseau"
+          }
         }
       }
     },
@@ -687,6 +861,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "修正更多3D遊戲和應用程式當機的問題"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correction d'autres pannes dans les jeux 3D et les applications"
           }
         }
       }
@@ -711,6 +891,12 @@
             "state" : "translated",
             "value" : "修正部分32位元應用程式一打開就關閉的問題"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correction de la fermeture de certaines applications 32 bits dès leur ouverture"
+          }
         }
       }
     },
@@ -733,6 +919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "修正拍照後相機預覽畫面停住的問題"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correction de la prévisualisation de la caméra après avoir pris une photo"
           }
         }
       }
@@ -757,6 +949,12 @@
             "state" : "translated",
             "value" : "修正錄影模式下相機預覽畫面延遲的問題"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correction de l'aperçu de la caméra en mode vidéo"
+          }
         }
       }
     },
@@ -779,6 +977,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "修正錄影開頭沒有聲音的問題"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correction du début d'un enregistrement vidéo sans son"
           }
         }
       }
@@ -803,6 +1007,12 @@
             "state" : "translated",
             "value" : "修正虛擬機器在許多iPhone上當機的問題"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correction de la machine virtuelle s'écraser sur de nombreux iPhones"
+          }
         }
       }
     },
@@ -825,6 +1035,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "修正虛擬機器在RAM超過4 GiB時無法啟動的問題"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correction de la machine virtuelle ne commençant pas avec plus de 4 GiB de RAM"
           }
         }
       }
@@ -849,6 +1065,12 @@
             "state" : "translated",
             "value" : "修正返回Andarium時虛擬機器的Wi-Fi短暫中斷的問題"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correction de la machine virtuelle: le Wi-Fi tombe brièvement lorsque vous retournez à Androvia"
+          }
         }
       }
     },
@@ -871,6 +1093,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "修正虛擬機器的Wi-Fi中斷後無法重新連線的問題"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correction de la machine virtuelle: le Wi-Fi ne se reconnecte pas après qu'il tombe"
           }
         }
       }
@@ -895,6 +1123,12 @@
             "state" : "translated",
             "value" : "修正與改進"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrections et améliorations"
+          }
         }
       }
     },
@@ -917,6 +1151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "高溫時的影格速率"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taux de trame à chaud"
           }
         }
       }
@@ -941,6 +1181,12 @@
             "state" : "translated",
             "value" : "觸覺回饋"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Héptiques"
+          }
         }
       }
     },
@@ -963,6 +1209,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "如果安裝Andarium時缺少Increased Memory Limit功能，「首頁」現在會提示你"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La maison avertit maintenant quand Androvia a été installé sans la capacité de limite de mémoire augmentée"
           }
         }
       }
@@ -987,6 +1239,12 @@
             "state" : "translated",
             "value" : "若為Android 4.0之前的版本開發的應用程式閃退，請為它開啟「舊版應用程式相容性」。Android會以更接近舊版本的方式執行該應用程式。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si une application construite pour un Android version avant 4.0 s'écrase, allumez la compatibilité de l'ancienne application pour elle. Android puis exécute cette application plus comme les anciennes versions l'ont fait."
+          }
         }
       }
     },
@@ -1010,6 +1268,12 @@
             "state" : "translated",
             "value" : "安裝較舊的Android應用程式"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installer plus ancienne Android applications"
+          }
         }
       }
     },
@@ -1029,6 +1293,12 @@
           }
         },
         "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JIT"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "JIT"
@@ -1056,6 +1326,12 @@
             "state" : "translated",
             "value" : "StikDebug連接後，JIT現在會自動開啟。在iPhone和iPad上，請在「首頁」的「效能」中點一下「開啟JIT」。JIT可將CPU效能提升100%以上，同時將主機負載降低約5%。32位元應用程式在使用JIT時會慢得多，如需使用這類應用程式，請不要開啟JIT。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JIT maintenant s'allume par lui-même quand StikDebug ci-joint: iPhone et iPad, appuyez sur Allumer JIT dans Performance on Home. JIT improves CPU performance by more than 100% while reducing host load by about 5%. 32-bit apps run much slower with JIT, alors partez JIT Si vous les utilisez."
+          }
         }
       }
     },
@@ -1078,6 +1354,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "持續播放媒體"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gardez les médias à jouer"
           }
         }
       }
@@ -1102,6 +1384,12 @@
             "state" : "translated",
             "value" : "鍵盤、滑鼠和遊戲控制器"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clavier, souris et contrôleurs"
+          }
         }
       }
     },
@@ -1124,6 +1412,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "位置"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lieu"
           }
         }
       }
@@ -1148,6 +1442,12 @@
             "state" : "translated",
             "value" : "更多修正"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus de corrections"
+          }
         }
       }
     },
@@ -1170,6 +1470,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "更多記憶體"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus de mémoire"
           }
         }
       }
@@ -1194,6 +1500,12 @@
             "state" : "translated",
             "value" : "離開Andarium後，音樂和Podcast現在會繼續播放，並可在鎖定畫面和動態島操作。這是「首頁」的「背景」中的預設選項。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Musique et podcasts continuent maintenant à jouer après votre départ Androvia, avec des commandes sur l'écran de verrouillage et dans l'île dynamique. C'est le choix par défaut sous Contexte sur la maison."
+          }
         }
       }
     },
@@ -1216,6 +1528,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "舊版應用程式相容性"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancienne compatibilité de l'application"
           }
         }
       }
@@ -1240,6 +1558,12 @@
             "state" : "translated",
             "value" : "在「首頁」中選擇虛擬機器螢幕的解析度，最高可選螢幕的原生解析度。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur Home, choisissez la résolution de l'affichage des machines virtuelles, jusqu'à la résolution native de votre écran."
+          }
         }
       }
     },
@@ -1262,6 +1586,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在支援ProMotion的iPhone或iPad上，Android現在可以以120 Hz執行，畫面更流暢，但更耗電。預設為關閉，可在「首頁」的「效能」中開啟。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur une proposition iPhone ou iPad, Android peut maintenant fonctionner à 120 Hz pour un mouvement plus lisse, en utilisant plus de batterie. Il est éteint jusqu'à ce que vous l'allumez dans Performance on Home."
           }
         }
       }
@@ -1286,6 +1616,12 @@
             "state" : "translated",
             "value" : "在支援的裝置上，虛擬機器的RAM現在可以超過4 GiB。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur les appareils qui l'autorisent, la mémoire vive virtuelle peut maintenant dépasser 4 GiB."
+          }
         }
       }
     },
@@ -1308,6 +1644,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在iPad上，整個App現在會隨裝置旋轉，虛擬機器執行時也一樣。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À iPad, toute l'application tourne maintenant avec l'appareil, même pendant que la machine virtuelle fonctionne."
           }
         }
       }
@@ -1332,6 +1674,12 @@
             "state" : "translated",
             "value" : "在使用iOS 27的iPhone和iPad上，可以將Android應用程式的圖像放到主畫面上，並從主畫面、「捷徑」或透過Siri打開該應用程式。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À iPhone et iPad avec iOS 27, mettre un Android apps icône sur l'écran d'accueil, et ouvrir l'application à partir de là, de raccourcis ou avec Siri."
+          }
         }
       }
     },
@@ -1354,6 +1702,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在iPhone和iPad上，使用其他應用程式時，Android現在可以在小視窗中繼續執行。請在「首頁」的「背景」中選擇「子母畫面」。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À iPhone et iPad, Android Vous pouvez maintenant continuer à fonctionner dans une petite fenêtre pendant que vous utilisez d'autres applications."
           }
         }
       }
@@ -1378,6 +1732,12 @@
             "state" : "translated",
             "value" : "在iPhone上，虛擬機器的震動現在會透過Taptic Engine播放。可在「首頁」的「裝置功能」中將其關閉。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À iPhone, la vibration de la machine virtuelle joue maintenant sur le moteur Taptic. Vous pouvez l'éteindre dans les capacités sur la maison."
+          }
         }
       }
     },
@@ -1400,6 +1760,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "子母畫面"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo en image"
           }
         }
       }
@@ -1424,6 +1790,12 @@
             "state" : "translated",
             "value" : "減少高負載時的畫面停頓和聲音斷續"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réduction des bégaiements et des décrochages sonores sous charge"
+          }
         }
       }
     },
@@ -1446,6 +1818,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "解析度"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résolution"
           }
         }
       }
@@ -1470,6 +1848,12 @@
             "state" : "translated",
             "value" : "Root權限"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accès à la racine"
+          }
         }
       }
     },
@@ -1492,6 +1876,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPad旋轉"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotation sur iPad"
           }
         }
       }
@@ -1516,6 +1906,12 @@
             "state" : "translated",
             "value" : "儲存虛擬機器的資料，之後可在「首頁」中回復。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer les données de la machine virtuelle et les restaurer plus tard, à partir de Home."
+          }
         }
       }
     },
@@ -1538,6 +1934,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "螢幕範圍"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zone d’affichage"
           }
         }
       }
@@ -1562,6 +1964,12 @@
             "state" : "translated",
             "value" : "傳送回饋"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer des commentaires"
+          }
         }
       }
     },
@@ -1584,6 +1992,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "與虛擬機器分享此裝置的位置。預設為關閉，可在「首頁」的「裝置功能」中開啟。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partagez cet emplacement de l'appareil avec la machine virtuelle. Il est désactivé jusqu'à ce que vous l'allumez dans Capacités sur la maison."
           }
         }
       }
@@ -1608,6 +2022,12 @@
             "state" : "translated",
             "value" : "快照"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instantanés"
+          }
         }
       }
     },
@@ -1630,6 +2050,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "穩定性修正"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrections de stabilité"
           }
         }
       }
@@ -1654,6 +2080,12 @@
             "state" : "translated",
             "value" : "簡訊"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messages texte"
+          }
         }
       }
     },
@@ -1676,6 +2108,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "側邊按鍵閒置時現在會變淡，可在「設定」中調整程度"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les touches latérales s'estompent maintenant lorsque le ralenti, et les paramètres définit combien"
           }
         }
       }
@@ -1700,6 +2138,12 @@
             "state" : "translated",
             "value" : "更新通知"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mise à jour de l'avis"
+          }
         }
       }
     },
@@ -1722,6 +2166,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "透過「安裝APK」安裝為非常舊的Android版本所開發的應用程式。安裝前，Andarium會提醒你該應用程式可能無法正常運作。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser Installer APK pour installer une application construite pour une version beaucoup plus ancienne de Android. Androvia vous avertit d'abord que l'application peut ne pas fonctionner correctement."
           }
         }
       }
@@ -1746,6 +2196,12 @@
             "state" : "translated",
             "value" : "在虛擬機器中使用硬體鍵盤和遊戲控制器；在iPad上還可以使用滑鼠或觸控式軌跡板。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisez un clavier matériel et des contrôleurs de jeu avec la machine virtuelle, iPad une souris ou un trackpad aussi."
+          }
         }
       }
     },
@@ -1768,6 +2224,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在虛擬機器中使用此裝置的相機。預設為關閉，可在「首頁」的「裝置功能」中開啟。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisez cet appareil , les caméras dans la machine virtuelle. Il est désactivé jusqu'à ce que vous l'allumez dans Capacités sur la maison."
           }
         }
       }
@@ -1792,6 +2254,12 @@
             "state" : "translated",
             "value" : "VP9影片現在使用此裝置的硬體解碼器播放"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VP9 vidéos jouent maintenant avec ce décodeur matériel de l'appareil"
+          }
         }
       }
     },
@@ -1814,6 +2282,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "旁白與TalkBack"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La voix au-dessus et TalkBack"
           }
         }
       }
@@ -1838,6 +2312,12 @@
             "state" : "translated",
             "value" : "「位置」關閉時，如果Android要求取得位置，現在會顯示提示，讓你選擇是否開啟"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand Android demande l'emplacement pendant que l'emplacement est désactivé, un avis offre de l'activer"
+          }
         }
       }
     },
@@ -1861,6 +2341,12 @@
             "state" : "translated",
             "value" : "Andarium有較新的版本時，會在「首頁」中提示你並說明如何更新。每天檢查一次，可在「資訊」中關閉。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand une version plus récente de Androvia est dehors, Home vous dit et montre comment mettre à jour. Il vérifie une fois par jour, et vous pouvez l'éteindre dans Info."
+          }
         }
       }
     },
@@ -1883,6 +2369,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "開啟Root時，現在可以在「首頁」以安全模式啟動Android，或重新安裝Magisk應用程式"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec root on, la maison peut commencer Android en mode sûr et réinstaller le Magisk app"
           }
         }
       }

@@ -21,6 +21,12 @@
             "state" : "translated",
             "value" : "%@ %@已推出。你目前的版本為%@。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@ C'est fini. %@."
+          }
         }
       }
     },
@@ -42,6 +48,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "檢查更新"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier les mises à jour"
           }
         }
       }
@@ -65,6 +77,12 @@
             "state" : "translated",
             "value" : "每天檢查一次。不會傳送任何帳號、識別碼或使用狀況資料。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifie une fois par jour. N'envoie aucun compte, identifiant ou données d'utilisation."
+          }
         }
       }
     },
@@ -86,6 +104,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "完成"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminé"
           }
         }
       }
@@ -109,6 +133,12 @@
             "state" : "translated",
             "value" : "下載App檔案"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Télécharger le fichier App"
+          }
         }
       }
     },
@@ -130,6 +160,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "下載App檔案。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléchargez le fichier de l'application."
           }
         }
       }
@@ -153,6 +189,12 @@
             "state" : "translated",
             "value" : "取得更新"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obtenir la mise à jour"
+          }
         }
       }
     },
@@ -174,6 +216,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "如何更新"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment mettre à jour"
           }
         }
       }
@@ -197,6 +245,12 @@
             "state" : "translated",
             "value" : "使用與之前相同的App或電腦，以及相同的Apple ID來安裝。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installez-le avec la même application ou ordinateur et le même identifiant Apple qu'auparavant."
+          }
         }
       }
     },
@@ -218,6 +272,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已安裝"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installé"
           }
         }
       }
@@ -242,6 +302,12 @@
             "state" : "translated",
             "value" : "稍後"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus tard"
+          }
         }
       }
     },
@@ -263,6 +329,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打開發佈頁面"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir la page"
           }
         }
       }
@@ -286,6 +358,12 @@
             "state" : "translated",
             "value" : "發佈日期"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libéré"
+          }
         }
       }
     },
@@ -307,6 +385,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "需求"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nécessite"
           }
         }
       }
@@ -330,6 +414,12 @@
             "state" : "translated",
             "value" : "大小"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taille"
+          }
         }
       }
     },
@@ -351,6 +441,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "略過此版本"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauter cette version"
           }
         }
       }
@@ -374,6 +470,12 @@
             "state" : "translated",
             "value" : "有可用的更新"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mise à jour disponible"
+          }
         }
       }
     },
@@ -395,6 +497,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "有可用的更新"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mise à jour disponible"
           }
         }
       }
@@ -419,6 +527,12 @@
             "state" : "translated",
             "value" : "使用%@更新"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre à jour avec %@"
+          }
         }
       }
     },
@@ -441,6 +555,12 @@
             "state" : "translated",
             "value" : "更新"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mises à jour"
+          }
         }
       }
     },
@@ -462,6 +582,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請使用與之前相同的Apple ID和App來安裝，以保留你的虛擬機器。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisez le même identifiant Apple et l'application qu'avant pour conserver votre machine virtuelle."
           }
         }
       }
@@ -486,6 +612,12 @@
             "state" : "translated",
             "value" : "版本%@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@"
+          }
         }
       }
     },
@@ -508,6 +640,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iOS %@或以上版本"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS %@ ou plus tard"
           }
         }
       }

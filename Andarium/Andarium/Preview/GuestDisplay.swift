@@ -524,9 +524,12 @@ struct GuestRecoveryScreen: View {
             Color.black
             VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(verbatim: "Recovery")
-                        .font(.system(size: 30, weight: .medium))
-                        .foregroundStyle(.white)
+                    HStack(spacing: 14) {
+                        AndroidGlassMark().environment(\.colorScheme, .dark)
+                        Text(verbatim: "Recovery")
+                            .font(.system(size: 30, weight: .medium))
+                            .foregroundStyle(.white)
+                    }
                     Text(verbatim: "Version 24.0 (\(PreviewData.release))")
                         .font(.system(size: 13, design: .monospaced))
                         .foregroundStyle(Color(hex: 0x9AA3A6))

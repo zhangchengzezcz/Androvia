@@ -33,6 +33,11 @@ struct GuestLayer: View {
                     ZStack {
                         Color.black.ignoresSafeArea()
                         display
+                            .overlay {
+                                if case .running(.recovery) = model.phase, let runtime = model.driver as? LiveRuntime {
+                                    RecoveryMark(window: runtime.background.window)
+                                }
+                            }
                             .modifier(DisplayBrightness())
                             .frame(width: area?.width, height: area?.height)
                             .background { pictureInPictureAnchor }

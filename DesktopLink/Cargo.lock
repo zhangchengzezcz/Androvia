@@ -65,6 +65,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "androvia-link"
+version = "1.7.0"
+dependencies = [
+ "apple-codesign-quick",
+ "idevice",
+ "isideload",
+ "plist",
+ "reqwest",
+ "rustls",
+ "semver",
+ "serde_json",
+ "sha2 0.11.3",
+ "tempfile",
+ "tokio",
+ "zeroize",
+ "zip",
+]
+
+[[package]]
 name = "anyhow"
 version = "1.0.105"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1912,23 +1931,6 @@ dependencies = [
  "libc",
  "pkg-config",
  "vcpkg",
-]
-
-[[package]]
-name = "androvia-link"
-version = "1.6.0"
-dependencies = [
- "apple-codesign-quick",
- "idevice",
- "isideload",
- "plist",
- "rustls",
- "serde_json",
- "sha2 0.11.3",
- "tempfile",
- "tokio",
- "zeroize",
- "zip",
 ]
 
 [[package]]

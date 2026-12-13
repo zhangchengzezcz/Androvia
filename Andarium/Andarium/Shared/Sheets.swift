@@ -127,6 +127,14 @@ struct InfoSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var path: [InfoPage]
+    @State private var highlights = false
+    @State private var copied = false
+    private static let feed = "https://raw.githubusercontent.com/zhangchengzezcz/Androvia/main/sideload/source.json"
+    private static let addSource: URL = {
+        var url = URLComponents(string: "altstore://source")!
+        url.queryItems = [URLQueryItem(name: "url", value: feed)]
+        return url.url!
+    }()
 
     init(page: InfoPage?) {
         _path = State(initialValue: page?.trail ?? [])
@@ -137,7 +145,7 @@ struct InfoSheet: View {
             List {
                 Section {
                     HStack(spacing: 16) {
-                        StackMark(lit: true, width: 62)
+                        AndroidGlassMark()
                             .frame(width: 80)
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Androvia").font(.title3.weight(.semibold))
@@ -148,6 +156,12 @@ struct InfoSheet: View {
                     }
                     .padding(.vertical, 6)
                     .accessibilityElement(children: .combine)
+                    Button { highlights = true } label: {
+                        HStack(spacing: 12) { IconTile(symbol: "sparkles"); Text("What’s New in Androvia") }
+                    }.accessibilityIdentifier("androvia-highlights")
+                    NavigationLink { RenewalView() } label: {
+                        HStack(spacing: 12) { IconTile(symbol: "signature"); Text("App renewal") }
+                    }.accessibilityIdentifier("androvia-renewal")
                     if !model.whatsNew.releases.isEmpty {
                         NavigationLink(value: InfoPage.whatsNew) {
                             HStack(spacing: 12) {
@@ -160,7 +174,19 @@ struct InfoSheet: View {
                     }
                 }
                 if let notice = model.appUpdate {
-                    UpdateInfoSection(notice: notice) { StackMark(lit: true, width: 62) }
+                    UpdateInfoSection(notice: notice) { AndroidGlassMark() }
+                }
+                Section("AltStore") {
+                    if UIApplication.shared.canOpenURL(URL(string: "altstore://")!) {
+                        Link("Add to AltStore", destination: Self.addSource)
+                    }
+                    Button {
+                        UIPasteboard.general.string = Self.feed
+                        copied = true
+                    } label: {
+                        Label(copied ? String(localized: "Source URL copied") : String(localized: "Copy source URL"),
+                              systemImage: copied ? "checkmark" : "doc.on.doc")
+                    }
                 }
                 Section("System info") {
                     LabeledContent("Build", value: model.system.buildLabel)
@@ -179,7 +205,7 @@ struct InfoSheet: View {
                         HStack(spacing: 12) {
                             IconTile(asset: "GitHubMark")
                                 .accessibilityHidden(true)
-                            Text("上游项目 · Kernarium")
+                            Text(String(localized: "Upstream project · Kernarium"))
                             Spacer()
                             Image(systemName: "arrow.up.right")
                                 .font(.footnote.weight(.semibold))
@@ -196,7 +222,7 @@ struct InfoSheet: View {
                         HStack(spacing: 12) {
                             IconTile(symbol: "doc.text.fill")
                                 .accessibilityHidden(true)
-                            Text("项目致谢与开源许可")
+                            Text(String(localized: "Project credits and licenses"))
                         }
                     }
                 }
@@ -212,10 +238,12 @@ struct InfoSheet: View {
             }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button("Done") { dismiss() }.disabled(RenewalView.busy)
                 }
             }
         }
+        .sheet(isPresented: $highlights) { AndroviaHighlights() }
+        .interactiveDismissDisabled(RenewalView.busy)
         // Tall enough for every row, in any language, without scrolling to
         // the last one; the system keeps it inside a smaller window.
         .presentationSizing(FixedSheetSizing(width: 540, height: 900))

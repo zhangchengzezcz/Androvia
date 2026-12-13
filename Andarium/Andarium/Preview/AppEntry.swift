@@ -933,6 +933,7 @@ struct AppEntry {
             model.setBluetooth(true)
         case "erase":
             model.confirmingErase = true
+        case "androvia-highlights": model.showAndroviaHighlights = true
         case "info", "info-acknowledgements", "info-license", "info-license-gpl", "whatsnew-info",
              "whatsnew-history", "info-acknowledgements-root", "info-license-magisk":
             model.sheet = .info

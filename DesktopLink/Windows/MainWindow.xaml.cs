@@ -28,9 +28,62 @@ public partial class MainWindow : Window
             await Run(false);
             if (Array.IndexOf(Environment.GetCommandLineArgs(),"--smoke") >= 0)
                 Application.Current.Shutdown(protocolReceived ? 0 : 1);
+            else await UpdateLink(true);
         };
         Closing += (_, e) => { if (worker != null) e.Cancel = true; };
     }
+    async void CheckForUpdate(object sender, RoutedEventArgs args) => await UpdateLink(false);
+
+    static async Task<JsonElement> UpdateRequest(string? version = null) {
+        var start = new ProcessStartInfo(Path.Combine(Root, "androvia-engine.exe")) {
+            RedirectStandardOutput = true, StandardOutputEncoding = Encoding.UTF8,
+            UseShellExecute = false, CreateNoWindow = true
+        };
+        start.ArgumentList.Add("--update");
+        if (version != null) start.ArgumentList.Add(version);
+        using var process = Process.Start(start) ?? throw new IOException();
+        var response = await process.StandardOutput.ReadToEndAsync();
+        await process.WaitForExitAsync();
+        return JsonSerializer.Deserialize<JsonElement>(response);
+    }
+
+    async Task UpdateLink(bool automatic) {
+        if (worker != null || !CheckLinkUpdate.IsEnabled) return;
+        CheckLinkUpdate.IsEnabled = false;
+        bool installing = false;
+        try {
+            var reply = await UpdateRequest();
+            if (!IsVisible || worker != null) return;
+            if (!reply.TryGetProperty("version", out var value)) {
+                if (!automatic) Status.Text = reply.TryGetProperty("done", out var done)
+                    ? done.GetString() : reply.GetProperty("error").GetString();
+                return;
+            }
+            var version = value.GetString() ?? throw new IOException();
+            var notes = reply.GetProperty("notes").GetString();
+            if (MessageBox.Show(this, notes + "\n\n下载并校验安装包，然后退出 Link 启动安装程序？",
+                "Androvia Link " + version, MessageBoxButton.YesNo, MessageBoxImage.Information) != MessageBoxResult.Yes) return;
+            installing = true;
+            Form.IsEnabled = false;
+            Status.Text = "正在下载并校验更新…";
+            reply = await UpdateRequest(version);
+            if (!IsVisible) return;
+            if (!reply.TryGetProperty("installer", out var file)) {
+                Status.Text = reply.GetProperty("error").GetString();
+                return;
+            }
+            var path = file.GetString() ?? throw new IOException();
+            if (Path.GetFileName(path) != $"Androvia-Link-{version}-Windows-x64.exe") throw new IOException();
+            if (Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }) == null) throw new IOException();
+            Application.Current.Shutdown();
+        } catch {
+            if ((!automatic || installing) && worker == null) Status.Text = "更新失败，请稍后重试。";
+        } finally {
+            CheckLinkUpdate.IsEnabled = true;
+            if (installing) Form.IsEnabled = true;
+        }
+    }
+
     void RefreshIcon() {
         var mode=Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize","AppsUseLightTheme",1);
         string asset=mode is int value && value==0 ? "Dark.png" : "Light.png";
@@ -56,7 +109,7 @@ public partial class MainWindow : Window
         var dlg=new OpenFileDialog{Filter="Androvia|*.ipa"};
         if (dlg.ShowDialog()==true) { ipa=dlg.FileName; ShowFile(); }
     }
-    void Download(object s,RoutedEventArgs e) => Open("https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.6.0");
+    void Download(object s,RoutedEventArgs e) => Open("https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.7.0");
     void License(object s,RoutedEventArgs e) => Open(Path.Combine(Root,"README.txt"));
     void Open(string path) {
         try { Process.Start(new ProcessStartInfo(path){UseShellExecute=true}); }

@@ -752,19 +752,19 @@ struct HomePerformanceSection: View {
                             // computer, is served when Home shows.
                             .task { model.prepareJitIfAttached() }
                         HomeGroup {
-                            OptionRow(title: "打开应用时请求 JIT", symbol: "bolt.fill") {
-                                Toggle("打开应用时请求 JIT", isOn: $autoJIT).labelsHidden()
+                            OptionRow(title: String(localized: "Request JIT at launch"), symbol: "bolt.fill") {
+                                Toggle(String(localized: "Request JIT at launch"), isOn: $autoJIT).labelsHidden()
                                     .accessibilityIdentifier("androvia-auto-jit")
                             }
                         } footer: {
-                            SectionNote("每次冷启动最多请求一次 StikDebug。同一进程可复用，进程结束或配置不再适用时需要重新准备。")
+                            SectionNote(String(localized: "StikDebug is requested once per cold start. A new process or configuration may require another request."))
                         }
                     }
                     if let guest = model.guest {
                         let policy = model.host.memory
                         let safe = policy.safeMemoryMiB(vCPUs: guest.cores)
                         let maximum = policy.maximumMiB(vCPUs: guest.cores)
-                        SectionNote("当前内存 \(guest.memoryMiB) MiB · 建议上限 \(safe) MiB · 可选上限 \(maximum) MiB。实际额度由系统与签名权限决定。")
+                        SectionNote(String(localized: "Current \(guest.memoryMiB) MiB · Recommended limit \(safe) MiB · Maximum \(maximum) MiB. Actual memory depends on iOS and signing permissions."))
                     }
                 }
             }

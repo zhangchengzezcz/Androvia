@@ -131,7 +131,7 @@ struct AppEntry {
                 problem = String(localized: "This copy of Andarium does not carry a usable system: \(error.localizedDescription)")
             }
         } else {
-            problem = problem ?? "未找到 Androvia 系统镜像。"
+            problem = problem ?? String(localized: "The Androvia system image is missing.")
         }
 
         let locations = GuestLocations(directory: directory)
@@ -320,6 +320,9 @@ struct AppEntry {
             model.prepareJitIfAttached(
                 standard: JitShape(memoryMiB: offered.memoryMiB, processorCount: offered.cores),
                 replacingGuest: launch.erase)
+        }
+        if problem == nil, overrides.instance == nil {
+            model.showAndroviaHighlights = AndroviaHighlights.shouldShow(existing: guest != nil, defaults: defaults)
         }
         announceWhatsNew(
             on: model, hasGuest: guest != nil, vCPUs: guest?.cores ?? host.processorCount)

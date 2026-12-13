@@ -71,6 +71,11 @@ struct HomeView: View {
             // shows; a start cancels it, and it never stands before Start.
             .task { await model.readAppUpdateWhenHomeShows() }
         }
+        .sheet(isPresented: $model.showAndroviaHighlights) {
+            AndroviaHighlights().onAppear {
+                UserDefaults.standard.set(AndroviaHighlights.version, forKey: AndroviaHighlights.key)
+            }
+        }
         .sheet(item: $model.orbitoPage, onDismiss: {
             if model.orbitoNeedsRestart {
                 AndariumProcess.shared.reloadSelection(model)
@@ -99,7 +104,7 @@ struct HomeView: View {
                         .modifier(ZoomFrom(id: Self.ribbonID, namespace: whatsNewZoom, enabled: !reduceMotion))
                 case .appUpdate:
                     if let notice = model.appUpdate {
-                        UpdateDetailSheet(notice: notice) { StackMark(lit: true, width: 62) }
+                        UpdateDetailSheet(notice: notice) { AndroidGlassMark() }
                     }
                 }
             }
@@ -109,9 +114,9 @@ struct HomeView: View {
         #if FEEDBACK_MAIL
         .sendFeedbackSheet(model)
         #endif
-        .onAppear { link.start(model) }
-        .task(id: model.applicationActive) {
-            guard model.applicationActive, model.guest != nil, !Self.checkedAutomaticJIT else { return }
+        .onAppear { RenewalView.cleanUp(); link.start(model) }
+        .task(id: model.applicationActive && !model.showAndroviaHighlights) {
+            guard model.applicationActive, model.guest != nil, !model.showAndroviaHighlights, !Self.checkedAutomaticJIT else { return }
             Self.checkedAutomaticJIT = true
             guard UserDefaults.standard.bool(forKey: "androvia.autoJIT") else { return }
             try? await Task.sleep(for: .milliseconds(650))
@@ -121,13 +126,13 @@ struct HomeView: View {
             if model.jitTurnOnOffered { model.turnOnJit() }
         }
         .onDisappear { link.stop() }
-        .alert("允许本次 JIT 请求？", isPresented: Binding(
+        .alert(String(localized: "Allow this JIT request?"), isPresented: Binding(
             get: { link.pending }, set: { _ in }
         )) {
-            Button("使用 StikDebug") { link.accept(model) }
-            Button("取消", role: .cancel) { link.finish("C") }
+            Button(String(localized: "Use StikDebug")) { link.accept(model) }
+            Button(String(localized: "Cancel"), role: .cancel) { link.finish("C") }
         } message: {
-            Text("仅在你刚刚从 Androvia Link 发起请求时允许。将打开 StikDebug 为本次运行准备 JIT。")
+            Text(String(localized: "Allow only if you just requested JIT in Androvia Link. StikDebug will open to prepare JIT for this session."))
         }
         .microphoneAccessAlert()
         .locationAccessAlert()
@@ -832,7 +837,7 @@ private final class AndroviaJITLink {
             Task { @MainActor in
                 guard let self, self.current === peer, let model else { peer.cancel(); return }
                 guard data == magic, UIApplication.shared.applicationState == .active,
-                      model.sheet == nil, model.orbitoPage == nil else { self.finish("C"); return }
+                      model.sheet == nil, model.orbitoPage == nil, !model.showAndroviaHighlights else { self.finish("C"); return }
                 model.refreshJit()
                 if model.jitStatus.state == .active { self.finish("A"); return }
                 guard model.jitTurnOnOffered else { self.finish("U"); return }

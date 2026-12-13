@@ -6,6 +6,8 @@ Androvia 复用 Andarium 的 SwiftUI 宿主、Linux UML 内核和 Android 运行
 
 这份桌面工程的 `.build/andarium-system` 和 `.build/kernarium-xcframeworks` 使用匹配的 Andarium 1.2 设备版原始资源。空白工作区需先按 [上游构建说明](README.md#build) 准备相同基线和框架。设备框架不能用于模拟器，界面预览使用 AndariumPreview。
 
+iOS 续签使用 [Androvia Link](../DesktopLink/README.md) 的 Rust 依赖。准备好 Cargo.lock 对应的离线依赖和 Rust 的 iOS 目标后，在仓库根目录执行 `bash DesktopLink/build-renewal.sh aarch64-apple-ios aarch64-apple-ios-sim`，再构建 Xcode 项目。签名组件许可随应用提供。
+
 首次运行签名脚本会在本机生成 Ed25519 密钥和供 Xcode 打包的公钥。私钥只用于系统包签名，需单独安全备份。更换密钥后，旧版应用无法验证新包。应用的侧载签名与此密钥无关。
 
 ```sh
@@ -16,6 +18,12 @@ TMPDIR=/private/tmp Andarium/scripts/androvia-ipa.sh
 ```
 
 在仓库根目录运行，使用 Xcode 27 的开发者工具。若系统选择了 Command Line Tools，先将 DEVELOPER_DIR 设为完整 Xcode 的 Contents/Developer 目录。打包脚本拒绝覆盖已有 IPA。
+
+## 更新与下载
+
+iPhone 和 iPad 共用系统语言和更新页。首次安装记录当前版本，升级后在首页展示一次，用户可从「信息」重新查看。AltStore 使用 [Androvia 软件源](../sideload/source.json)，版本记录对应已发布的原始 IPA。
+
+从 GitHub 下载 Google Play 安装包时使用系统网络路由和 TLS 校验，最多并行请求 64 个分段。代理状态来自网络任务，隧道存在不代表请求一定经过 VPN。断点续传仅复用通过摘要校验的块。
 
 ## 重建私有镜像
 
@@ -74,3 +82,7 @@ ORBITO_LOCAL_TEST="$PWD" xcrun swift test --package-path Andarium/AndariumCore -
 ## 屏幕亮度
 
 iPhone 正常运行期间通过已有的虚拟机内部连接读取 Android 显示百分比和自动模式。手动调节只在前台拥有临时亮度控制权。自动模式使用当前窗口所在屏幕的系统亮度，镜像没有独立的环境光传感器。Recovery 不接管亮度。
+
+## Recovery 标识
+
+Lineage Recovery 运行时，iOS 从共享的低帧率画面识别标题栏和中央标识的位置，在对应区域显示应用的玻璃安卓标。此层不接受触控，不改写系统盘、产品名称或 Recovery 菜单。系统实际使用的设备标识仍为 andarium。

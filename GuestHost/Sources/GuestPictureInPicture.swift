@@ -344,6 +344,15 @@ final class GuestPictureInPicture: NSObject, PictureInPictureWindow {
         pictureInPicture?.stopPictureInPicture()
     }
 
+    // The runtime accepts one sink. A foreground observer shares the mirror
+    // without starting a PiP controller or changing the audio session.
+    private var observer: (@MainActor (CVPixelBuffer) -> Void)?
+
+    func observeFrame(_ handler: (@MainActor (CVPixelBuffer) -> Void)?) {
+        observer = handler
+        refresh()
+    }
+
     // MARK: arming
 
     /// The guest started or ended. The mirror exists only for a run.
@@ -361,6 +370,7 @@ final class GuestPictureInPicture: NSObject, PictureInPictureWindow {
             arm(rate: isActive ? Self.showing : Self.standby)
         } else {
             disarm()
+            if guestRunning, observer != nil { arm(rate: Self.standby) }
         }
     }
 
@@ -464,6 +474,8 @@ final class GuestPictureInPicture: NSObject, PictureInPictureWindow {
     // MARK: frames
 
     private func show(_ pixelBuffer: CVPixelBuffer) {
+        observer?(pixelBuffer)
+        guard pictureInPicture != nil else { return }
         let size = CMVideoDimensions(
             width: Int32(CVPixelBufferGetWidth(pixelBuffer)),
             height: Int32(CVPixelBufferGetHeight(pixelBuffer))

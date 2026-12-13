@@ -67,6 +67,7 @@ final class OrbitoUITests: XCTestCase {
         app.buttons["orbito-recovery"].firstMatch.tap()
         XCTAssertTrue(app.buttons["orbito-tile-folder.fill"].firstMatch.waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["orbito-tile-play.fill"].firstMatch.isEnabled)
+        if !app.buttons["orbito-system-factory"].firstMatch.exists { app.swipeUp() }
         XCTAssertTrue(app.buttons["orbito-system-factory"].firstMatch.waitForExistence(timeout: 10))
         app.buttons["完成"].firstMatch.tap()
         app.buttons["orbito-create"].firstMatch.tap()
@@ -91,6 +92,31 @@ final class OrbitoUITests: XCTestCase {
         app.alerts.buttons["切换系统"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["LineageOS 24 · 原版"].firstMatch.waitForExistence(timeout: 10))
         XCTAssertFalse(app.alerts.firstMatch.exists)
+    }
+
+    @MainActor
+    func testHighlights() {
+        let app = launch("androvia-highlights")
+        let button = app.buttons["highlights-continue"].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 8))
+        capture("Highlights")
+        button.tap()
+        XCTAssertTrue(button.waitForNonExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testRenewalRequiresProfile() {
+        let app = launch("info")
+        let link = app.buttons["androvia-renewal"].firstMatch
+        XCTAssertTrue(link.waitForExistence(timeout: 8))
+        link.tap()
+        let account = app.textFields["Apple 账户"].firstMatch
+        XCTAssertTrue(account.waitForExistence(timeout: 6))
+        capture("Renewal")
+        app.swipeUp()
+        let renew = app.buttons["续签 Androvia"].firstMatch
+        XCTAssertTrue(renew.waitForExistence(timeout: 5))
+        XCTAssertFalse(renew.isEnabled)
     }
 
     @MainActor

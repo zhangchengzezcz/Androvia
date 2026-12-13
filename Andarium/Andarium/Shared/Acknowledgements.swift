@@ -198,7 +198,7 @@ struct AcknowledgementsView: View {
                 NavigationLink {
                     OrbitoCredits()
                 } label: {
-                    Label("Androvia 项目致谢", systemImage: "heart")
+                    Label(String(localized: "Androvia credits"), systemImage: "heart")
                 }.accessibilityIdentifier("orbito-credits")
                 if let gpl = acknowledgements.licenses["gpl-2.0"] {
                     NavigationLink("Kernarium / Androvia · GPL-2.0-or-later") {
@@ -208,7 +208,7 @@ struct AcknowledgementsView: View {
                     }
                 }
             } footer: {
-                Text("感谢 Yi Xie（imxieyi）与 Andarium、Kernarium 社区。下方保留上游组件的版权声明和许可全文。")
+                Text(String(localized: "Thanks to Yi Xie (imxieyi) and the Andarium and Kernarium communities. Copyright notices and licenses follow."))
             }
             ForEach(acknowledgements.groups) { group in
                 let projects = acknowledgements.projects(in: group, rootCarried: OrbitoCredits.includesRootFiles)
@@ -234,7 +234,7 @@ struct AcknowledgementsView: View {
                 }
             }
         }
-        .navigationTitle("致谢与许可")
+        .navigationTitle(String(localized: "Credits and licenses"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -342,7 +342,9 @@ private struct OrbitoCredits: View {
     private static let paragraphs: [String] = {
         guard let url = Bundle.main.url(forResource: "致谢", withExtension: "md"),
               let text = try? String(contentsOf: url, encoding: .utf8) else { return [] }
-        return Array(text.components(separatedBy: "\n\n").dropFirst())
+        return text.components(separatedBy: "\n\n").dropFirst().enumerated().map { index, paragraph in
+            Bundle.main.localizedString(forKey: "androvia.credit.\(index)", value: paragraph, table: nil)
+        }
     }()
 
     var body: some View {
@@ -356,7 +358,15 @@ private struct OrbitoCredits: View {
                         Text(LocalizedStringKey(paragraph)).font(.body).lineSpacing(3)
                     }
                 }
+                if let url = Bundle.main.url(forResource: "NOTICES", withExtension: "txt") {
+                    NavigationLink("Signing licenses") {
+                        ScrollView {
+                            Text(verbatim: (try? String(contentsOf: url, encoding: .utf8)) ?? "")
+                                .font(.footnote).padding().textSelection(.enabled)
+                        }.navigationTitle("Signing licenses")
+                    }
+                }
             }.frame(maxWidth: 680, alignment: .leading).padding(20).textSelection(.enabled)
-        }.navigationTitle("Androvia 项目致谢").navigationBarTitleDisplayMode(.inline)
+        }.navigationTitle(String(localized: "Androvia credits")).navigationBarTitleDisplayMode(.inline)
     }
 }

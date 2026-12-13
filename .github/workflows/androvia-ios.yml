@@ -1,0 +1,94 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+name: Androvia iOS
+on:
+  workflow_dispatch:
+  push:
+    branches: ['codex/release-*']
+permissions:
+  contents: read
+jobs:
+  device:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Prepare the mobile signer
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          rustup target add aarch64-apple-ios
+          cargo fetch --locked --manifest-path DesktopLink/Cargo.toml --target aarch64-apple-ios
+          bash DesktopLink/build-renewal.sh
+      - name: Verify and stage the accepted release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p .build/input/{system,aot}
+          cd .build/input
+          stem=lineage24-mainline6.18-4k-20261201-los24-r33
+          gh release download andarium-1.2 -R imxieyi/Kernarium -p "$stem*.tar.gz"
+          echo "16213c57d17ddaeb0831e20f444428ea8ccb7e48ed7957f21c9b4057bdccc237  $stem.tar.gz" | shasum -a 256 -c -
+          echo "ea0d65feaf759e12eb488c12e4a0516bc9ba9dea5395040331741607b0ae2856  $stem-aot.tar.gz" | shasum -a 256 -c -
+          tar xzf "$stem.tar.gz" -C system
+          tar xzf "$stem-aot.tar.gz" -C aot
+          release=$(dirname "$(find "$PWD/system" -name release-manifest.json -print -quit)")
+          aot=$(dirname "$(find "$PWD/aot" -name artifact.json -print -quit)")
+          cd ../..
+          python3 android/lineage-24/tools/install-release.py --source "$release" --aot-artifact "$aot"
+          python3 Andarium/scripts/stage-system-image.py --aot-artifact "$aot"
+          python3 scripts/check-embedded-artifacts.py --android-release --kernel android --aot
+      - name: Restore the matching device frameworks and assembly resources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download v1.6.0 -p Androvia.ipa -D .build/input
+          echo "482f7c5cd1c7b64a6124128fec09e55f643212783621e394f3f9cbfbed5308ce  .build/input/Androvia.ipa" | shasum -a 256 -c -
+          unzip -q .build/input/Androvia.ipa 'Payload/Androvia.app/Frameworks/*' 'Payload/Androvia.app/androvia-recipe/*' 'Payload/Androvia.app/AndroviaKey.bin' 'Payload/Androvia.app/AndroviaReader.apk' -d .build/input
+          app="$PWD/.build/input/Payload/Androvia.app"
+          cp -R "$app/androvia-recipe" .build/
+          cp "$app/AndroviaKey.bin" Andarium/Andarium/Shared/
+          cp "$app/AndroviaReader.apk" Andarium/Andarium/Live/
+          for lib in KRuntime_Android_6_18_4K MesaEGL MesaGallium KosmicKrisp UmlArm64Aot; do
+            xcodebuild -create-xcframework -framework "$app/Frameworks/$lib.framework" -output "$PWD/.build/kernarium-xcframeworks/$lib.xcframework"
+          done
+          git diff --exit-code
+      - name: Build and verify IPA
+        run: |
+          set -euo pipefail
+          bash Andarium/scripts/androvia-ipa.sh
+          python3 scripts/check-embedded-artifacts.py --app .build/ios/Build/Products/Release-iphoneos/Andarium.app --android-release --kernel android --aot --acknowledgements
+          shasum -a 256 Androvia.ipa > Androvia.ipa.sha256
+          cat Androvia.ipa.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: device
+          compression-level: 0
+          retention-days: 1
+          path: |
+            Androvia.ipa
+            Androvia.ipa.sha256
+  stage:
+    needs: device
+    if: github.repository == 'zhangchengzezcz/Androvia' && github.ref == 'refs/heads/codex/release-1.7.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: device
+      - name: Stage the checked IPA in an unpublished release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum -c Androvia.ipa.sha256
+          gh release create v1.7.0 --draft --target "$GITHUB_SHA" --title "Androvia 1.7.0" --notes "Androvia 1.7.0" Androvia.ipa Androvia.ipa.sha256

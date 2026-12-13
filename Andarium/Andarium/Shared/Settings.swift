@@ -47,7 +47,7 @@ struct SessionSettingsSheet: View {
                             } label: {
                                 HStack(spacing: 12) {
                                     IconTile(symbol: "power", color: .teal)
-                                    Text("重启与关机")
+                                    Text(String(localized: "Restart and shut down"))
                                 }
                             }.accessibilityIdentifier("orbito-power")
                         }
@@ -64,7 +64,7 @@ struct SessionSettingsSheet: View {
                         developer(session)
                     }
                     if normalSession {
-                        Section("高级选项") {
+                        Section(String(localized: "Advanced")) {
                             Button {
                                 detent = .large
                                 registrationOpen = true
@@ -72,8 +72,8 @@ struct SessionSettingsSheet: View {
                                 HStack(spacing: 12) {
                                     IconTile(symbol: "bag")
                                     VStack(alignment: .leading, spacing: 3) {
-                                        Text("Google Play 与设备注册").foregroundStyle(.primary)
-                                        Text("钱包、查找中心与 GSF ID").font(.footnote).foregroundStyle(.secondary)
+                                        Text(String(localized: "Google Play and device registration")).foregroundStyle(.primary)
+                                        Text(String(localized: "Wallet, Find Hub and GSF ID")).font(.footnote).foregroundStyle(.secondary)
                                     }.fixedSize(horizontal: false, vertical: true)
                                     Spacer()
                                     Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.tertiary)

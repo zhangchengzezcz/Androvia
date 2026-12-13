@@ -56,6 +56,24 @@
               }
             }
           }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld VCPU"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld VCPU"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -77,6 +95,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "超過%@時，遊戲可能會耗盡繪圖記憶體。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Au-dessus %@, jeux peuvent manquer de mémoire graphique."
           }
         }
       }
@@ -101,6 +125,12 @@
             "state" : "translated",
             "value" : "Andarium已當機"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androvia accident"
+          }
         }
       }
     },
@@ -123,6 +153,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Android執行期間，Andarium已結束。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androvia terminée pendant Android était en cours d'exécution."
           }
         }
       }
@@ -147,6 +183,12 @@
             "state" : "translated",
             "value" : "Android執行期間，Andarium因自身錯誤而停止。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androvia s'est arrêté sur une erreur de sa propre alors que Android était en cours d'exécution."
+          }
         }
       }
     },
@@ -170,6 +212,12 @@
             "state" : "translated",
             "value" : "Andarium意外停止"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androvia arrêté de façon inattendue"
+          }
         }
       }
     },
@@ -192,6 +240,12 @@
             "state" : "translated",
             "value" : "Android無法安裝大小為%@或以上的單一.apk檔案。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android can=t installe une application à partir d'un fichier .apk unique de %@ ou plus."
+          }
         }
       }
     },
@@ -213,6 +267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Android無法安裝包含大小為%@或以上部分的應用程式。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android Can-T installe une application avec une partie de %@ ou plus."
           }
         }
       }
@@ -237,6 +297,12 @@
             "state" : "translated",
             "value" : "Android無法繼續執行"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android ne pouvait pas reprendre"
+          }
         }
       }
     },
@@ -259,6 +325,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Android可用的記憶體會變少，iOS也可能更常關閉Andarium。免費的Apple帳號也能保留此功能。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android moins de mémoire, et iOS peut fermer Androvia Un compte Apple disponibles peut conserver cette capacité."
           }
         }
       }
@@ -283,6 +355,12 @@
             "state" : "translated",
             "value" : "Android維持在安全區域內"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android gardé à la zone de sécurité"
+          }
         }
       }
     },
@@ -306,6 +384,12 @@
             "state" : "translated",
             "value" : "Android可能被部分遮住"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android peuvent être partiellement couverts"
+          }
         }
       }
     },
@@ -328,6 +412,12 @@
             "state" : "translated",
             "value" : "Android需要%1$@可用空間，但僅有%2$@。請在Android中釋出空間，或使用「調整大小」增加儲存空間。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android Besoins %@ disponibles et a %@. Libérez-en un peu Android, ou ajouter le stockage avec Redimensionner."
+          }
         }
       }
     },
@@ -349,6 +439,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Android繪圖記憶體不足"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android manque de mémoire graphique"
           }
         }
       }
@@ -373,6 +469,12 @@
             "state" : "translated",
             "value" : "Android已停止"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android arrêté"
+          }
         }
       }
     },
@@ -395,6 +497,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Android因核心錯誤而停止。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android stoppé sur une erreur du noyau."
           }
         }
       }
@@ -419,6 +527,12 @@
             "state" : "translated",
             "value" : "Android意外停止。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android s'est arrêté de façon inattendue."
+          }
         }
       }
     },
@@ -441,6 +555,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Android因核心嚴重錯誤而停止。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android stoppé avec une panique du noyau."
           }
         }
       }
@@ -465,6 +585,12 @@
             "state" : "translated",
             "value" : "Android因核心嚴重錯誤而停止：%@。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android stoppé avec une panique du noyau: %@."
+          }
         }
       }
     },
@@ -487,6 +613,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Android幾乎用盡了iOS允許的記憶體。較小的記憶體更安全。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android utilisé presque toute la mémoire iOS Une taille plus petite est plus sûre."
           }
         }
       }
@@ -511,6 +643,12 @@
             "state" : "translated",
             "value" : "Android核心已當機"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AndroidC'est le noyau qui s'est écrasé"
+          }
         }
       }
     },
@@ -533,6 +671,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Android的核心結束了Andarium。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AndroidCerneaux terminés Androvia."
           }
         }
       }
@@ -557,6 +701,12 @@
             "state" : "translated",
             "value" : "Android核心發生嚴重錯誤"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AndroidCerneaux paniqués"
+          }
         }
       }
     },
@@ -579,6 +729,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "無法回復Android的記憶體，因此會從開機重新開始。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AndroidLa mémoire de l'entreprise n'a pas pu être restaurée, donc elle recommence à partir du démarrage."
           }
         }
       }
@@ -603,6 +759,12 @@
             "state" : "translated",
             "value" : "arm64、%lld KiB頁面"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "arm64, pages de %lld Kio"
+          }
         }
       }
     },
@@ -624,6 +786,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "關閉"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejet"
           }
         }
       }
@@ -648,6 +816,12 @@
             "state" : "translated",
             "value" : "虛擬機器執行時，可在「設定」中找到"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouvé dans les paramètres pendant que la machine virtuelle fonctionne"
+          }
         }
       }
     },
@@ -669,6 +843,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "裝置溫度較高，已降低影格速率"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le taux de cadre a baissé pendant que ce dispositif est chaud"
           }
         }
       }
@@ -693,6 +873,12 @@
             "state" : "translated",
             "value" : "如何解決"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment réparer"
+          }
         }
       }
     },
@@ -715,6 +901,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "如果應用程式顯示異常，請在「最近使用的應用程式」中將其滑掉，然後重新開啟。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si une application a l'air cassée, balayez-la dans Récents et ouvrez-la à nouveau."
           }
         }
       }
@@ -739,6 +931,12 @@
             "state" : "translated",
             "value" : "安裝時缺少%@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installé sans %@"
+          }
         }
       }
     },
@@ -762,6 +960,12 @@
             "state" : "translated",
             "value" : "iOS結束了Andarium"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS terminée Androvia"
+          }
         }
       }
     },
@@ -783,6 +987,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "超過%@時，iOS很可能會關閉Andarium。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS est susceptible de fermer Androvia ci-dessus %@."
           }
         }
       }
@@ -807,6 +1017,12 @@
             "state" : "translated",
             "value" : "iOS可能會關閉Andarium。請使用「虛擬機器」下的「編輯」將記憶體降至%@或更低。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS peut fermer Androvia. Baisse de la mémoire à %@ ou moins avec Édition sous machine virtuelle."
+          }
         }
       }
     },
@@ -830,6 +1046,12 @@
             "state" : "translated",
             "value" : "無法啟動（%@）"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "il ne pouvait pas démarrer (%@)"
+          }
         }
       }
     },
@@ -851,6 +1073,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "無法啟動（此裝置無法提供%@記憶體）"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "il ne pouvait pas démarrer (ce dispositif ne pouvait pas lui donner %@ de mémoire)"
           }
         }
       }
@@ -875,6 +1103,12 @@
             "state" : "translated",
             "value" : "這次無法使用整個螢幕。請重新啟動Android後再試一次。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il ne pouvait pas prendre tout l'écran cette fois. Android d'essayer à nouveau."
+          }
         }
       }
     },
@@ -896,6 +1130,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "它上次是以較新版本的Andarium啟動。請安裝較新的版本，或清除虛擬機器以重新開始。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il a couru en dernier avec un nouveau Androvia. Installez une version plus récente, ou effacez la machine virtuelle pour recommencer."
           }
         }
       }
@@ -920,6 +1160,12 @@
             "state" : "translated",
             "value" : "已在啟動畫面停止"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "il a été arrêté de l'écran de démarrage"
+          }
         }
       }
     },
@@ -942,6 +1188,12 @@
             "state" : "translated",
             "value" : "其資料需要較新版本的Andarium。請清除虛擬機器，以便用此版本重新開始。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ses données ont besoin d'un nouveau Androvia. Effacez la machine virtuelle pour recommencer avec celle-ci."
+          }
         }
       }
     },
@@ -963,6 +1215,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "其檔案與此App版本不相符。請清除虛擬機器以重新開始。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ses fichiers ne correspondent pas à cette version de l'application. Effacer la machine virtuelle pour recommencer."
           }
         }
       }
@@ -993,6 +1251,12 @@
             "state" : "translated",
             "value" : "%1$@、%2$@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
         }
       }
     },
@@ -1014,6 +1278,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "需要A14或更新的晶片"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besoin d'une puce A14 ou plus tard"
           }
         }
       }
@@ -1038,6 +1308,12 @@
             "state" : "translated",
             "value" : "在GitHub上打開側載說明。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre les notes de chargement latéral sur GitHub."
+          }
         }
       }
     },
@@ -1061,6 +1337,12 @@
             "state" : "translated",
             "value" : "部分內容可能被螢幕圓角或底部橫條遮住。請重新啟動Android後再試一次。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les parties peuvent s'asseoir sous les coins ou la barre inférieure. Android d'essayer à nouveau."
+          }
         }
       }
     },
@@ -1083,6 +1365,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "執行階段結果%lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "résultat d'exécution %lld"
           }
         }
       }
@@ -1113,6 +1401,12 @@
             "state" : "translated",
             "value" : "%1$@%2$@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
+          }
         }
       }
     },
@@ -1134,6 +1428,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "虛擬機器無法從%@啟動：其名稱含有空格、逗號、冒號或引號。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La machine virtuelle ne peut pas démarrer à partir de %@: son nom a un espace, une virgule, un côlon ou une marque de citation."
           }
         }
       }
@@ -1158,6 +1458,12 @@
             "state" : "translated",
             "value" : "虛擬機器一直在重新啟動"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "la machine virtuelle a continué à redémarrer"
+          }
         }
       }
     },
@@ -1181,6 +1487,12 @@
             "state" : "translated",
             "value" : "虛擬機器需要Metal 4，而此%@不支援。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La machine virtuelle a besoin de métal 4, qui %@ n'en a pas."
+          }
         }
       }
     },
@@ -1202,6 +1514,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "可用儲存空間不足，無法設定虛擬機器。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il n'y a pas assez de stockage libre pour configurer la machine virtuelle."
           }
         }
       }
@@ -1232,6 +1550,12 @@
             "state" : "translated",
             "value" : "安裝需要%2$@可用空間，此%1$@僅有%3$@。請在「設定」>「一般」>「%4$@儲存空間」中釋出空間。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installer les besoins %2$@ libre, et ceci %1$@ a %3$@. Espace libre dans les paramètres › Général › %4$@ Stockage."
+          }
         }
       }
     },
@@ -1253,6 +1577,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此檔案中沒有應用程式。請選擇.apk、.apks、.xapk或.apkm檔案。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il n'y a aucune application dans ce fichier. Choisissez un fichier .apk, .apks, .xapk ou .apkm."
           }
         }
       }
@@ -1276,6 +1606,12 @@
             "state" : "translated",
             "value" : "此應用程式不適用於ARM處理器。請選擇適用於ARM的版本。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette application n'est pas faite pour les processeurs ARM. Choisissez une version ARM de celui-ci."
+          }
         }
       }
     },
@@ -1298,6 +1634,12 @@
             "state" : "translated",
             "value" : "這是僅用於發布的應用程式套件。請選擇.apk、.apks、.xapk或.apkm檔案。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce paquet est uniquement pour l'édition. Choisissez un fichier .apk, .apks, .xapk ou .apkm."
+          }
         }
       }
     },
@@ -1319,6 +1661,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此Andarium拷貝不含系統。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette copie de Androvia ne porte pas de système."
           }
         }
       }
@@ -1343,6 +1691,12 @@
             "state" : "translated",
             "value" : "沒有它，此裝置沒有足夠的空間執行虛擬機器。啟用它需要付費的Apple開發者帳號。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil n'a pas de place pour la machine virtuelle sans elle. L'activer nécessite un compte Apple Developer payant."
+          }
         }
       }
     },
@@ -1364,6 +1718,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此檔案已損毀或已加密。請重新下載，或選擇其他檔案。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier est endommagé ou crypté. Téléchargez-le à nouveau ou choisissez-en un autre."
           }
         }
       }
@@ -1387,6 +1747,12 @@
             "state" : "translated",
             "value" : "此檔案已損毀或各部分不相符。請重新下載，或選擇其他檔案。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier est endommagé ou ses parties ne correspondent pas. Téléchargez-le à nouveau ou choisissez-en un autre."
+          }
         }
       }
     },
@@ -1408,6 +1774,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此檔案已加密。請選擇未加密的檔案。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier est crypté. Choisissez celui qui n'est pas."
           }
         }
       }
@@ -1431,6 +1803,12 @@
             "state" : "translated",
             "value" : "這不是應用程式。請選擇以.apk、.apks、.xapk或.apkm結尾的檔案。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce n'est pas une application. Choisissez un fichier qui se termine par .apk, .apks, .xapk ou .apkm."
+          }
         }
       }
     },
@@ -1452,6 +1830,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此虛擬機器無法啟動"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette machine virtuelle ne peut pas démarrer"
           }
         }
       }
@@ -1476,6 +1860,12 @@
             "state" : "translated",
             "value" : "虛擬機器已結束：%@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Machine virtuelle terminée : %@"
+          }
         }
       }
     },
@@ -1499,6 +1889,12 @@
             "state" : "translated",
             "value" : "虛擬機器已結束：%1$@，已執行%2$@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Machine virtuelle terminée : %@ après %@"
+          }
         }
       }
     },
@@ -1521,6 +1917,12 @@
             "state" : "translated",
             "value" : "虛擬機器記憶體偏高"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mémoire virtuelle de la machine est élevée"
+          }
         }
       }
     },
@@ -1540,6 +1942,12 @@
           }
         },
         "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VRAM"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "VRAM"
@@ -1565,6 +1973,447 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "VRAM是繪圖記憶體，與虛擬機器的RAM各自獨立。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VRAM est une mémoire graphique, séparée de la mémoire RAM de la machine virtuelle."
+          }
+        }
+      }
+    },
+    "Choose a signed .androvia or .orbito package, or the supported MindTheGapps ZIP." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请选择签名的 .androvia 或 .orbito 系统包或指定版本的 MindTheGapps ZIP。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請選擇簽名的 .androvia 或 .orbito 系統包或指定版本的 MindTheGapps ZIP。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "署名された .androvia または .orbito パッケージ、またはサポートされているパッケージを選択します。 MindTheGapps ZIP. ."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez un paquet .androvia ou .orbito signé, ou le support MindTheGapps ZIP."
+          }
+        }
+      }
+    },
+    "Invalid or damaged ZIP. Use the original MindTheGapps 17.0.0 arm64 20261127_104311 package." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP 不匹配或已损坏。仅支持 MindTheGapps 17.0.0 arm64 20261127_104311 原包。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP 不匹配或已損壞。僅支援 MindTheGapps 17.0.0 arm64 20261127_104311 原包。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無効または破損したZIP。元の使用 MindTheGapps 17.0.0 arm64 20261127_104311 パッケージ。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP invalide ou endommagé. Utilisez l'original MindTheGapps 17.0.0 paquet arm64 20261127_104311."
+          }
+        }
+      }
+    },
+    "Copy data from a compatible, powered-off system to an empty instance. Existing data cannot be overwritten." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只能从已正常关机的兼容系统复制到空白实例，已有数据不会被覆盖。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只能從已正常關機的相容系統複製到空白例項，已有資料不會被覆蓋。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "互換性のある、電源オフシステムから空のインスタンスにデータをコピーします。既存のデータは上書きできません。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier les données d'un système compatible et hors tension vers une instance vide. Les données existantes ne peuvent pas être écrasées."
+          }
+        }
+      }
+    },
+    "Invalid signature. Select a package signed with the original Androvia key." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "签名不匹配。请选择由这台 Mac 的 Androvia 密钥签名的包。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "簽名不匹配。請選擇由這臺 Mac 的 Androvia 金鑰簽名的包。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無効なシグネチャ。オリジナルで署名されたパッケージを選択します Androvia キー。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signature non valide. Sélectionnez un paquet signé avec l'original Androvia La clé."
+          }
+        }
+      }
+    },
+    "Boot verification failed. Switch to a trusted system or reinstall the official app. Your data is safe." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启动校验未通过。请切换到可信系统镜像，或重新安装官方发布的应用。数据盘未清除。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "啟動校驗未透過。請切換到可信系統映象，或重新安裝官方釋出的應用。資料盤未清除。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブート検証が失敗しました。信頼できるシステムに切り替えたり、公式アプリを再インストールしたりします。あなたのデータは安全です。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La vérification des démarrages a échoué. Passez à un système de confiance ou réinstallez l'application officielle. Vos données sont sûres."
+          }
+        }
+      }
+    },
+    "Disk size or SHA-256 mismatch. Transfer the file again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "磁盘长度或 SHA-256 校验失败，请重新传输。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "磁碟長度或 SHA-256 校驗失敗，請重新傳輸。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ディスクサイズまたはSHA-256の不一致。ファイルを再び転送します。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taille du disque ou SHA-256 inadéquation. Transférez à nouveau le fichier."
+          }
+        }
+      }
+    },
+    "This image is incompatible with the Android 17 kernel, boot partition or data layout." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "镜像与当前 Android 17 内核、启动分区或数据布局不兼容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "映象與當前 Android 17 核心、啟動分割槽或資料佈局不相容。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この画像は互換性がありません。 Android 17 カーネル、ブートパーティションまたはデータレイアウト。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette image est incompatible avec la Android 17 noyau, partition de démarrage ou disposition des données."
+          }
+        }
+      }
+    },
+    "System selection changed. Reopen Androvia." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系统选择已变更，请重新打开 Androvia。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系統選擇已變更，請重新開啟 Androvia。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム選択が変更されました。 再開 Androvia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sélection du système a changé. Androvia."
+          }
+        }
+      }
+    },
+    "GSF ID unavailable. Google services may still be starting or may restrict access. No registration is needed if the Play Store works." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未读到 GSF ID。Google 服务可能仍在初始化，也可能限制读取。商店能正常使用时无需注册。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未讀到 GSF ID。Google 服務可能仍在初始化，也可能限制讀取。商店能正常使用時無需註冊。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GSF IDは利用できません。 Googleサービスは、まだ起動またはアクセスを制限する場合があります。登録は必要ありません。 Play Store 作品紹介"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GSF ID non disponible. Les services Google peuvent encore commencer ou limiter l'accès. Play Store fonctionne."
+          }
+        }
+      }
+    },
+    "Google services denied access. Check that Play services are enabled." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google 服务拒绝了读取请求。请检查 Play 服务是否已启用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google 服務拒絕了讀取請求。請檢查 Play 服務是否已啟用。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Googleサービスがアクセスを拒否しました。再生サービスが有効になっていることを確認してください。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Services Google refusés d'accès. Vérifiez que les services de lecture sont activés."
+          }
+        }
+      }
+    },
+    "Wait for Android to start and check that Play services are installed and enabled." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法访问 Google 服务。请等 Android 完成启动，确认已安装并启用 Play 服务后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法訪問 Google 服務。請等 Android 完成啟動，確認已安裝並啟用 Play 服務後重試。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "待ち合わせ Android 再生サービスがインストールされていることを確認し、有効化します。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attendez. Android pour démarrer et vérifier que les services de lecture sont installés et activés."
+          }
+        }
+      }
+    },
+    "Invalid GSF ID. Nothing was copied." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返回值不是有效的 GSF ID，未复制任何内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返回值不是有效的 GSF ID，未複製任何內容。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インヴァリッド GSF ID. コピーされたものは何もありません。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalide GSF Rien n'a été copié."
+          }
+        }
+      }
+    },
+    "Play services are missing for this user. Switch to a Google Play image." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前用户没有安装 Play 服务。请先切换到带 Google Play 的镜像。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "當前使用者沒有安裝 Play 服務。請先切換到帶 Google Play 的映象。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再生サービスは、このユーザーのために欠落しています。 に切り替える Google Play 画像。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les services de lecture sont manquants pour cet utilisateur. Google Play image."
+          }
+        }
+      }
+    },
+    "Couldn’t install the reader. Check free space in Android and try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法安装读取组件。请检查 Android 的可用空间并重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法安裝讀取元件。請檢查 Android 的可用空間並重試。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リーダーをインストールできません。無料のスペースをオンにします Android もう一度お試しください。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d'installer le lecteur. Vérifiez l'espace libre dans Android et réessayer."
+          }
+        }
+      }
+    },
+    "The VM is disconnected. Wait for Android to start and try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "与虚拟机的连接不可用。请等 Android 启动完成后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "與虛擬機器的連線不可用。請等 Android 啟動完成後重試。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VM が切断されます。待ちます Android スタートしてもう一度試してみてください。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le VM est déconnecté. Android pour recommencer et essayer à nouveau."
           }
         }
       }

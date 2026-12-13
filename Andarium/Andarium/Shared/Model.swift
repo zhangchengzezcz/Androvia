@@ -681,6 +681,7 @@ final class AppModel {
     }
     /// The release notes: Info's history and the ribbon above Start after an
     /// update.
+    var showAndroviaHighlights = false
     var whatsNew = WhatsNewModel()
     /// The notice that a newer version of Andarium exists, in a build that
     /// has an address for its updates and a launch that is the person's own;

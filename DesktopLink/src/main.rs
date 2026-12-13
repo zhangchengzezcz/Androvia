@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 mod engine;
+mod update;
 use engine::Event;
 use isideload::auth::apple_account::TwoFactorCallbackParams;
 fn prompt(p: &TwoFactorCallbackParams) -> serde_json::Value {
@@ -101,10 +102,13 @@ fn run() -> Result<(), &'static str> {
         if !dir.join("andarium-system/guest/system.img").is_file() {
             return Err("缺少系统镜像");
         }
-        send(json!({"done":"Androvia 1.6.0 (29) SHA-256 OK"}));
+        send(json!({"done":"Androvia 1.7.0 (30) SHA-256 OK"}));
         return Ok(());
     }
     let rt = tokio::runtime::Runtime::new().map_err(|_| "无法启动服务")?;
+    if cmd == "--update" {
+        return rt.block_on(update::run(args.next().map(|v| v.to_string_lossy().into_owned())));
+    }
     let list = rt
         .block_on(async { tokio::time::timeout(Duration::from_secs(10), engine::devices()).await })
         .map_err(|_| "连接超时")??;

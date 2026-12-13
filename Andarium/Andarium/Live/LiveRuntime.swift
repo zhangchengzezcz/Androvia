@@ -688,7 +688,7 @@ final class LiveRuntime: RuntimeDriver {
                 if launchWasStopped(generation) { return }
                 guard model.orbitoID == id else { throw OrbitoStore.Problem.selection }
                 if locked && !avb { throw AndroviaBootLock.Problem.denied }
-                model.verifiedBootDisk = avb ? "AVB 签名与整盘摘要通过" : "Ed25519 签名与整盘摘要通过"
+                model.verifiedBootDisk = avb ? String(localized: "AVB signature and disk hash verified") : String(localized: "Ed25519 signature and disk hash verified")
             }
             try await prepareFiles(for: run.guest) { fraction in
                 Task { @MainActor in self.preparingDisk(fraction) }
@@ -1519,7 +1519,7 @@ final class LiveRuntime: RuntimeDriver {
                 try model.orbitoStore?.completed(model.orbitoID)
                 model.orbitoTrial = false
             } catch {
-                model.alert = AppAlert(title: "未能确认启动", message: error.localizedDescription)
+                model.alert = AppAlert(title: String(localized: "Couldn’t confirm startup"), message: error.localizedDescription)
             }
         }
         for milestone in milestones where model.bootTracker.reach(milestone, atSeconds: seconds) {

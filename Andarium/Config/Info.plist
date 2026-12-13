@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>NSFaceIDUsageDescription</key>
-	<string>验证身份以关闭 Androvia 启动锁。</string>
+	<string>Authenticate to turn off Androvia boot lock.</string>
 #ifdef FEEDBACK_MAIL
 	<key>AndariumFeedbackAddress</key>
 	<string>$(FEEDBACK_ADDRESS)</string>
@@ -14,8 +14,8 @@
 #endif
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
-#ifdef UPDATE_NOTICE
 		<string>altstore</string>
+#ifdef UPDATE_NOTICE
 		<string>sidestore</string>
 #endif
 		<string>stikdebug</string>

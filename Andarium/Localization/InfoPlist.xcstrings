@@ -26,6 +26,12 @@
             "state" : "translated",
             "value" : "Androvia"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androvia"
+          }
         }
       }
     },
@@ -50,6 +56,12 @@
           }
         },
         "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androvia"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Androvia"
@@ -82,6 +94,12 @@
             "state" : "translated",
             "value" : "只有在你開啟「低功耗藍牙」時，Androvia才會使用藍牙，以供虛擬機器中的應用程式使用。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androvia utilise Bluetooth seulement lorsque vous allumez Bluetooth LE, de sorte que les applications dans la machine virtuelle peut l'utiliser."
+          }
         }
       }
     },
@@ -109,6 +127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "只有在你開啟「相機」時，Androvia才會使用相機，以供虛擬機器中的應用程式使用。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androvia utilise la caméra uniquement lorsque vous allumez Caméra, de sorte que les applications dans la machine virtuelle peut l'utiliser."
           }
         }
       }
@@ -138,6 +162,12 @@
             "state" : "translated",
             "value" : "在Androvia中執行的應用程式會使用此權限連線到區域網路上的裝置（例如印表機、媒體伺服器和電腦），「透過網路使用ADB」也會使用此權限，讓你網路上的電腦連線到Androvia。連線到網際網路不需要此權限。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps en cours d'exécution Androvia utilisez ceci pour vous connecter à des appareils de votre réseau local, tels que les imprimantes, les serveurs multimédias et les ordinateurs, et ADB sur réseau l'utilise pour laisser un ordinateur sur votre réseau se connecter à Androvia. L'accès à Internet n'en a pas besoin."
+          }
         }
       }
     },
@@ -166,6 +196,12 @@
             "state" : "translated",
             "value" : "只有在你開啟「位置」時，Androvia才會分享此裝置的位置，以供虛擬機器中的應用程式使用。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androvia partage l'emplacement de cet appareil uniquement lorsque vous allumez Location, afin que les applications dans la machine virtuelle puissent l'utiliser."
+          }
         }
       }
     },
@@ -193,6 +229,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "只有在你開啟「麥克風」時，Androvia才會使用麥克風錄音，以供虛擬機器中的應用程式使用。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androvia enregistrement du microphone seulement lorsque vous allumez Microphone, de sorte que les applications dans la machine virtuelle peut l'utiliser."
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "验证身份以关闭 Androvia 启动锁。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "驗證身份以關閉 Androvia 啟動鎖。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "起動ロックの解除時に本人確認を行います。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez votre identité pour désactiver le verrouillage du démarrage."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Authenticate to turn off Androvia boot lock."
           }
         }
       }

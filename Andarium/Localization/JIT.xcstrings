@@ -21,6 +21,12 @@
             "state" : "translated",
             "value" : "請關閉Andarium，再使用universal script從StikDebug打開。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer Androvia, puis ouvrir à partir de StikDebug avec le script universel."
+          }
         }
       }
     },
@@ -43,6 +49,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "JIT為實驗性功能：繁重工作執行更快，但應用程式啟動可能較慢。32位元應用程式在使用JIT時會慢得多。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JIT est expérimental: plus rapide à travail lourd, mais les applications peuvent démarrer plus lentement. Les applications 32 bits fonctionnent beaucoup plus lentement avec JIT."
           }
         }
       }
@@ -67,6 +79,12 @@
             "state" : "translated",
             "value" : "JIT未開啟"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JIT est éteint"
+          }
         }
       }
     },
@@ -89,6 +107,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "JIT已開啟"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JIT est sur"
           }
         }
       }
@@ -113,6 +137,12 @@
             "state" : "translated",
             "value" : "在GitHub上打開JIT說明。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre la JIT des notes sur GitHub."
+          }
         }
       }
     },
@@ -135,6 +165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在準備JIT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparation JIT"
           }
         }
       }
@@ -159,6 +195,12 @@
             "state" : "translated",
             "value" : "StikDebug沒有回應。請再試一次。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "StikDebug n'a pas répondu. Essayez encore."
+          }
         }
       }
     },
@@ -181,6 +223,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CPU或記憶體已更改。請關閉Andarium，再從StikDebug打開。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le processeur ou la mémoire a changé. Androvia, puis ouvrir à partir de StikDebug."
           }
         }
       }
@@ -205,6 +253,12 @@
             "state" : "translated",
             "value" : "要使用JIT，請從StikDebug打開Andarium。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour utiliser JIT, ouvert Androvia de StikDebug."
+          }
         }
       }
     },
@@ -228,6 +282,12 @@
             "state" : "translated",
             "value" : "開啟JIT"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activer le JIT"
+          }
         }
       }
     },
@@ -250,6 +310,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在等待StikDebug"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attendre StikDebug"
           }
         }
       }

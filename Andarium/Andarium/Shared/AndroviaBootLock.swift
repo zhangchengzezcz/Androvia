@@ -7,11 +7,11 @@ import SwiftUI
 /// Never write Android boot properties or change the identity of the data disk.
 nonisolated enum AndroviaBootLock {
     enum Problem: String, LocalizedError {
-        case access = "无法访问启动锁密钥。请解锁设备，并确认应用签名和钥匙串权限。"
-        case authentication = "未完成身份验证，启动锁保持原状。"
-        case passcode = "请先在系统设置中启用设备密码。"
-        case denied = "启动锁已开启。请关闭 Root 并选用内置原版或受信任的 Google Play 版，或在「系统恢复」中解锁。"
-        var errorDescription: String? { rawValue }
+        case access = "Cannot access the boot key. Unlock your device and check the signing and Keychain permissions."
+        case authentication = "Authentication was cancelled. Boot lock is unchanged."
+        case passcode = "Set a passcode in Settings first."
+        case denied = "Boot lock is on. Disable root and select a trusted image, or unlock it in System Recovery."
+        var errorDescription: String? { Bundle.main.localizedString(forKey: rawValue, value: nil, table: nil) }
     }
 
     private static var query: [String: Any] {
@@ -46,7 +46,7 @@ nonisolated enum AndroviaBootLock {
             guard SecItemAdd(item as CFDictionary, nil) == errSecSuccess else { throw Problem.access }
         } else {
             let context = LAContext()
-            context.localizedReason = "关闭 Androvia 启动锁"
+            context.localizedReason = String(localized: "Turn off Androvia boot lock")
             var match = query
             match[kSecUseAuthenticationContext as String] = context
             match[kSecReturnData as String] = true
@@ -67,17 +67,17 @@ struct AndroviaBootLockSection: View {
 
     var body: some View {
         Section {
-            Toggle("启动锁", systemImage: "lock.shield", isOn: Binding(
+            Toggle(String(localized: "Boot lock"), systemImage: "lock.shield", isOn: Binding(
                 get: { locked == true }, set: { _ in confirm = true }))
                 .disabled(locked == nil || pending)
                 .accessibilityIdentifier("androvia-boot-lock")
             if let problem { Text(problem).font(.footnote).foregroundStyle(.secondary) }
         } footer: {
-            Text("开启后仅允许原版和内置签名的 Google Play 镜像启动，禁止 Root 启动。关闭需通过系统身份验证。此锁仅在 Androvia 内生效，不会改变 Android 的认证状态。")
+            Text(String(localized: "Allow only trusted base and Google Play images and block root access. Turning this off requires authentication. This setting does not change Android certification."))
         }
         .task { await refresh() }
-        .alert(locked == true ? "关闭启动锁？" : "开启启动锁？", isPresented: $confirm) {
-            Button(locked == true ? "验证并关闭" : "开启") {
+        .alert(locked == true ? String(localized: "Turn off boot lock?") : String(localized: "Turn on boot lock?"), isPresented: $confirm) {
+            Button(locked == true ? String(localized: "Authenticate and turn off") : String(localized: "Turn on")) {
                 let enable = locked == false
                 pending = true
                 Task {
@@ -88,9 +88,9 @@ struct AndroviaBootLockSection: View {
                     } catch { problem = error.localizedDescription }
                 }
             }
-            Button("取消", role: .cancel) {}
+            Button(String(localized: "Cancel"), role: .cancel) {}
         } message: {
-            Text("此设置适用于本应用的所有实例。密钥只保存在这台设备的系统钥匙串中。切换不会清除虚拟机数据。")
+            Text(String(localized: "This applies to all instances. The key stays in this device’s Keychain. Your data is preserved."))
         }
     }
 

@@ -38,6 +38,15 @@
               "在${applicationName}中打開Android應用程式"
             ]
           }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Ouvrir ${target} dans ${applicationName}",
+              "Ouvrir une app Android dans ${applicationName}"
+            ]
+          }
         }
       }
     }

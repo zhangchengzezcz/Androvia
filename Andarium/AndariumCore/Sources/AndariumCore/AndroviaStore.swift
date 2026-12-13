@@ -6,15 +6,15 @@ import Foundation
 /// One record per VM. System selection never overwrites an instance's data or its snapshots.
 public struct OrbitoStore: Sendable {
     public enum Problem: String, LocalizedError {
-        case format = "请选择签名的 .androvia 或 .orbito 系统包或指定版本的 MindTheGapps ZIP。"
-        case zip = "ZIP 不匹配或已损坏。仅支持 MindTheGapps 17.0.0 arm64 20261127_104311 原包。"
-        case migration = "只能从已正常关机的兼容系统复制到空白实例，已有数据不会被覆盖。"
-        case signature = "签名不匹配。请选择由这台 Mac 的 Androvia 密钥签名的包。"
-        case boot = "启动校验未通过。请切换到可信系统镜像，或重新安装官方发布的应用。数据盘未清除。"
-        case corrupt = "磁盘长度或 SHA-256 校验失败，请重新传输。"
-        case incompatible = "镜像与当前 Android 17 内核、启动分区或数据布局不兼容。"
-        case selection = "系统选择已变更，请重新打开 Androvia。"
-        public var errorDescription: String? { rawValue }
+        case format = "Choose a signed .androvia or .orbito package, or the supported MindTheGapps ZIP."
+        case zip = "Invalid or damaged ZIP. Use the original MindTheGapps 17.0.0 arm64 20261127_104311 package."
+        case migration = "Copy data from a compatible, powered-off system to an empty instance. Existing data cannot be overwritten."
+        case signature = "Invalid signature. Select a package signed with the original Androvia key."
+        case boot = "Boot verification failed. Switch to a trusted system or reinstall the official app. Your data is safe."
+        case corrupt = "Disk size or SHA-256 mismatch. Transfer the file again."
+        case incompatible = "This image is incompatible with the Android 17 kernel, boot partition or data layout."
+        case selection = "System selection changed. Reopen Androvia."
+        public var errorDescription: String? { Bundle.module.localizedString(forKey: rawValue, value: nil, table: nil) }
     }
 
     public static let factory = "factory"

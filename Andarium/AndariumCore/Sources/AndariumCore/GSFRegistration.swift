@@ -10,14 +10,14 @@ public struct GSFRegistration: Sendable, Equatable {
     public let hex: String
 
     public enum Problem: String, Error, LocalizedError {
-        case pending = "未读到 GSF ID。Google 服务可能仍在初始化，也可能限制读取。商店能正常使用时无需注册。"
-        case denied = "Google 服务拒绝了读取请求。请检查 Play 服务是否已启用。"
-        case unavailable = "无法访问 Google 服务。请等 Android 完成启动，确认已安装并启用 Play 服务后重试。"
-        case invalid = "返回值不是有效的 GSF ID，未复制任何内容。"
-        case missing = "当前用户没有安装 Play 服务。请先切换到带 Google Play 的镜像。"
-        case install = "无法安装读取组件。请检查 Android 的可用空间并重试。"
-        case connection = "与虚拟机的连接不可用。请等 Android 启动完成后重试。"
-        public var errorDescription: String? { rawValue }
+        case pending = "GSF ID unavailable. Google services may still be starting or may restrict access. No registration is needed if the Play Store works."
+        case denied = "Google services denied access. Check that Play services are enabled."
+        case unavailable = "Wait for Android to start and check that Play services are installed and enabled."
+        case invalid = "Invalid GSF ID. Nothing was copied."
+        case missing = "Play services are missing for this user. Switch to a Google Play image."
+        case install = "Couldn’t install the reader. Check free space in Android and try again."
+        case connection = "The VM is disconnected. Wait for Android to start and try again."
+        public var errorDescription: String? { Bundle.module.localizedString(forKey: rawValue, value: nil, table: nil) }
     }
 
     public init(result: GuestShellOutput) throws {
