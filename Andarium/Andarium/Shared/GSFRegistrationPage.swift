@@ -42,7 +42,7 @@ struct GSFRegistrationPage: View {
                     Label("在浏览器打开查找中心", systemImage: "safari")
                 }
             } header: { Text("Google 应用") } footer: {
-                Text("钱包的碰一碰支付需要 NFC 和符合要求的设备安全状态。查找中心网页版可查找账户中的受支持设备。网页不会让虚拟机获得离线查找能力。")
+                Text("钱包碰一碰支付需要 NFC、HCE 和符合要求的设备安全状态。查找中心的离线查找依赖蓝牙，网页版可查找账号下的受支持设备。这些功能要求无法单独解释商店的下载限制。注册 GSF ID 不能替代设备认证。")
             }
             DisclosureGroup("未认证设备注册 · GSF ID") {
                 registration

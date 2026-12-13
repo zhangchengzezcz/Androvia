@@ -270,7 +270,84 @@ struct OrbitoRecoveryPad: View {
     }
 }
 
+private struct InstallRequest: Identifiable {
+    let id = UUID()
+    let url: URL
+    var copies: PickedCopies? = nil
+}
+
+private struct InstallConfirmation: View {
+    let request: InstallRequest
+    let confirm: () -> Void
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @GestureState private var drag: CGFloat = 0
+    @State private var submitted = false
+    @State private var accessiblePrompt = false
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section("安装来源") {
+                    Label(request.url.lastPathComponent.isEmpty ? "系统包" : request.url.lastPathComponent,
+                          systemImage: "shippingbox")
+                    Text(request.url.host ?? "本机文件").foregroundStyle(.secondary)
+                }
+                Section("安装后") {
+                    Text("校验通过后生成独立的只读系统镜像。原系统和数据会保留，完成后再选择是否切换。")
+                    Text("请预留至少 3 GB 空间并保持应用在前台。").foregroundStyle(.secondary)
+                }
+            }
+            .navigationTitle("确认安装")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } } }
+            .safeAreaInset(edge: .bottom) {
+                GeometryReader { geo in
+                    let travel = max(1, geo.size.width - 56)
+                    let x = min(travel, max(0, drag))
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(.quaternary)
+                        Text("向右滑动安装").font(.headline).lineLimit(1).minimumScaleFactor(0.7)
+                            .padding(.horizontal, 54).frame(maxWidth: .infinity)
+                            .opacity(1 - min(1, x / travel * 3))
+                        Image(systemName: "chevron.right.2").font(.headline.bold())
+                            .foregroundStyle(.white).frame(width: 48, height: 48)
+                            .background(Color.accentColor, in: Circle())
+                            .contentShape(Circle())
+                            .gesture(DragGesture(minimumDistance: 2, coordinateSpace: .global)
+                                .updating($drag) { value, state, _ in state = value.translation.width }
+                                .onEnded { value in
+                                    if value.translation.width >= travel * 0.92 { submit() }
+                                })
+                            .offset(x: 4 + x)
+                    }
+                    .environment(\.layoutDirection, .leftToRight)
+                    .animation(reduceMotion || drag != 0 ? nil : .snappy, value: drag)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("确认安装")
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityIdentifier("orbito-slide")
+                    .accessibilityAction { accessiblePrompt = true }
+                }
+                .frame(height: 56).padding()
+            }
+            .alert("确认安装此系统包？", isPresented: $accessiblePrompt) {
+                Button("安装") { submit() }
+                Button("取消", role: .cancel) {}
+            }
+        }
+    }
+
+    private func submit() {
+        guard !submitted else { return }
+        submitted = true
+        confirm()
+    }
+}
+
 struct OrbitoRecovery: View {
+    @State private var pendingInstall: InstallRequest?
+    @State private var approvedInstall: InstallRequest?
     @Environment(\.dynamicTypeSize) private var typeSize
     let page: OrbitoPage
     @Environment(AppModel.self) private var model
@@ -323,16 +400,26 @@ struct OrbitoRecovery: View {
             .documentCopyPicker(isPresented: $picking, types: [.item]) { result in
                 do {
                     let copies = try result.get()
-                    if let url = copies.urls.first { install(url, copies: copies) }
+                    if let url = copies.urls.first { pendingInstall = InstallRequest(url: url, copies: copies) }
                 } catch { errorText = error.localizedDescription }
+            }
+            .sheet(item: $pendingInstall, onDismiss: {
+                guard let approved = approvedInstall else { return }
+                approvedInstall = nil
+                install(approved.url, copies: approved.copies)
+            }) { request in
+                InstallConfirmation(request: request) {
+                    approvedInstall = request
+                    pendingInstall = nil
+                }
             }
             .alert("从网址安装", isPresented: $addingURL) {
                 TextField("https://", text: $address)
                     .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
-                Button("下载并校验") {
+                Button("下一步") {
                     guard let url = URL(string: address.trimmingCharacters(in: .whitespacesAndNewlines)),
                           OrbitoDownload.allowed(url) else { errorText = "请输入 HTTPS 下载地址。"; return }
-                    install(url)
+                    pendingInstall = InstallRequest(url: url)
                     address = ""
                 }
                 Button("取消", role: .cancel) { address = "" }
@@ -362,7 +449,7 @@ struct OrbitoRecovery: View {
                        systemImage: "bag") { candidate = id }.disabled(id == state.selected)
             } else if existingPlay == nil {
                 Button(canResume ? "继续下载 Google Play 版" : "下载并安装 Google Play 版", systemImage: "arrow.down.circle") {
-                    install(OrbitoDownload.play)
+                    pendingInstall = InstallRequest(url: OrbitoDownload.play)
                 }.accessibilityIdentifier("orbito-download")
             }
             if canResume, let store = model.orbitoStore {
@@ -384,6 +471,12 @@ struct OrbitoRecovery: View {
         Section {
             Button("从「文件」安装", systemImage: "folder.badge.plus") { picking = true }
             Button("从网址安装更新", systemImage: "link") { addingURL = true }
+            DisclosureGroup("如何导入 GApps？") {
+                Text("1. 将下方指定的 MindTheGapps 原始 ZIP 保存到「文件」，不要解压或改包。")
+                Link("下载 Android 17 · ARM64 原包", destination: OrbitoDownload.play)
+                Text("2. 关闭 Android，点「从『文件』安装」，选中 ZIP，核对文件名后向右滑动安装。")
+                Text("3. 校验完成后点「切换系统」，创建或启动虚拟机。无需进入 Lineage Recovery，也无需开启 Root。")
+            }
         } footer: {
             Text("支持 Androvia 签名的 .orbito 包或 MindTheGapps 17 arm64（20261127_104311）原始 ZIP。安装保留原系统。")
         }

@@ -14,6 +14,34 @@ final class OrbitoUITests: XCTestCase {
     }
 
     @MainActor
+    func testSlideToInstall() {
+        let app = launch("welcome")
+        app.buttons["orbito-recovery"].firstMatch.tap()
+        func openConfirmation() {
+            app.buttons["从网址安装更新"].firstMatch.tap()
+            let entry = app.alerts.textFields.firstMatch
+            XCTAssertTrue(entry.waitForExistence(timeout: 5))
+            entry.tap()
+            entry.typeText("https://example.invalid/test.zip")
+            app.alerts.buttons["下一步"].firstMatch.tap()
+        }
+        openConfirmation()
+        let slider = app.descendants(matching: .any)["orbito-slide"].firstMatch
+        XCTAssertTrue(slider.waitForExistence(timeout: 6))
+        capture("Install-Confirmation")
+        let thumb = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: 0.5))
+        thumb.press(forDuration: 0.15, thenDragTo: slider.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.5)))
+        XCTAssertTrue(slider.exists)
+        app.buttons["取消"].firstMatch.tap()
+        XCTAssertTrue(slider.waitForNonExistence(timeout: 5))
+        openConfirmation()
+        XCTAssertTrue(slider.waitForExistence(timeout: 6))
+        thumb.press(forDuration: 0.15, thenDragTo: slider.coordinate(withNormalizedOffset: CGVector(dx: 0.96, dy: 0.5)))
+        XCTAssertTrue(slider.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.alerts["无法完成操作"].waitForExistence(timeout: 35))
+    }
+
+    @MainActor
     func testSetup() {
         let app = launch("welcome")
         for name in ["cpu", "bag", "folder", "create"] {

@@ -2,7 +2,7 @@
 
 这是基于 [Kernarium / Andarium 1.2](https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.2) 的个人实验版本。应用标识为 `app.orbito.androidvm`。原 Andarium 和 Androvia 使用不同的沙盒、虚拟机和调试密钥，不会自动迁移账号。
 
-## 第一次安装 · 1.4.2（25）
+## 第一次安装 · 1.4.3（26）
 
 1. 用 [Androvia Link](DesktopLink/README.md)、AltStore 或 SideStore 等工具给 **Androvia.ipa** 重新签名并侧载。要求 iOS 26 或以上、支持 Metal 4 的设备。若工具提示覆盖原 Andarium，请取消并核对应用标识。
 2. 打开 Androvia，在「选择系统版本」中选一种安装方式。首次启动默认选中原版。已有虚拟机可从首页「系统恢复与安装」进入同样的选项。
@@ -16,6 +16,22 @@
 | 从文件安装 | 先把桌面的 **Android17-Play.orbito** 或上面指定的原始 ZIP 保存到 iPhone 的「文件」。不用解压。网络慢时推荐使用预制包。 |
 
 建议预留至少 3 GB 安装空间，另需虚拟机数据盘空间。组装时请保持 Androvia 在前台。预制包和 ZIP 组装版的组件来源相同，磁盘布局和摘要不同，系统列表会分别保留。已使用预制包的用户可直接沿用。
+
+## 导入 GApps
+
+1. 下载 [MindTheGapps-17.0.0-arm64-20261127_104311.zip](https://github.com/MindTheGapps/17.0.0-arm64/releases/download/MindTheGapps-17.0.0-arm64-20261127_104311/MindTheGapps-17.0.0-arm64-20261127_104311.zip)，保存到 iPhone「文件」。保留原始 ZIP，不要解压、改包或混用其他版本。此版本的 SHA-256 为 `3e4cbb79d9b5caf74ebbbfaacf2097a59c48ad9432eaeff4c879842fda3bbd75`。
+2. 首次使用时，在「选择系统版本」点「从文件安装」。已有实例请先备份并正常关闭 Android，再从首页进入「系统恢复与安装」→「从『文件』安装」。选中上面的 ZIP。也可直接选「Google Play 版」在线下载同一文件。
+3. 核对文件名和来源，将滑块拖到最右端后松手。短滑不会安装，点「取消」即可退出。VoiceOver 用户可激活「确认安装」并在提示框中确认。请保持应用在前台，等待校验并生成独立的只读镜像。这一步由 iPhone 上的 Androvia 完成，无需进入 Lineage Recovery 的 Apply update。
+4. 点「切换系统」，确认显示「LineageOS 24 · Google Play」后创建或启动虚拟机。原系统及快照会保留。已有实例默认使用独立数据盘，若有复制选项，请注意复制也会带上账号和设备身份。需要回退时正常关机，在「启动镜像」中选择原系统。
+5. 进入桌面后打开 Play 商店登录。正常启动无需 Root、Magisk 或反复刷包。校验失败请确认版本和下载是否完整，勿尝试靠修改文件名通过校验。
+
+## 为什么有的 Google 应用无法下载
+
+2026-12-13 在独立 Google Play 版实例中检查到 GSF、Play 服务、商店与 GPS 声明，未检测到 NFC、HCE 或低功耗蓝牙声明。启动状态为 unlocked / orange。Google 在 2026-12-12 更新的[支持设备清单](https://storage.googleapis.com/play_public/supported_devices.html)中未列出 Andarium Virtual Device。可在 Play 商店「头像 → 设置 → 关于」检查当前实例的 [Play 保护机制认证](https://support.google.com/googleplay/answer/7165974)。注册 GSF ID 不会授予设备认证。
+
+- [Google 钱包](https://support.google.com/wallet/answer/12200245)的非接触支付有 NFC 和设备安全要求，本虚拟机不支持碰一碰支付。
+- [查找中心](https://support.google.com/android/answer/14796936)使用蓝牙参与附近物品的离线查找。可通过[网页版](https://www.google.com/android/find/)查找同一账号下符合条件的设备。
+- [Google Play 过滤机制](https://developer.android.com/google/play/filters)会根据设备功能和应用发布配置等限制分发。上述功能限制无法单独证明两款应用被过滤的具体原因。本次未读取用户账号或商店后台记录。
 
 ## iPhone 显示区域
 
