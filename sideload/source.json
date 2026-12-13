@@ -16,6 +16,16 @@
       "iconURL": "https://raw.githubusercontent.com/zhangchengzezcz/Androvia/main/sideload/androvia.png",
       "versions": [
         {
+          "version": "1.7.0",
+          "buildVersion": "30",
+          "date": "2026-12-13T13:15:59Z",
+          "localizedDescription": "New Recovery mark, slide to install, resumable parallel downloads, five languages and a new features page. In-app renewal is experimental and only for Link installations. Keep using the same signing tool.",
+          "downloadURL": "https://github.com/zhangchengzezcz/Androvia/releases/download/v1.7.0/Androvia.ipa",
+          "size": 1736287728,
+          "minOSVersion": "26.0",
+          "sha256": "21316a579e6e2835dc111ee3ab89092e8f54b9ffda864e36724ae737faa04a09"
+        },
+        {
           "version": "1.6.0",
           "buildVersion": "29",
           "date": "2026-12-13T03:18:36Z",
@@ -50,6 +60,9 @@
         "versions": {
           "29": {
             "notesURL": "https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.6.0"
+          },
+          "30": {
+            "notesURL": "https://github.com/zhangchengzezcz/Androvia/releases/tag/v1.7.0"
           }
         }
       }
